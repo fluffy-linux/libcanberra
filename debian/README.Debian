@@ -1,0 +1,15 @@
+libcanberra for Debian
+----------------------
+
+libcanberra can use different backends: null, ALSA or PulseAudio.
+Since the PulseAudio backend requires PulseAudio >= 0.9.11, this
+package uses ALSA for testing purposes. It is planned to use
+PulseAudio as soon as it is released.
+
+It is also planned to have different inter-conflicting packages for
+configurable backend installation.
+
+The backend are loaded with the DSO builtin, in this order "pulse"
+then "alsa".
+
+ -- Marc-Andre Lureau <marc-andre.lureau@nokia.com>, Tue, 10 Jun 2008 21:28:53 +0300
