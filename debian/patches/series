@@ -1,0 +1,5 @@
+0001-actually-define-HAVE_PULSE-properly.-This-fixes-auto.patch
+0002-also-define-HAVE_PULSE-if-we-use-a-local-dev-tree.patch
+0003-Make-automatic-backend-discovery-actually-work.patch
+0004-properly-set-the-hpos-vpos-properties-in-a-locale-in.patch
+0005-Add-missing-cplusplus-C-declaration-in-headers.patch

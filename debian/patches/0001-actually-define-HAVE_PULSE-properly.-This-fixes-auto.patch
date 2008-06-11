@@ -1,0 +1,22 @@
+From 92e60d4f8cc0df588766d3e5aef12c80ac7bb9d1 Mon Sep 17 00:00:00 2001
+From: Lennart Poettering <mzfuryy@0pointer.net>
+Date: Wed, 11 Jun 2008 01:48:46 +0200
+Subject: [PATCH] actually define HAVE_PULSE properly. This fixes automatic backend selection for the dso driver.
+
+---
+ configure.ac |    2 +-
+ 1 files changed, 1 insertions(+), 1 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index de9289d..2d0076a 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -244,7 +244,7 @@ if test "x${pulse}" != xno ; then
+         PKG_CHECK_MODULES(PULSE, [ libpulse >= 0.9.11 libpulse-mainloop-glib >= 0.9.11 ],
+         [
+             HAVE_PULSE=1,
+-            AC_DEFINE([HAVE_ALSA], 1, [Have ALSA?])
++            AC_DEFINE([HAVE_PULSE], 1, [Have PulseAudio?])
+         ],
+         [
+             HAVE_PULSE=0

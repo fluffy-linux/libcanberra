@@ -1,0 +1,21 @@
+From 5dc0e367eb4cfe94f0944909e4f35f2534886ad8 Mon Sep 17 00:00:00 2001
+From: Lennart Poettering <mzfuryy@0pointer.net>
+Date: Wed, 11 Jun 2008 01:58:23 +0200
+Subject: [PATCH] also define HAVE_PULSE if we use a local dev tree
+
+---
+ configure.ac |    1 +
+ 1 files changed, 1 insertions(+), 0 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 2d0076a..41dcd3f 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -239,6 +239,7 @@ if test "x${pulse}" != xno ; then
+         PULSE_CFLAGS='-I$(top_srcdir)/../pulseaudio/src'
+         PULSE_LIBS='-L$(top_srcdir)/../pulseaudio/src/.libs -lpulse -lpulse-mainloop-glib'
+         HAVE_PULSE=1
++        AC_DEFINE([HAVE_PULSE], 1, [Have PulseAudio?])
+         echo "*** Found pulseaudio in ../pulseaudio, using that version ***"
+     else
+         PKG_CHECK_MODULES(PULSE, [ libpulse >= 0.9.11 libpulse-mainloop-glib >= 0.9.11 ],
