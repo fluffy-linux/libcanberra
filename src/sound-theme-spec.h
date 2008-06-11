@@ -1,8 +1,6 @@
 #ifndef foocanberrasoundthemespechfoo
 #define foocanberrasoundthemespechfoo
 
-/* $Id: sound-theme-spec.h 52 2008-06-06 12:17:58Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

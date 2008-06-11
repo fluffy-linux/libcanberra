@@ -66,15 +66,15 @@
     <function name="ca_proplist_sets ()" link="libcanberra-canberra.html#ca-proplist-sets"/>
     <function name="ca_proplist_setf ()" link="libcanberra-canberra.html#ca-proplist-setf"/>
     <function name="ca_proplist_set ()" link="libcanberra-canberra.html#ca-proplist-set"/>
-    <function name="" link="libcanberra-canberra.html#id514954"/>
-    <function name="" link="libcanberra-canberra.html#id514955"/>
+    <function name="" link="libcanberra-canberra.html#id425149"/>
+    <function name="" link="libcanberra-canberra.html#id425150"/>
     <function name="ca_gtk_context_get ()" link="libcanberra-canberra-gtk.html#ca-gtk-context-get"/>
     <function name="ca_gtk_proplist_set_for_widget ()" link="libcanberra-canberra-gtk.html#ca-gtk-proplist-set-for-widget"/>
     <function name="ca_gtk_play_for_widget ()" link="libcanberra-canberra-gtk.html#ca-gtk-play-for-widget"/>
     <function name="ca_gtk_proplist_set_for_event ()" link="libcanberra-canberra-gtk.html#ca-gtk-proplist-set-for-event"/>
     <function name="ca_gtk_play_for_event ()" link="libcanberra-canberra-gtk.html#ca-gtk-play-for-event"/>
     <function name="ca_gtk_widget_disable_sounds ()" link="libcanberra-canberra-gtk.html#ca-gtk-widget-disable-sounds"/>
-    <function name="" link="libcanberra-canberra-gtk.html#id509444"/>
-    <function name="" link="libcanberra-canberra-gtk.html#id509445"/>
+    <function name="" link="libcanberra-canberra-gtk.html#id419661"/>
+    <function name="" link="libcanberra-canberra-gtk.html#id419662"/>
   </functions>
 </book>

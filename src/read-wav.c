@@ -1,5 +1,3 @@
-/* $Id: read-wav.c 15 2008-05-27 11:32:37Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

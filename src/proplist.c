@@ -1,5 +1,3 @@
-/* $Id: proplist.c 57 2008-06-09 17:27:43Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

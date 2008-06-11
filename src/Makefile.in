@@ -14,8 +14,6 @@
 
 @SET_MAKE@
 
-# $Id: Makefile.am 60 2008-06-10 13:00:58Z lennart $
-#
 # This file is part of libcanberra.
 #
 # Copyright 2008 Lennart Poettering
@@ -156,8 +154,8 @@ am__libcanberra_gtk_la_SOURCES_DIST = canberra-gtk.h canberra-gtk.c
 libcanberra_gtk_la_OBJECTS = $(am_libcanberra_gtk_la_OBJECTS)
 libcanberra_gtk_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CCLD) \
-	$(libcanberra_gtk_la_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) \
-	$(LDFLAGS) -o $@
+	$(libcanberra_gtk_la_CFLAGS) $(CFLAGS) \
+	$(libcanberra_gtk_la_LDFLAGS) $(LDFLAGS) -o $@
 @HAVE_GTK_TRUE@am_libcanberra_gtk_la_rpath = -rpath $(libdir)
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@libcanberra_null_la_DEPENDENCIES =  \
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@	libcanberra.la
@@ -408,7 +406,7 @@ libcanberra_la_CFLAGS = $(AM_CFLAGS) $(VORBIS_CFLAGS) $(am__append_2) \
 libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_3) $(am__append_7) \
 	$(am__append_13)
 libcanberra_la_LDFLAGS = \
-	-export-dynamic
+	-export-dynamic -version-info 0:1:0
 
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@libcanberra_pulse_la_SOURCES = \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	pulse.c
@@ -481,6 +479,9 @@ libcanberra_la_LDFLAGS = \
 @HAVE_GTK_TRUE@libcanberra_gtk_la_LIBADD = \
 @HAVE_GTK_TRUE@	$(GTK_LIBS) \
 @HAVE_GTK_TRUE@	libcanberra.la
+
+@HAVE_GTK_TRUE@libcanberra_gtk_la_LDFLAGS = \
+@HAVE_GTK_TRUE@ 	-export-dynamic -version-info 0:1:0
 
 @HAVE_GTK_TRUE@libcanberra_gtk_module_la_SOURCES = \
 @HAVE_GTK_TRUE@	canberra-gtk-module.c

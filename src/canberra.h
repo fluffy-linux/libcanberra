@@ -1,8 +1,6 @@
 #ifndef foocanberrahfoo
 #define foocanberrahfoo
 
-/* $Id: canberra.h 57 2008-06-09 17:27:43Z lennart $ */
-
 /***
   This file is part of libcanberra.
 
@@ -26,6 +24,10 @@
 #include <sys/types.h>
 #include <sys/param.h>
 #include <inttypes.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 #ifndef __GNUC__
 /* Make sure __attribute__ works on non-gcc systems. Yes, might be a bit ugly */
@@ -427,5 +429,9 @@ int ca_context_cache(ca_context *c, ...) __attribute__((sentinel));
 int ca_context_cancel(ca_context *c, uint32_t id);
 
 const char *ca_strerror(int code);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

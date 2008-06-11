@@ -1,5 +1,3 @@
-/* $Id: alsa.c 55 2008-06-06 14:44:45Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

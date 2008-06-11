@@ -1,8 +1,6 @@
 #ifndef foocanberradriverhfoo
 #define foocanberradriverhfoo
 
-/* $Id: driver.h 60 2008-06-10 13:00:58Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

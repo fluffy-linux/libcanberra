@@ -1,8 +1,6 @@
 # -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-# $Id: configure.ac 57 2008-06-09 17:27:43Z lennart $
-#
 # This file is part of libcanberra.
 #
 # Copyright 2008 Lennart Poettering
@@ -23,7 +21,7 @@
 
 AC_PREREQ(2.57)
 
-AC_INIT([libcanberra], 0.1, [mzyvopnaoreen (at) 0pointer (dot) de])
+AC_INIT([libcanberra], 0.2, [mzyvopnaoreen (at) 0pointer (dot) de])
 AC_CONFIG_SRCDIR([src/common.c])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR(m4)
@@ -239,12 +237,13 @@ if test "x${pulse}" != xno ; then
         PULSE_CFLAGS='-I$(top_srcdir)/../pulseaudio/src'
         PULSE_LIBS='-L$(top_srcdir)/../pulseaudio/src/.libs -lpulse -lpulse-mainloop-glib'
         HAVE_PULSE=1
+        AC_DEFINE([HAVE_PULSE], 1, [Have PulseAudio?])
         echo "*** Found pulseaudio in ../pulseaudio, using that version ***"
     else
         PKG_CHECK_MODULES(PULSE, [ libpulse >= 0.9.11 libpulse-mainloop-glib >= 0.9.11 ],
         [
             HAVE_PULSE=1,
-            AC_DEFINE([HAVE_ALSA], 1, [Have ALSA?])
+            AC_DEFINE([HAVE_PULSE], 1, [Have PulseAudio?])
         ],
         [
             HAVE_PULSE=0
