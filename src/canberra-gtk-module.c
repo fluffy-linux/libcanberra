@@ -1,5 +1,3 @@
-/* $Id: canberra-gtk-module.c 61 2008-06-10 13:16:40Z lennart $ */
-
 /***
   This file is part of libcanberra.
 
@@ -628,8 +626,6 @@ static gboolean idle_cb(void *userdata) {
     SoundEventData *d;
 
     idle_id = 0;
-
-    g_message("idle_cb()");
 
     while ((d = g_queue_pop_head(&sound_event_queue))) {
 

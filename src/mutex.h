@@ -1,8 +1,6 @@
 #ifndef foocanberramutexhfoo
 #define foocanberramutexhfoo
 
-/* $Id: mutex.h 52 2008-06-06 12:17:58Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

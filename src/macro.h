@@ -1,8 +1,6 @@
 #ifndef foocanberramacrohfoo
 #define foocanberramacrohfoo
 
-/* $Id: macro.h 50 2008-06-06 12:16:47Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

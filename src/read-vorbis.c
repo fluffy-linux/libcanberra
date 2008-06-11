@@ -1,5 +1,3 @@
-/* $Id: read-vorbis.c 28 2008-05-27 22:14:54Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

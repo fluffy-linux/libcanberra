@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# $Id: bootstrap.sh 57 2008-06-09 17:27:43Z lennart $
-#
 # This file is part of libcanberra.
 #
 # Copyright 2008 Lennart Poettering
@@ -54,6 +52,7 @@ else
     touch config.rpath
     test "x$LIBTOOLIZE" = "x" && LIBTOOLIZE=libtoolize
 
+    mkdir -p m4
     gtkdocize --copy --flavour no-tmpl
     "$LIBTOOLIZE" -c --force --ltdl
     run_versioned aclocal "$VERSION"

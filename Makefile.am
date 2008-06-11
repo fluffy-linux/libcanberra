@@ -1,5 +1,3 @@
-# $Id: Makefile.am 57 2008-06-09 17:27:43Z lennart $
-#
 # This file is part of libcanberra.
 #
 # Copyright 2008 Lennart Poettering
@@ -18,7 +16,7 @@
 # License along with libcanberra. If not, If not, see
 # <http://www.gnu.org/licenses/>.
 
-EXTRA_DIST = bootstrap.sh LGPL
+EXTRA_DIST = bootstrap.sh autogen.sh LGPL README
 SUBDIRS = src doc
 
 MAINTAINERCLEANFILES =

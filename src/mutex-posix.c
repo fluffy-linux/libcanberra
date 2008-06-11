@@ -1,5 +1,3 @@
-/* $Id: mutex-posix.c 12 2008-05-26 22:00:19Z lennart $ */
-
 /***
   This file is part of libcanberra.
 

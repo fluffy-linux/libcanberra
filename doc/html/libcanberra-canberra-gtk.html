@@ -20,16 +20,16 @@
 <th width="100%" align="center">libcanberra Reference Manual</th>
 <td>&#160;</td>
 </tr>
-<tr><td colspan="5" class="shortcuts"><nobr><a href="#id501489" class="shortcut">Top</a>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#id411684" class="shortcut">Top</a>
                   &#160;|&#160;
-                  <a href="#id504355" class="shortcut">Description</a></nobr></td></tr>
+                  <a href="#id414550" class="shortcut">Description</a></nobr></td></tr>
 </table>
 <div class="refentry" lang="en">
 <a name="libcanberra-canberra-gtk"></a><div class="titlepage"></div>
 <div class="refnamediv"><table width="100%"><tr>
 <td valign="top">
 <h2>
-<a name="id501489"></a><span class="refentrytitle">canberra-gtk</span>
+<a name="id411684"></a><span class="refentrytitle">canberra-gtk</span>
 </h2>
 <p>canberra-gtk &#8212; Gtk+ libcanberra Bindings</p>
 </td>
@@ -69,7 +69,7 @@ href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
 </pre>
 </div>
 <div class="refsect1" lang="en">
-<a name="id504355"></a><h2>Description</h2>
+<a name="id414550"></a><h2>Description</h2>
 <p>
 libcanberra-gtk provides a few functions that simplify libcanberra
 usage from Gtk+ programs. It maintains a single application-global
@@ -79,16 +79,20 @@ to compile event sound property lists based on GtkWidget objects or
 GdkEvent events.</p>
 </div>
 <div class="refsect1" lang="en">
-<a name="id504382"></a><h2>Details</h2>
+<a name="id414577"></a><h2>Details</h2>
 <div class="refsect2" lang="en">
-<a name="id504392"></a><h3>
+<a name="id414588"></a><h3>
 <a name="ca-gtk-context-get"></a>ca_gtk_context_get ()</h3>
-<a class="indexterm" name="id504404"></a><pre class="programlisting"><a class="link" href="libcanberra-canberra.html#ca-context">ca_context</a>*         ca_gtk_context_get                  (void);</pre>
+<a class="indexterm" name="id414600"></a><pre class="programlisting"><a class="link" href="libcanberra-canberra.html#ca-context">ca_context</a>*         ca_gtk_context_get                  (void);</pre>
 <p>
 libcanberra-gtk maintains a single application-global ca_context
 object. Use this function to access it. The
-<a class="link" href="libcanberra-canberra.html#CA-PROP-CANBERRA-XDG-THEME-NAME:CAPS"><code class="literal">CA_PROP_CANBERRA_XDG_THEME_NAME</code></a> of this context property is dynamically bound to
-the XSETTINGS setting for the XDG theme name.</p>
+<a class="link" href="libcanberra-canberra.html#CA-PROP-CANBERRA-XDG-THEME-NAME:CAPS"><code class="literal">CA_PROP_CANBERRA_XDG_THEME_NAME</code></a> of this context property is
+dynamically bound to the XSETTINGS setting for the XDG theme
+name. CA_PROP_APPLICATION_NAME is bound to
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Miscellaneous-Utility-Functions.html#g-get-application-name"
+><code class="function">g_get_application_name()</code></a>.</p>
 <div class="variablelist"><table border="0">
 <col align="left" valign="top">
 <tbody><tr>
@@ -100,9 +104,9 @@ the XSETTINGS setting for the XDG theme name.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
-<a name="id497853"></a><h3>
+<a name="id408058"></a><h3>
 <a name="ca-gtk-proplist-set-for-widget"></a>ca_gtk_proplist_set_for_widget ()</h3>
-<a class="indexterm" name="id497866"></a><pre class="programlisting">int                 ca_gtk_proplist_set_for_widget      (<a class="link" href="libcanberra-canberra.html#ca-proplist">ca_proplist</a> *p,
+<a class="indexterm" name="id408070"></a><pre class="programlisting">int                 ca_gtk_proplist_set_for_widget      (<a class="link" href="libcanberra-canberra.html#ca-proplist">ca_proplist</a> *p,
                                                          <a
 href="/usr/share/gtk-doc/html/gtk/GtkWidget.html"
 >GtkWidget</a> *w);</pre>
@@ -133,9 +137,9 @@ from the specified Gtk Widget. This will fill in properties like
 </div>
 <hr>
 <div class="refsect2" lang="en">
-<a name="id497962"></a><h3>
+<a name="id408166"></a><h3>
 <a name="ca-gtk-play-for-widget"></a>ca_gtk_play_for_widget ()</h3>
-<a class="indexterm" name="id475295"></a><pre class="programlisting">int                 ca_gtk_play_for_widget              (<a
+<a class="indexterm" name="id385510"></a><pre class="programlisting">int                 ca_gtk_play_for_widget              (<a
 href="/usr/share/gtk-doc/html/gtk/GtkWidget.html"
 >GtkWidget</a> *w,
                                                          uint32_t id,
@@ -179,9 +183,9 @@ to multiple sounds they can be canceled with a single
 </div>
 <hr>
 <div class="refsect2" lang="en">
-<a name="id475424"></a><h3>
+<a name="id385640"></a><h3>
 <a name="ca-gtk-proplist-set-for-event"></a>ca_gtk_proplist_set_for_event ()</h3>
-<a class="indexterm" name="id475437"></a><pre class="programlisting">int                 ca_gtk_proplist_set_for_event       (<a class="link" href="libcanberra-canberra.html#ca-proplist">ca_proplist</a> *p,
+<a class="indexterm" name="id385652"></a><pre class="programlisting">int                 ca_gtk_proplist_set_for_event       (<a class="link" href="libcanberra-canberra.html#ca-proplist">ca_proplist</a> *p,
                                                          <a
 href="/usr/share/gtk-doc/html/gdk/gdk-Event-Structures.html#GdkEvent"
 >GdkEvent</a> *e);</pre>
@@ -214,9 +218,9 @@ on the widget this event belongs to.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
-<a name="id475542"></a><h3>
+<a name="id385759"></a><h3>
 <a name="ca-gtk-play-for-event"></a>ca_gtk_play_for_event ()</h3>
-<a class="indexterm" name="id475554"></a><pre class="programlisting">int                 ca_gtk_play_for_event               (<a
+<a class="indexterm" name="id385771"></a><pre class="programlisting">int                 ca_gtk_play_for_event               (<a
 href="/usr/share/gtk-doc/html/gdk/gdk-Event-Structures.html#GdkEvent"
 >GdkEvent</a> *e,
                                                          uint32_t id,
@@ -260,9 +264,9 @@ to multiple sounds they can be canceled with a single
 </div>
 <hr>
 <div class="refsect2" lang="en">
-<a name="id475687"></a><h3>
+<a name="id385904"></a><h3>
 <a name="ca-gtk-widget-disable-sounds"></a>ca_gtk_widget_disable_sounds ()</h3>
-<a class="indexterm" name="id475700"></a><pre class="programlisting">void                ca_gtk_widget_disable_sounds        (<a
+<a class="indexterm" name="id419591"></a><pre class="programlisting">void                ca_gtk_widget_disable_sounds        (<a
 href="/usr/share/gtk-doc/html/gtk/GtkWidget.html"
 >GtkWidget</a> *w,
                                                          <a
@@ -291,9 +295,9 @@ events.</p>
 </div>
 </div>
 <div class="refsect1" lang="en">
-<a name="id509442"></a><div class="refsect2" lang="en"><a name="id509444"></a></div>
+<a name="id419660"></a><div class="refsect2" lang="en"><a name="id419661"></a></div>
 <hr>
-<div class="refsect2" lang="en"><a name="id509445"></a></div>
+<div class="refsect2" lang="en"><a name="id419662"></a></div>
 </div>
 </div>
 </body>

@@ -1,5 +1,3 @@
-/* $Id: sound-theme-spec.c 44 2008-06-05 22:13:46Z lennart $ */
-
 /***
   This file is part of libcanberra.
 
