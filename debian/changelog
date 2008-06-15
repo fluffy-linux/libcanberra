@@ -3,4 +3,4 @@ libcanberra (0.3-1) UNRELEASED; urgency=low
   * Initial Debian release. (Closes: #485652)
   * New Upstream Version
 
- -- Marc-Andre Lureau <marc-andre.lureau@nokia.com>  Sun, 15 Jun 2008 21:17:40 +0300
+ -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Sun, 15 Jun 2008 21:33:00 +0300
