@@ -1,5 +1,8 @@
 <ONLINE href="http://0pointer.de/projects/libcanberra/doc/index.html">
 <ANCHOR id="libcanberra-canberra" href="libcanberra/libcanberra-canberra.html">
+<ANCHOR id="libcanberra-canberra.synopsis" href="libcanberra/libcanberra-canberra.html#libcanberra-canberra.synopsis">
+<ANCHOR id="libcanberra-canberra.description" href="libcanberra/libcanberra-canberra.html#libcanberra-canberra.description">
+<ANCHOR id="libcanberra-canberra.details" href="libcanberra/libcanberra-canberra.html#libcanberra-canberra.details">
 <ANCHOR id="CA-PROP-MEDIA-NAME:CAPS" href="libcanberra/libcanberra-canberra.html#CA-PROP-MEDIA-NAME:CAPS">
 <ANCHOR id="CA-PROP-MEDIA-TITLE:CAPS" href="libcanberra/libcanberra-canberra.html#CA-PROP-MEDIA-TITLE:CAPS">
 <ANCHOR id="CA-PROP-MEDIA-ARTIST:CAPS" href="libcanberra/libcanberra-canberra.html#CA-PROP-MEDIA-ARTIST:CAPS">
@@ -59,6 +62,9 @@
 <ANCHOR id="ca-proplist-setf" href="libcanberra/libcanberra-canberra.html#ca-proplist-setf">
 <ANCHOR id="ca-proplist-set" href="libcanberra/libcanberra-canberra.html#ca-proplist-set">
 <ANCHOR id="libcanberra-canberra-gtk" href="libcanberra/libcanberra-canberra-gtk.html">
+<ANCHOR id="libcanberra-canberra-gtk.synopsis" href="libcanberra/libcanberra-canberra-gtk.html#libcanberra-canberra-gtk.synopsis">
+<ANCHOR id="libcanberra-canberra-gtk.description" href="libcanberra/libcanberra-canberra-gtk.html#libcanberra-canberra-gtk.description">
+<ANCHOR id="libcanberra-canberra-gtk.details" href="libcanberra/libcanberra-canberra-gtk.html#libcanberra-canberra-gtk.details">
 <ANCHOR id="ca-gtk-context-get" href="libcanberra/libcanberra-canberra-gtk.html#ca-gtk-context-get">
 <ANCHOR id="ca-gtk-proplist-set-for-widget" href="libcanberra/libcanberra-canberra-gtk.html#ca-gtk-proplist-set-for-widget">
 <ANCHOR id="ca-gtk-play-for-widget" href="libcanberra/libcanberra-canberra-gtk.html#ca-gtk-play-for-widget">
