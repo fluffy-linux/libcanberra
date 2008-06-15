@@ -1,0 +1,18 @@
+libcanberra for Debian
+----------------------
+
+libcanberra can use different backends: null, ALSA or PulseAudio.
+Since the PulseAudio backend requires PulseAudio >= 0.9.11, this
+package uses ALSA for testing purposes. It is planned to use
+PulseAudio as soon as it is released.
+
+It is also planned to have different inter-conflicting packages for
+configurable backend installation.
+
+The backend are loaded with the DSO builtin, in this order "pulse"
+then "alsa".
+
+The GTK+ module is loaded when the GTK_MODULES environment variable
+contains the string "canberra-gtk-module".
+
+ -- Marc-Andre Lureau <marc-andre.lureau@nokia.com>, Thu, 12 Jun 2008 12:57:16 +0300

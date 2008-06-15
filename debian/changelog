@@ -1,0 +1,6 @@
+libcanberra (0.3-1) unstable; urgency=low
+
+  * Initial Debian release. (Closes: #485652)
+  * New Upstream Version
+
+ -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Sun, 15 Jun 2008 21:33:00 +0300
