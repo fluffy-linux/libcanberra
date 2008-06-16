@@ -13,9 +13,6 @@ This package was debianized by Marc-Andre Lureau
 
  The libcanberra license is LGPL.
 
- libcanberra embeds a copy of GNU libltdl, a system independent dlopen
- wrapper for GNU libtool, but this isn't used in Debian.
-
 
  LGPL License grant
  ==================
