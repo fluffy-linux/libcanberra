@@ -1,11 +1,5 @@
-libcanberra-gtk.so.0 libcanberra0 #MINVER#
- ca_gtk_context_get@Base 0.3-1
- ca_gtk_play_for_event@Base 0.3-1
- ca_gtk_play_for_widget@Base 0.3-1
- ca_gtk_proplist_set_for_event@Base 0.3-1
- ca_gtk_proplist_set_for_widget@Base 0.3-1
- ca_gtk_widget_disable_sounds@Base 0.3-1
 libcanberra.so.0 libcanberra0 #MINVER#
+* Build-Depends-Package: libcanberra-dev
  ca_context_cache@Base 0.3-1
  ca_context_cache_full@Base 0.3-1
  ca_context_cancel@Base 0.3-1
