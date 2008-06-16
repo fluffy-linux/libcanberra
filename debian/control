@@ -8,7 +8,7 @@ Build-Depends: debhelper (>= 5), cdbs, quilt, m4, libltdl3-dev (>= 1.5.24),
     libvorbis-dev,
     libgtk2.0-dev,
     gtk-doc-tools
-Standards-Version: 3.7.3
+Standards-Version: 3.8.0
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
 Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
 
@@ -79,7 +79,7 @@ Architecture: any
 Depends: ${misc:Depends},
 	 libcanberra-gtk0 (= ${binary:Version}),
 	 libcanberra-dev (= ${binary:Version}),
-	 libgtk2.0-dev (>= 2.10),
+	 libgtk2.0-dev (>= 2.10)
 Description: a simple abstract interface for playing event sounds
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from Gtk+.
