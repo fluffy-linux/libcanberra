@@ -1,0 +1,42 @@
+From 6dfe01fbb068d3dfdf3c96f2044278465879b549 Mon Sep 17 00:00:00 2001
+From: Lennart Poettering <lennart@poettering.net>
+Date: Tue, 17 Jun 2008 21:07:32 +0200
+Subject: [PATCH] hide unprefixed driver symbols in libcanberra.so to avoid name clashes
+
+---
+ src/Makefile.am |    4 +++-
+ src/map-file    |   10 ++++++++++
+ 2 files changed, 13 insertions(+), 1 deletions(-)
+ create mode 100644 src/map-file
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+index cf59b2e..d985ef3 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -52,7 +52,9 @@ libcanberra_la_CFLAGS = \
+ libcanberra_la_LIBADD = \
+ 	$(VORBIS_LIBS)
+ libcanberra_la_LDFLAGS = \
+-	-export-dynamic -version-info 0:2:0
++	-export-dynamic \
++	-version-info 0:2:0 \
++	-Wl,-version-script=$(srcdir)/map-file
+ 
+ plugin_LTLIBRARIES =
+ 
+diff --git a/src/map-file b/src/map-file
+new file mode 100644
+index 0000000..2265ed0
+--- /dev/null
++++ b/src/map-file
+@@ -0,0 +1,10 @@
++CANBERRA_0 {
++local:
++driver_cache;
++driver_cancel;
++driver_change_device;
++driver_change_props;
++driver_destroy;
++driver_open;
++driver_play;
++};
