@@ -1,5 +1,6 @@
 libcanberra.so.0 libcanberra0 #MINVER#
 * Build-Depends-Package: libcanberra-dev
+ CANBERRA_0@CANBERRA_0 0.3
  ca_context_cache@Base 0.2
  ca_context_cache_full@Base 0.2
  ca_context_cancel@Base 0.2
@@ -57,10 +58,3 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_wav_open@Base 0.2
  ca_wav_read_s16le@Base 0.2
  ca_wav_read_u8@Base 0.2
- driver_cache@Base 0.2
- driver_cancel@Base 0.2
- driver_change_device@Base 0.2
- driver_change_props@Base 0.2
- driver_destroy@Base 0.2
- driver_open@Base 0.2
- driver_play@Base 0.2
