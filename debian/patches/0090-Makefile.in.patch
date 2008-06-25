@@ -1,0 +1,21 @@
+--- a/src/Makefile.in	2008-06-25 10:19:14.000000000 +0200
++++ b/src/Makefile.in	2008-06-25 10:20:07.000000000 +0200
+@@ -399,6 +399,7 @@
+ AM_CXXFLAGS = $(PTHREAD_CFLAGS)
+ AM_LDADD = $(PTHREAD_LIBS)
+ lib_LTLIBRARIES = libcanberra.la $(am__append_14)
++EXTRA_DIST = map-file
+ include_HEADERS = canberra.h $(am__append_15)
+ libcanberra_la_SOURCES = canberra.h common.c common.h mutex-posix.c \
+ 	mutex.h proplist.c proplist.h driver.h read-sound-file.c \
+@@ -411,7 +412,9 @@
+ libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_3) $(am__append_6) \
+ 	$(am__append_10)
+ libcanberra_la_LDFLAGS = \
+-	-export-dynamic -version-info 0:2:0
++	-export-dynamic \
++	-version-info 0:2:0 \
++	-Wl,-version-script=$(srcdir)/map-file
+ 
+ plugin_LTLIBRARIES = $(am__append_7) $(am__append_11) $(am__append_13)
+ @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@libcanberra_pulse_la_SOURCES = \

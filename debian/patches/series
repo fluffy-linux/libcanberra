@@ -1,3 +1,4 @@
 0001-hide-unprefixed-driver-symbols-in-libcanberra.so-to.patch
 0002-ship-versioning-script-in-tarball.patch
 0003-Add-gtk-2.0-to-libcanberra-gtk.pc-Requires-field.patch
+0090-Makefile.in.patch
