@@ -21,7 +21,7 @@
 
 AC_PREREQ(2.57)
 
-AC_INIT([libcanberra], 0.3, [mzyvopnaoreen (at) 0pointer (dot) de])
+AC_INIT([libcanberra], 0.4, [mzyvopnaoreen (at) 0pointer (dot) de])
 AC_CONFIG_SRCDIR([src/common.c])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR(m4)
@@ -30,7 +30,8 @@ AM_INIT_AUTOMAKE([foreign -Wall])
 
 AC_SUBST(PACKAGE_URL, [https://tango.0pointer.de/mailman/listinfo/libcanberra-discuss/])
 
-AC_SUBST(LIBCANBERRA_VERSION_INFO, [0:0:0])
+AC_SUBST(LIBCANBERRA_VERSION_INFO, [1:0:1])
+AC_SUBST(LIBCANBERRA_GTK_VERSION_INFO, [0:2:0])
 
 AC_CANONICAL_HOST
 
@@ -56,7 +57,7 @@ AC_PROG_CXX
 
 test_gcc_flag() {
     AC_LANG_CONFTEST([int main(int argc, char*argv[]) {}])
-    $CC -c conftest.c $CFLAGS -o conftest.o > /dev/null 2> /dev/null
+    $CC -c conftest.c $CFLAGS "$1" -o conftest.o > /dev/null 2> /dev/null
     ret=$?
     rm -f conftest.o
     return $ret
@@ -293,7 +294,7 @@ AC_ARG_ENABLE([gtk],
         [gtk=auto])
 
 if test "x${gtk}" != xno ; then
-    PKG_CHECK_MODULES(GTK, [ gtk+-2.0 ],
+    PKG_CHECK_MODULES(GTK, [ gtk+-2.0 gthread-2.0 ],
         [
             HAVE_GTK=1
             AC_DEFINE([HAVE_GTK], 1, [Have GTK?])
