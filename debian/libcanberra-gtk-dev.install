@@ -2,3 +2,4 @@ debian/tmp/usr/include/canberra-gtk.h
 debian/tmp/usr/lib/libcanberra-gtk.so
 debian/tmp/usr/lib/libcanberra-gtk.a
 debian/tmp/usr/lib/pkgconfig/libcanberra-gtk.pc
+debian/tmp/usr/bin/canberra-gtk-play
