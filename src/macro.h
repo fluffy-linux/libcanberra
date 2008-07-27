@@ -28,7 +28,7 @@
 #error "Please include config.h before including this file!"
 #endif
 
-#ifdef __GNUC__
+#if defined (__GNUC__) && __GNUC__ >= 3
 #define CA_LIKELY(x) (__builtin_expect(!!(x),1))
 #define CA_UNLIKELY(x) (__builtin_expect((x),0))
 #else
@@ -162,14 +162,7 @@
 
 typedef int ca_bool_t;
 
-static inline ca_bool_t ca_debug(void) {
-    const char *d;
-
-    if ((d = getenv("CANBERRA_DEBUG")))
-        return !!*d;
-
-    return FALSE;
-}
+ca_bool_t ca_debug(void);
 
 static inline size_t ca_align(size_t l) {
     return (((l + sizeof(void*) - 1) / sizeof(void*)) * sizeof(void*));
@@ -245,6 +238,6 @@ typedef void (*ca_free_cb_t)(void *);
  #define PA_UINT32_TO_BE(x) PA_UINT32_SWAP(x)
 #endif
 
-#define streq(a, b) (strcmp((a),(b)) == 0)
+#define ca_streq(a, b) (strcmp((a),(b)) == 0)
 
 #endif

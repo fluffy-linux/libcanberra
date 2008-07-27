@@ -3,7 +3,7 @@ Section: libs
 Priority: optional
 Maintainer: Marc-Andre Lureau <marcandre.lureau@gmail.com>
 Uploaders: Sjoerd Simons <sjoerd@debian.org>, Sebastian Dröge <slomo@debian.org>
-Build-Depends: debhelper (>= 5), cdbs, quilt, m4, libltdl3-dev (>= 1.5.24), dpkg-dev (>= 1.14.13),
+Build-Depends: debhelper (>= 5), cdbs, m4, libltdl3-dev (>= 1.5.24), dpkg-dev (>= 1.14.13),
     libasound2-dev [!kfreebsd-i386 !kfreebsd-amd64 !hurd-i386],
     libvorbis-dev,
     libgtk2.0-dev,
@@ -38,7 +38,8 @@ Description: libcanberra libraries detached debugging symbols
 Package: libcanberra-dev
 Section: libdevel
 Architecture: any
-Depends: ${misc:Depends},
+Depends: ${shlibs:Depends},
+	 ${misc:Depends},
 	 libcanberra0 (= ${binary:Version})
 Description: a simple abstract interface for playing event sounds
  libcanberra defines a simple abstract interface for playing event
@@ -76,7 +77,8 @@ Description: libcanberra-gtk libraries detached debugging symbols
 Package: libcanberra-gtk-dev
 Section: libdevel
 Architecture: any
-Depends: ${misc:Depends},
+Depends: ${shlibs:Depends},
+	 ${misc:Depends},
 	 libcanberra-gtk0 (= ${binary:Version}),
 	 libcanberra-dev (= ${binary:Version}),
 	 libgtk2.0-dev (>= 2.10)
