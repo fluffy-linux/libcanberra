@@ -38,7 +38,8 @@ Description: libcanberra libraries detached debugging symbols
 Package: libcanberra-dev
 Section: libdevel
 Architecture: any
-Depends: ${misc:Depends},
+Depends: ${shlibs:Depends},
+	 ${misc:Depends},
 	 libcanberra0 (= ${binary:Version})
 Description: a simple abstract interface for playing event sounds
  libcanberra defines a simple abstract interface for playing event
@@ -76,7 +77,8 @@ Description: libcanberra-gtk libraries detached debugging symbols
 Package: libcanberra-gtk-dev
 Section: libdevel
 Architecture: any
-Depends: ${misc:Depends},
+Depends: ${shlibs:Depends},
+	 ${misc:Depends},
 	 libcanberra-gtk0 (= ${binary:Version}),
 	 libcanberra-dev (= ${binary:Version}),
 	 libgtk2.0-dev (>= 2.10)
