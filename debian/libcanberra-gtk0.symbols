@@ -1,4 +1,4 @@
-libcanberra-gtk.so.0 libcanberra0 #MINVER#
+libcanberra-gtk.so.0 libcanberra-gtk0 #MINVER#
 * Build-Depends-Package: libcanberra-gtk-dev
  ca_gtk_context_get@Base 0.2
  ca_gtk_play_for_event@Base 0.2
