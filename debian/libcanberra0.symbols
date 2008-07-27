@@ -13,8 +13,8 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_context_play@Base 0.2
  ca_context_play_full@Base 0.2
  ca_context_set_driver@Base 0.2
- ca_debug@Base 0.4-1
- ca_driver_order@Base 0.4-1
+ ca_debug@Base 0.4
+ ca_driver_order@Base 0.4
  ca_lookup_sound@Base 0.2
  ca_mutex_free@Base 0.2
  ca_mutex_lock@Base 0.2

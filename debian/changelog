@@ -1,10 +1,14 @@
 libcanberra (0.4-1) unstable; urgency=low
 
+  [ Marc-Andre Lureau ]
   * New Upstream Version
   * Include "canberra-gtk-play" in libcanberra-gtk-dev.
   * Remove patches and quilt dependency (all patches are now upstream).
 
- -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Fri, 25 Jul 2008 18:31:08 +0300
+  [ Sebastian Dröge ]
+  * Update shlibs versions for the new symbols.
+
+ -- Sebastian Dröge <slomo@debian.org>  Sun, 27 Jul 2008 11:51:31 +0200
 
 libcanberra (0.3-1) unstable; urgency=low
 
