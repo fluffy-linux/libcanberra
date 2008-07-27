@@ -24,6 +24,9 @@ AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 AM_CXXFLAGS = $(PTHREAD_CFLAGS)
 AM_LDADD = $(PTHREAD_LIBS)
 
+EXTRA_DIST = \
+	map-file
+
 lib_LTLIBRARIES = \
         libcanberra.la
 
@@ -44,7 +47,7 @@ libcanberra_la_SOURCES = \
 	read-wav.c read-wav.h \
 	sound-theme-spec.c sound-theme-spec.h \
 	llist.h \
-	macro.h \
+	macro.h macro.c \
 	malloc.c malloc.h
 libcanberra_la_CFLAGS = \
 	$(AM_CFLAGS) \
@@ -52,18 +55,39 @@ libcanberra_la_CFLAGS = \
 libcanberra_la_LIBADD = \
 	$(VORBIS_LIBS)
 libcanberra_la_LDFLAGS = \
-	-export-dynamic -version-info 0:2:0
+	-export-dynamic \
+	-version-info $(LIBCANBERRA_VERSION_INFO) \
+	-Wl,-version-script=$(srcdir)/map-file
 
 plugin_LTLIBRARIES =
 
 if BUILTIN_DSO
 
 libcanberra_la_SOURCES += \
-	dso.c
+	dso.c \
+	driver-order.c driver-order.h
 libcanberra_la_CFLAGS += \
 	$(LTDLINCL)
 libcanberra_la_LIBADD += \
 	$(LIBLTDL)
+
+plugin_LTLIBRARIES += \
+	libcanberra-multi.la
+
+libcanberra_multi_la_SOURCES = \
+	multi.c
+libcanberra_multi_la_CFLAGS = \
+	 -Ddriver_open=multi_driver_open \
+	 -Ddriver_destroy=multi_driver_destroy \
+	 -Ddriver_change_device=multi_driver_change_device \
+	 -Ddriver_change_props=multi_driver_change_props \
+	 -Ddriver_play=multi_driver_play \
+	 -Ddriver_cancel=multi_driver_cancel \
+	 -Ddriver_cache=multi_driver_cache
+libcanberra_multi_la_LIBADD = \
+	libcanberra.la
+libcanberra_multi_la_LDFLAGS = \
+	-avoid-version -module -export-dynamic
 endif
 
 if HAVE_PULSE
@@ -175,6 +199,9 @@ include_HEADERS += \
 gtkmodule_LTLIBRARIES = \
 	libcanberra-gtk-module.la
 
+bin_PROGRAMS = \
+	canberra-gtk-play
+
 libcanberra_gtk_la_SOURCES = \
 	canberra-gtk.h \
 	canberra-gtk.c
@@ -184,7 +211,7 @@ libcanberra_gtk_la_LIBADD = \
 	$(GTK_LIBS) \
 	libcanberra.la
 libcanberra_gtk_la_LDFLAGS = \
-	-export-dynamic -version-info 0:1:0
+	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
 
 libcanberra_gtk_module_la_SOURCES = \
 	canberra-gtk-module.c
@@ -196,6 +223,15 @@ libcanberra_gtk_module_la_LIBADD = \
 	libcanberra-gtk.la
 libcanberra_gtk_module_la_LDFLAGS = \
 	-avoid-version -module -export-dynamic
+
+canberra_gtk_play_SOURCES = \
+	canberra-gtk-play.c
+canberra_gtk_play_LDADD = \
+	$(GTK_LIBS) \
+	libcanberra.la \
+	libcanberra-gtk.la
+canberra_gtk_play_CFLAGS = \
+	$(GTK_CFLAGS)
 
 endif
 
