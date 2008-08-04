@@ -1,6 +1,10 @@
 libcanberra (0.6-1) unstable; urgency=low
 
   * New Upstream Version
+  * Move "canberra-gtk-play" from libcanberra-gtk-dev in libcanberra-gtk0.
+  * Add gnome-session-canberra to play log in/out events.
+  * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d to load
+    the GTK module.
 
  -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Mon, 04 Aug 2008 23:05:56 +0300
 

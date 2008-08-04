@@ -100,6 +100,14 @@ Description: translates Gtk+ widgets signals to event sounds
  A GtkModule which will automatically hook into all kinds of events
  inside a Gtk+ program and generate sound events from them.
 
+Package: gnome-session-canberra
+Architecture: all
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: GNOME session log in and log out sound events
+ Produce sound events on GNOME session log in and log out.
+ .
+ This package is using canberra-gtk-play from libcanberra.
+
 Package: libcanberra-gtk-module-dbg
 Architecture: any
 Priority: extra
