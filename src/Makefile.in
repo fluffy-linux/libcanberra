@@ -34,6 +34,8 @@
 
 
 
+
+
 VPATH = @srcdir@
 pkgdatadir = $(datadir)/@PACKAGE@
 pkglibdir = $(libdir)/@PACKAGE@
@@ -103,6 +105,10 @@ noinst_PROGRAMS = test-canberra$(EXEEXT)
 @HAVE_GTK_TRUE@	canberra-gtk.h
 
 @HAVE_GTK_TRUE@bin_PROGRAMS = canberra-gtk-play$(EXEEXT)
+@HAVE_GTK_TRUE@am__append_17 = \
+@HAVE_GTK_TRUE@	libcanberra-login-sound.desktop.in \
+@HAVE_GTK_TRUE@	libcanberra-logout-sound.sh.in
+
 subdir = src
 DIST_COMMON = $(am__include_HEADERS_DIST) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
@@ -122,7 +128,8 @@ am__vpath_adj = case $$p in \
 am__strip_dir = `echo $$p | sed -e 's|^.*/||'`;
 am__installdirs = "$(DESTDIR)$(gtkmoduledir)" "$(DESTDIR)$(libdir)" \
 	"$(DESTDIR)$(plugindir)" "$(DESTDIR)$(bindir)" \
-	"$(DESTDIR)$(includedir)"
+	"$(DESTDIR)$(gnomeshutdowndir)" \
+	"$(DESTDIR)$(gnomeautostartdir)" "$(DESTDIR)$(includedir)"
 gtkmoduleLTLIBRARIES_INSTALL = $(INSTALL)
 libLTLIBRARIES_INSTALL = $(INSTALL)
 pluginLTLIBRARIES_INSTALL = $(INSTALL)
@@ -247,6 +254,8 @@ am_test_canberra_OBJECTS = test-canberra.$(OBJEXT)
 test_canberra_OBJECTS = $(am_test_canberra_OBJECTS)
 am__DEPENDENCIES_5 = $(am__DEPENDENCIES_1)
 test_canberra_DEPENDENCIES = $(am__DEPENDENCIES_5) libcanberra.la
+gnomeshutdownSCRIPT_INSTALL = $(INSTALL_SCRIPT)
+SCRIPTS = $(gnomeshutdown_SCRIPTS)
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__depfiles_maybe = depfiles
@@ -273,6 +282,8 @@ DIST_SOURCES = $(am__libcanberra_alsa_la_SOURCES_DIST) \
 	$(am__libcanberra_pulse_la_SOURCES_DIST) \
 	$(am__libcanberra_la_SOURCES_DIST) \
 	$(am__canberra_gtk_play_SOURCES_DIST) $(test_canberra_SOURCES)
+gnomeautostartDATA_INSTALL = $(INSTALL_DATA)
+DATA = $(gnomeautostart_DATA)
 am__include_HEADERS_DIST = canberra.h canberra-gtk.h
 includeHEADERS_INSTALL = $(INSTALL_HEADER)
 HEADERS = $(include_HEADERS)
@@ -427,12 +438,12 @@ top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 gtkmoduledir = @GTK_MODULES_DIR@
 plugindir = $(libdir)/libcanberra
+gnomeshutdowndir = $(datadir)/gnome/shutdown
+gnomeautostartdir = $(datadir)/gnome/autostart
 AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 AM_CXXFLAGS = $(PTHREAD_CFLAGS)
 AM_LDADD = $(PTHREAD_LIBS)
-EXTRA_DIST = \
-	map-file
-
+EXTRA_DIST = map-file $(am__append_17)
 lib_LTLIBRARIES = libcanberra.la $(am__append_15)
 include_HEADERS = canberra.h $(am__append_16)
 libcanberra_la_SOURCES = canberra.h common.c common.h mutex-posix.c \
@@ -569,6 +580,16 @@ plugin_LTLIBRARIES = $(am__append_4) $(am__append_8) $(am__append_12) \
 
 @HAVE_GTK_TRUE@canberra_gtk_play_CFLAGS = \
 @HAVE_GTK_TRUE@	$(GTK_CFLAGS)
+
+@HAVE_GTK_TRUE@gnomeautostart_DATA = \
+@HAVE_GTK_TRUE@	libcanberra-login-sound.desktop
+
+@HAVE_GTK_TRUE@gnomeshutdown_SCRIPTS = \
+@HAVE_GTK_TRUE@	libcanberra-logout-sound.sh
+
+@HAVE_GTK_TRUE@CLEANFILES = \
+@HAVE_GTK_TRUE@	libcanberra-login-sound.desktop \
+@HAVE_GTK_TRUE@	libcanberra-logout-sound.sh
 
 test_canberra_SOURCES = \
         test-canberra.c
@@ -746,6 +767,25 @@ canberra-gtk-play$(EXEEXT): $(canberra_gtk_play_OBJECTS) $(canberra_gtk_play_DEP
 test-canberra$(EXEEXT): $(test_canberra_OBJECTS) $(test_canberra_DEPENDENCIES) 
 	@rm -f test-canberra$(EXEEXT)
 	$(LINK) $(test_canberra_OBJECTS) $(test_canberra_LDADD) $(LIBS)
+install-gnomeshutdownSCRIPTS: $(gnomeshutdown_SCRIPTS)
+	@$(NORMAL_INSTALL)
+	test -z "$(gnomeshutdowndir)" || $(MKDIR_P) "$(DESTDIR)$(gnomeshutdowndir)"
+	@list='$(gnomeshutdown_SCRIPTS)'; for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  if test -f $$d$$p; then \
+	    f=`echo "$$p" | sed 's|^.*/||;$(transform)'`; \
+	    echo " $(gnomeshutdownSCRIPT_INSTALL) '$$d$$p' '$(DESTDIR)$(gnomeshutdowndir)/$$f'"; \
+	    $(gnomeshutdownSCRIPT_INSTALL) "$$d$$p" "$(DESTDIR)$(gnomeshutdowndir)/$$f"; \
+	  else :; fi; \
+	done
+
+uninstall-gnomeshutdownSCRIPTS:
+	@$(NORMAL_UNINSTALL)
+	@list='$(gnomeshutdown_SCRIPTS)'; for p in $$list; do \
+	  f=`echo "$$p" | sed 's|^.*/||;$(transform)'`; \
+	  echo " rm -f '$(DESTDIR)$(gnomeshutdowndir)/$$f'"; \
+	  rm -f "$(DESTDIR)$(gnomeshutdowndir)/$$f"; \
+	done
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -956,6 +996,23 @@ mostlyclean-libtool:
 
 clean-libtool:
 	-rm -rf .libs _libs
+install-gnomeautostartDATA: $(gnomeautostart_DATA)
+	@$(NORMAL_INSTALL)
+	test -z "$(gnomeautostartdir)" || $(MKDIR_P) "$(DESTDIR)$(gnomeautostartdir)"
+	@list='$(gnomeautostart_DATA)'; for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  f=$(am__strip_dir) \
+	  echo " $(gnomeautostartDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(gnomeautostartdir)/$$f'"; \
+	  $(gnomeautostartDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(gnomeautostartdir)/$$f"; \
+	done
+
+uninstall-gnomeautostartDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(gnomeautostart_DATA)'; for p in $$list; do \
+	  f=$(am__strip_dir) \
+	  echo " rm -f '$(DESTDIR)$(gnomeautostartdir)/$$f'"; \
+	  rm -f "$(DESTDIR)$(gnomeautostartdir)/$$f"; \
+	done
 install-includeHEADERS: $(include_HEADERS)
 	@$(NORMAL_INSTALL)
 	test -z "$(includedir)" || $(MKDIR_P) "$(DESTDIR)$(includedir)"
@@ -1049,11 +1106,12 @@ distdir: $(DISTFILES)
 	done
 check-am: all-am
 check: check-am
-all-am: Makefile $(LTLIBRARIES) $(PROGRAMS) $(HEADERS)
+all-am: Makefile $(LTLIBRARIES) $(PROGRAMS) $(SCRIPTS) $(DATA) \
+		$(HEADERS)
 install-binPROGRAMS: install-libLTLIBRARIES
 
 installdirs:
-	for dir in "$(DESTDIR)$(gtkmoduledir)" "$(DESTDIR)$(libdir)" "$(DESTDIR)$(plugindir)" "$(DESTDIR)$(bindir)" "$(DESTDIR)$(includedir)"; do \
+	for dir in "$(DESTDIR)$(gtkmoduledir)" "$(DESTDIR)$(libdir)" "$(DESTDIR)$(plugindir)" "$(DESTDIR)$(bindir)" "$(DESTDIR)$(gnomeshutdowndir)" "$(DESTDIR)$(gnomeautostartdir)" "$(DESTDIR)$(includedir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
 install: install-am
@@ -1073,6 +1131,7 @@ install-strip:
 mostlyclean-generic:
 
 clean-generic:
+	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
 
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
@@ -1102,8 +1161,9 @@ info: info-am
 
 info-am:
 
-install-data-am: install-gtkmoduleLTLIBRARIES install-includeHEADERS \
-	install-pluginLTLIBRARIES
+install-data-am: install-gnomeautostartDATA \
+	install-gnomeshutdownSCRIPTS install-gtkmoduleLTLIBRARIES \
+	install-includeHEADERS install-pluginLTLIBRARIES
 
 install-dvi: install-dvi-am
 
@@ -1139,7 +1199,8 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-binPROGRAMS uninstall-gtkmoduleLTLIBRARIES \
+uninstall-am: uninstall-binPROGRAMS uninstall-gnomeautostartDATA \
+	uninstall-gnomeshutdownSCRIPTS uninstall-gtkmoduleLTLIBRARIES \
 	uninstall-includeHEADERS uninstall-libLTLIBRARIES \
 	uninstall-pluginLTLIBRARIES
 
@@ -1152,7 +1213,8 @@ uninstall-am: uninstall-binPROGRAMS uninstall-gtkmoduleLTLIBRARIES \
 	distclean-libtool distclean-tags distdir dvi dvi-am html \
 	html-am info info-am install install-am install-binPROGRAMS \
 	install-data install-data-am install-dvi install-dvi-am \
-	install-exec install-exec-am install-gtkmoduleLTLIBRARIES \
+	install-exec install-exec-am install-gnomeautostartDATA \
+	install-gnomeshutdownSCRIPTS install-gtkmoduleLTLIBRARIES \
 	install-html install-html-am install-includeHEADERS \
 	install-info install-info-am install-libLTLIBRARIES \
 	install-man install-pdf install-pdf-am \
@@ -1161,10 +1223,18 @@ uninstall-am: uninstall-binPROGRAMS uninstall-gtkmoduleLTLIBRARIES \
 	maintainer-clean maintainer-clean-generic mostlyclean \
 	mostlyclean-compile mostlyclean-generic mostlyclean-libtool \
 	pdf pdf-am ps ps-am tags uninstall uninstall-am \
-	uninstall-binPROGRAMS uninstall-gtkmoduleLTLIBRARIES \
+	uninstall-binPROGRAMS uninstall-gnomeautostartDATA \
+	uninstall-gnomeshutdownSCRIPTS uninstall-gtkmoduleLTLIBRARIES \
 	uninstall-includeHEADERS uninstall-libLTLIBRARIES \
 	uninstall-pluginLTLIBRARIES
 
+
+@HAVE_GTK_TRUE@libcanberra-logout-sound.sh: libcanberra-logout-sound.sh.in Makefile
+@HAVE_GTK_TRUE@	sed -e 's,@bindir\@,$(bindir),g' < $< > $@
+@HAVE_GTK_TRUE@	chmod +x $@
+
+@HAVE_GTK_TRUE@libcanberra-login-sound.desktop: libcanberra-login-sound.desktop.in Makefile
+@HAVE_GTK_TRUE@	sed -e 's,@bindir\@,$(bindir),g' < $< > $@
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
 .NOEXPORT:
