@@ -23,5 +23,5 @@ update-patch-series:
 
 DEB_CONFIGURE_EXTRA_FLAGS = --disable-pulse --enable-alsa --enable-gtk --enable-gtk-doc --with-builtin=dso
 DEB_DH_MAKESHLIBS_ARGS_ALL = --exclude=usr/lib/gtk-2.0/modules
-DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -V "libcanberra0 (>= 0.6)" -- -c4
-DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk0 += -V "libcanberra-gtk0 (>= 0.6)" -- -c4
+DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -V "libcanberra0 (>= 0.7)" -- -c4
+DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk0 += -V "libcanberra-gtk0 (>= 0.7)" -- -c4
