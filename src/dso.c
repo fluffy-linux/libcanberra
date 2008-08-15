@@ -14,7 +14,7 @@
   Lesser General Public License for more details.
 
   You should have received a copy of the GNU Lesser General Public
-  License along with libcanberra. If not, If not, see
+  License along with libcanberra. If not, see
   <http://www.gnu.org/licenses/>.
 ***/
 
@@ -79,7 +79,7 @@ static int ca_error_from_lt_error(int code) {
 static int lt_error_from_string(const char *t) {
 
     struct lt_error_code {
-        unsigned code;
+        int code;
         const char *text;
     };
 

@@ -29,7 +29,7 @@
 # Lesser General Public License for more details.
 #
 # You should have received a copy of the GNU Lesser General Public
-# License along with libcanberra. If not, If not, see
+# License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
 
@@ -55,57 +55,58 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 noinst_PROGRAMS = test-canberra$(EXEEXT)
-@BUILTIN_DSO_TRUE@am__append_1 = \
+@USE_VERSION_SCRIPT_TRUE@am__append_1 = -Wl,-version-script=$(srcdir)/map-file
+@BUILTIN_DSO_TRUE@am__append_2 = \
 @BUILTIN_DSO_TRUE@	dso.c \
 @BUILTIN_DSO_TRUE@	driver-order.c driver-order.h
 
-@BUILTIN_DSO_TRUE@am__append_2 = \
+@BUILTIN_DSO_TRUE@am__append_3 = \
 @BUILTIN_DSO_TRUE@	$(LTDLINCL)
 
-@BUILTIN_DSO_TRUE@am__append_3 = \
+@BUILTIN_DSO_TRUE@am__append_4 = \
 @BUILTIN_DSO_TRUE@	$(LIBLTDL)
 
-@BUILTIN_DSO_TRUE@am__append_4 = \
+@BUILTIN_DSO_TRUE@am__append_5 = \
 @BUILTIN_DSO_TRUE@	libcanberra-multi.la
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_5 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_6 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	pulse.c
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_6 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_7 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	$(PULSE_CFLAGS)
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_7 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_8 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	$(PULSE_LIBS)
 
-@BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@am__append_8 = \
+@BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@am__append_9 = \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	libcanberra-pulse.la
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_9 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_10 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	alsa.c
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_10 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_11 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	$(ALSA_CFLAGS)
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_11 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_12 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	 $(ALSA_LIBS)
 
-@BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@am__append_12 = \
+@BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@am__append_13 = \
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@	libcanberra-alsa.la
 
-@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__append_13 = \
+@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__append_14 = \
 @BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@	null.c
 
-@BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@am__append_14 = \
+@BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@am__append_15 = \
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@	libcanberra-null.la
 
-@HAVE_GTK_TRUE@am__append_15 = \
+@HAVE_GTK_TRUE@am__append_16 = \
 @HAVE_GTK_TRUE@	libcanberra-gtk.la
 
-@HAVE_GTK_TRUE@am__append_16 = \
+@HAVE_GTK_TRUE@am__append_17 = \
 @HAVE_GTK_TRUE@	canberra-gtk.h
 
 @HAVE_GTK_TRUE@bin_PROGRAMS = canberra-gtk-play$(EXEEXT)
-@HAVE_GTK_TRUE@am__append_17 = \
+@HAVE_GTK_TRUE@am__append_18 = \
 @HAVE_GTK_TRUE@	libcanberra-login-sound.desktop.in \
 @HAVE_GTK_TRUE@	libcanberra-logout-sound.sh.in
 
@@ -113,7 +114,8 @@ subdir = src
 DIST_COMMON = $(am__include_HEADERS_DIST) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/acinclude.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/m4/attributes.m4 \
+	$(top_srcdir)/m4/gtk-doc.m4 $(top_srcdir)/acinclude.m4 \
 	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -406,6 +408,7 @@ datarootdir = @datarootdir@
 docdir = @docdir@
 dvidir = @dvidir@
 exec_prefix = @exec_prefix@
+have_lynx = @have_lynx@
 have_pkg_config = @have_pkg_config@
 host = @host@
 host_alias = @host_alias@
@@ -443,26 +446,23 @@ gnomeautostartdir = $(datadir)/gnome/autostart
 AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 AM_CXXFLAGS = $(PTHREAD_CFLAGS)
 AM_LDADD = $(PTHREAD_LIBS)
-EXTRA_DIST = map-file $(am__append_17)
-lib_LTLIBRARIES = libcanberra.la $(am__append_15)
-include_HEADERS = canberra.h $(am__append_16)
+EXTRA_DIST = map-file $(am__append_18)
+lib_LTLIBRARIES = libcanberra.la $(am__append_16)
+include_HEADERS = canberra.h $(am__append_17)
 libcanberra_la_SOURCES = canberra.h common.c common.h mutex-posix.c \
 	mutex.h proplist.c proplist.h driver.h read-sound-file.c \
 	read-sound-file.h read-vorbis.c read-vorbis.h read-wav.c \
 	read-wav.h sound-theme-spec.c sound-theme-spec.h llist.h \
-	macro.h macro.c malloc.c malloc.h $(am__append_1) \
-	$(am__append_5) $(am__append_9) $(am__append_13)
-libcanberra_la_CFLAGS = $(AM_CFLAGS) $(VORBIS_CFLAGS) $(am__append_2) \
-	$(am__append_6) $(am__append_10)
-libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_3) $(am__append_7) \
-	$(am__append_11)
-libcanberra_la_LDFLAGS = \
-	-export-dynamic \
-	-version-info $(LIBCANBERRA_VERSION_INFO) \
-	-Wl,-version-script=$(srcdir)/map-file
-
-plugin_LTLIBRARIES = $(am__append_4) $(am__append_8) $(am__append_12) \
-	$(am__append_14)
+	macro.h macro.c malloc.c malloc.h $(am__append_2) \
+	$(am__append_6) $(am__append_10) $(am__append_14)
+libcanberra_la_CFLAGS = $(AM_CFLAGS) $(VORBIS_CFLAGS) $(am__append_3) \
+	$(am__append_7) $(am__append_11)
+libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_4) $(am__append_8) \
+	$(am__append_12)
+libcanberra_la_LDFLAGS = -export-dynamic -version-info \
+	$(LIBCANBERRA_VERSION_INFO) $(am__append_1)
+plugin_LTLIBRARIES = $(am__append_5) $(am__append_9) $(am__append_13) \
+	$(am__append_15)
 @BUILTIN_DSO_TRUE@libcanberra_multi_la_SOURCES = \
 @BUILTIN_DSO_TRUE@	multi.c
 

@@ -218,7 +218,7 @@ passed. For sound events attached to a widget on the screen, the
 <pre class="programlisting">#define CA_PROP_MEDIA_NAME                         "media.name"
 </pre>
 <p>
-A name describing the media being played.</p>
+A name describing the media being played. Localized if possible and applicable.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
@@ -226,7 +226,7 @@ A name describing the media being played.</p>
 <pre class="programlisting">#define CA_PROP_MEDIA_TITLE                        "media.title"
 </pre>
 <p>
-A (song) title describing the media being played.</p>
+A (song) title describing the media being played. Localized if possible and applicable.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
@@ -234,7 +234,7 @@ A (song) title describing the media being played.</p>
 <pre class="programlisting">#define CA_PROP_MEDIA_ARTIST                       "media.artist"
 </pre>
 <p>
-The artist of this media</p>
+The artist of this media. Localized if possible and applicable.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
@@ -291,7 +291,7 @@ A textual id for an event sound, as mandated by the XDG sound naming specificati
 <pre class="programlisting">#define CA_PROP_EVENT_DESCRIPTION                  "event.description"
 </pre>
 <p>
-A descriptive string for the sound event.</p>
+A descriptive string for the sound event. Localized if possible and applicable.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
@@ -425,8 +425,9 @@ windowing system is X11, the XID of the window formatted as string.</p>
 <pre class="programlisting">#define CA_PROP_APPLICATION_NAME                   "application.name"
 </pre>
 <p>
-The name of the application this sound event was triggered
-by as human readable string. (e.g. "GNU Emacs")</p>
+The name of the application this sound event was triggered by as
+human readable string. (e.g. "GNU Emacs") Localized if possible and
+applicable.</p>
 </div>
 <hr>
 <div class="refsect2" lang="en">
