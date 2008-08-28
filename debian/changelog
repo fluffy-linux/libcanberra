@@ -1,14 +1,17 @@
-libcanberra (0.7-1) unstable; urgency=low
+libcanberra (0.8-1) experimental; urgency=low
 
   * New Upstream Version
   * Move "canberra-gtk-play" from libcanberra-gtk-dev in libcanberra-gtk0.
   * Add gnome-session-canberra to play log in/out events.
   * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d to load
     the GTK module.
-  * debian/control:
-    + depends on GTK 2.13.4
+  * 0001-Remove-debug-warning-about-GtkSettings-from-2.13.4.patch,
+    debian/control,
+    debian/README:
+    + do not depends on GTK 2.13.4 yet
+    + remove debug message about that from canberra-gtk-module
 
- -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Fri, 15 Aug 2008 21:15:37 +0300
+ -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Thu, 28 Aug 2008 19:51:16 +0300
 
 libcanberra (0.4-1) unstable; urgency=low
 

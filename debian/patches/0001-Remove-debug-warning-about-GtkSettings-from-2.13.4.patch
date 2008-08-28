@@ -1,0 +1,37 @@
+From 1175579da58fcccefe82be79e63561de692fe520 Mon Sep 17 00:00:00 2001
+From: =?utf-8?q?Marc-Andr=E9=20Lureau?= <marcandre.lureau@gmail.com>
+Date: Thu, 28 Aug 2008 19:58:57 +0300
+Subject: [PATCH] Remove debug warning about GtkSettings from 2.13.4
+
+---
+ configure.ac              |    2 +-
+ src/canberra-gtk-module.c |    3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index e411328..6876f25 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -338,7 +338,7 @@ AC_ARG_ENABLE([gtk],
+         [gtk=auto])
+ 
+ if test "x${gtk}" != xno ; then
+-    PKG_CHECK_MODULES(GTK, [ gtk+-2.0 >= 2.13.4 gthread-2.0 ],
++    PKG_CHECK_MODULES(GTK, [ gtk+-2.0 >= 2.12 gthread-2.0 ],
+         [
+             HAVE_GTK=1
+             AC_DEFINE([HAVE_GTK], 1, [Have GTK?])
+diff --git a/src/canberra-gtk-module.c b/src/canberra-gtk-module.c
+index 49cded7..133251c 100644
+--- a/src/canberra-gtk-module.c
++++ b/src/canberra-gtk-module.c
+@@ -729,8 +729,7 @@ G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
+     if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-enable-input-feedback-sounds")) {
+         g_signal_connect(G_OBJECT(s), "notify::gtk-enable-input-feedback-sounds", G_CALLBACK(enable_input_feedback_sounds_changed), NULL);
+         read_enable_input_feedback_sounds(s);
+-    } else
+-        g_debug("This Gtk+ version doesn't have the GtkSettings::gtk-enable-input-feedback-sounds property.");
++    }
+ 
+     install_hook(GTK_TYPE_WINDOW, "show", &signal_id_widget_show);
+     install_hook(GTK_TYPE_WINDOW, "hide", &signal_id_widget_hide);

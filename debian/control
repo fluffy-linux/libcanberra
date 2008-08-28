@@ -6,7 +6,7 @@ Uploaders: Sjoerd Simons <sjoerd@debian.org>, Sebastian Dröge <slomo@debian.org
 Build-Depends: debhelper (>= 5), cdbs, m4, libltdl3-dev (>= 1.5.24), dpkg-dev (>= 1.14.13),
     libasound2-dev [!kfreebsd-i386 !kfreebsd-amd64 !hurd-i386],
     libvorbis-dev,
-    libgtk2.0-dev (>= 2.13.4),
+    libgtk2.0-dev (>= 2.12),
     gtk-doc-tools
 Standards-Version: 3.8.0
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
