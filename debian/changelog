@@ -10,6 +10,7 @@ libcanberra (0.9-1) experimental; urgency=low
     debian/README:
     + do not depends on GTK 2.13.4 yet
     + remove debug message about that from canberra-gtk-module
+  * Add tdb-dev dependency, for lookup caching.
 
  -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Wed, 10 Sep 2008 22:16:46 +0300
 
