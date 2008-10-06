@@ -1,4 +1,4 @@
-libcanberra (0.9-1) experimental; urgency=low
+libcanberra (0.10-1) experimental; urgency=low
 
   * New Upstream Version
   * Move "canberra-gtk-play" from libcanberra-gtk-dev in libcanberra-gtk0.

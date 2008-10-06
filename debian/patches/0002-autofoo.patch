@@ -1,28 +1,27 @@
-From 807134aa85e65e6f609ef96564e1d82c96b58920 Mon Sep 17 00:00:00 2001
+From ad20ac315bf9e01a7d2c6366a0b5d8bc8ac0017e Mon Sep 17 00:00:00 2001
 From: =?utf-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@gmail.com>
-Date: Wed, 10 Sep 2008 23:32:07 +0300
+Date: Mon, 6 Oct 2008 18:24:31 +0300
 Subject: [PATCH] autofoo
 
 ---
- Makefile.in          |  201 ++-
- aclocal.m4           |  253 ++--
- configure            |  610 ++++---
- doc/Makefile.in      |  121 +-
- doc/README           |  165 --
- gtkdoc/Makefile.in   |  122 +-
+ Makefile.in          |  208 ++-
+ aclocal.m4           |  265 ++--
+ config.h.in          |   61 +-
+ configure            | 1297 +++++++-------
+ doc/Makefile.in      |  123 +-
+ gtkdoc/Makefile.in   |  124 +-
  libltdl/Makefile.in  |    1 -
  libltdl/acinclude.m4 |   35 +-
  libltdl/aclocal.m4   |    4 +-
- libltdl/configure    | 4899 +++++++++++++++++++++++---------------------------
+ libltdl/configure    | 4905 +++++++++++++++++++++++---------------------------
  libltdl/ltdl.c       |   17 +-
  libltdl/ltmain.sh    |   12 +-
  ltmain.sh            |   12 +-
- src/Makefile.in      |  445 +++---
- 14 files changed, 3308 insertions(+), 3589 deletions(-)
- delete mode 100644 doc/README
+ src/Makefile.in      |  447 +++---
+ 14 files changed, 3677 insertions(+), 3834 deletions(-)
 
 diff --git a/Makefile.in b/Makefile.in
-index 3e4972d..95deb48 100644
+index 74abced..b6471bb 100644
 --- a/Makefile.in
 +++ b/Makefile.in
 @@ -1,8 +1,8 @@
@@ -92,16 +91,16 @@ index 3e4972d..95deb48 100644
  am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
  am__vpath_adj = case $$p in \
      $(srcdir)/*) f=`echo "$$p" | sed "s|^$$srcdirstrip/||"`;; \
-@@ -88,8 +91,6 @@ am__installdirs = "$(DESTDIR)$(docdir)" "$(DESTDIR)$(pkgconfigdir)"
- dist_docDATA_INSTALL = $(INSTALL_DATA)
- pkgconfigDATA_INSTALL = $(INSTALL_DATA)
- DATA = $(dist_doc_DATA) $(noinst_DATA) $(pkgconfig_DATA)
+@@ -91,8 +94,6 @@ pkgconfigDATA_INSTALL = $(INSTALL_DATA)
+ schemasDATA_INSTALL = $(INSTALL_DATA)
+ DATA = $(dist_doc_DATA) $(noinst_DATA) $(pkgconfig_DATA) \
+ 	$(schemas_DATA)
 -RECURSIVE_CLEAN_TARGETS = mostlyclean-recursive clean-recursive	\
 -  distclean-recursive maintainer-clean-recursive
  ETAGS = etags
  CTAGS = ctags
  DIST_SUBDIRS = $(SUBDIRS)
-@@ -107,6 +108,8 @@ distcleancheck_listfiles = find . -type f -print
+@@ -110,6 +111,8 @@ distcleancheck_listfiles = find . -type f -print
  ACLOCAL = @ACLOCAL@
  ALSA_CFLAGS = @ALSA_CFLAGS@
  ALSA_LIBS = @ALSA_LIBS@
@@ -110,7 +109,7 @@ index 3e4972d..95deb48 100644
  AMTAR = @AMTAR@
  AR = @AR@
  AS = @AS@
-@@ -115,14 +118,28 @@ AUTOHEADER = @AUTOHEADER@
+@@ -118,14 +121,28 @@ AUTOHEADER = @AUTOHEADER@
  AUTOMAKE = @AUTOMAKE@
  AWK = @AWK@
  BUILTIN_ALSA = @BUILTIN_ALSA@
@@ -139,7 +138,7 @@ index 3e4972d..95deb48 100644
  CPP = @CPP@
  CPPFLAGS = @CPPFLAGS@
  CXX = @CXX@
-@@ -139,6 +156,8 @@ ECHO_C = @ECHO_C@
+@@ -142,10 +159,14 @@ ECHO_C = @ECHO_C@
  ECHO_N = @ECHO_N@
  ECHO_T = @ECHO_T@
  EGREP = @EGREP@
@@ -148,7 +147,13 @@ index 3e4972d..95deb48 100644
  EXEEXT = @EXEEXT@
  F77 = @F77@
  FFLAGS = @FFLAGS@
-@@ -149,20 +168,39 @@ GST_CFLAGS = @GST_CFLAGS@
+ GCONFTOOL = @GCONFTOOL@
++GCONF_SCHEMAS_INSTALL_FALSE = @GCONF_SCHEMAS_INSTALL_FALSE@
++GCONF_SCHEMAS_INSTALL_TRUE = @GCONF_SCHEMAS_INSTALL_TRUE@
+ GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+ GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
+ GREP = @GREP@
+@@ -155,20 +176,39 @@ GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTKDOC_CHECK = @GTKDOC_CHECK@
  GTK_CFLAGS = @GTK_CFLAGS@
@@ -189,7 +194,7 @@ index 3e4972d..95deb48 100644
  INSTALL_PROGRAM = @INSTALL_PROGRAM@
  INSTALL_SCRIPT = @INSTALL_SCRIPT@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
-@@ -179,10 +217,11 @@ LTDLINCL = @LTDLINCL@
+@@ -185,10 +225,11 @@ LTDLINCL = @LTDLINCL@
  LTLIBICONV = @LTLIBICONV@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
@@ -202,7 +207,7 @@ index 3e4972d..95deb48 100644
  PACKAGE = @PACKAGE@
  PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
  PACKAGE_NAME = @PACKAGE_NAME@
-@@ -204,17 +243,21 @@ SHELL = @SHELL@
+@@ -210,17 +251,21 @@ SHELL = @SHELL@
  STRIP = @STRIP@
  TDB_CFLAGS = @TDB_CFLAGS@
  TDB_LIBS = @TDB_LIBS@
@@ -228,7 +233,7 @@ index 3e4972d..95deb48 100644
  am__include = @am__include@
  am__leading_dot = @am__leading_dot@
  am__quote = @am__quote@
-@@ -226,7 +269,6 @@ build_alias = @build_alias@
+@@ -232,7 +277,6 @@ build_alias = @build_alias@
  build_cpu = @build_cpu@
  build_os = @build_os@
  build_vendor = @build_vendor@
@@ -236,7 +241,7 @@ index 3e4972d..95deb48 100644
  datadir = @datadir@
  datarootdir = @datarootdir@
  docdir = @docdir@
-@@ -256,13 +298,9 @@ program_transform_name = @program_transform_name@
+@@ -262,13 +306,9 @@ program_transform_name = @program_transform_name@
  psdir = @psdir@
  sbindir = @sbindir@
  sharedstatedir = @sharedstatedir@
@@ -248,9 +253,9 @@ index 3e4972d..95deb48 100644
 -top_builddir = @top_builddir@
 -top_srcdir = @top_srcdir@
  dist_doc_DATA = README
- EXTRA_DIST = bootstrap.sh autogen.sh LGPL
+ EXTRA_DIST = bootstrap.sh autogen.sh LGPL libcanberra.schemas
  SUBDIRS = src gtkdoc libltdl doc
-@@ -313,7 +351,7 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+@@ -321,7 +361,7 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
  config.h: stamp-h1
  	@if test ! -f $@; then \
  	  rm -f stamp-h1; \
@@ -259,7 +264,7 @@ index 3e4972d..95deb48 100644
  	else :; fi
  
  stamp-h1: $(srcdir)/config.h.in $(top_builddir)/config.status
-@@ -339,9 +377,10 @@ clean-libtool:
+@@ -347,9 +387,10 @@ clean-libtool:
  
  distclean-libtool:
  	-rm -f libtool
@@ -271,7 +276,7 @@ index 3e4972d..95deb48 100644
  	@list='$(dist_doc_DATA)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
-@@ -358,7 +397,7 @@ uninstall-dist_docDATA:
+@@ -366,7 +407,7 @@ uninstall-dist_docDATA:
  	done
  install-pkgconfigDATA: $(pkgconfig_DATA)
  	@$(NORMAL_INSTALL)
@@ -280,7 +285,16 @@ index 3e4972d..95deb48 100644
  	@list='$(pkgconfig_DATA)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
-@@ -405,7 +444,8 @@ $(RECURSIVE_TARGETS):
+@@ -383,7 +424,7 @@ uninstall-pkgconfigDATA:
+ 	done
+ install-schemasDATA: $(schemas_DATA)
+ 	@$(NORMAL_INSTALL)
+-	test -z "$(schemasdir)" || $(MKDIR_P) "$(DESTDIR)$(schemasdir)"
++	test -z "$(schemasdir)" || $(mkdir_p) "$(DESTDIR)$(schemasdir)"
+ 	@list='$(schemas_DATA)'; for p in $$list; do \
+ 	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+ 	  f=$(am__strip_dir) \
+@@ -430,7 +471,8 @@ $(RECURSIVE_TARGETS):
  	  $(MAKE) $(AM_MAKEFLAGS) "$$target-am" || exit 1; \
  	fi; test -z "$$fail"
  
@@ -290,7 +304,7 @@ index 3e4972d..95deb48 100644
  	@failcom='exit 1'; \
  	for f in x $$MAKEFLAGS; do \
  	  case $$f in \
-@@ -449,8 +489,8 @@ ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
+@@ -474,8 +516,8 @@ ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
  	unique=`for i in $$list; do \
  	    if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
  	  done | \
@@ -301,7 +315,7 @@ index 3e4972d..95deb48 100644
  	mkid -fID $$unique
  tags: TAGS
  
-@@ -475,8 +515,8 @@ TAGS: tags-recursive $(HEADERS) $(SOURCES) config.h.in $(TAGS_DEPENDENCIES) \
+@@ -500,8 +542,8 @@ TAGS: tags-recursive $(HEADERS) $(SOURCES) config.h.in $(TAGS_DEPENDENCIES) \
  	unique=`for i in $$list; do \
  	    if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
  	  done | \
@@ -312,7 +326,7 @@ index 3e4972d..95deb48 100644
  	if test -z "$(ETAGS_ARGS)$$tags$$unique"; then :; else \
  	  test -n "$$unique" || unique=$$empty_fix; \
  	  $(ETAGS) $(ETAGSFLAGS) $(AM_ETAGSFLAGS) $(ETAGS_ARGS) \
-@@ -486,12 +526,13 @@ ctags: CTAGS
+@@ -511,12 +553,13 @@ ctags: CTAGS
  CTAGS: ctags-recursive $(HEADERS) $(SOURCES) config.h.in $(TAGS_DEPENDENCIES) \
  		$(TAGS_FILES) $(LISP)
  	tags=; \
@@ -328,7 +342,7 @@ index 3e4972d..95deb48 100644
  	test -z "$(CTAGS_ARGS)$$tags$$unique" \
  	  || $(CTAGS) $(CTAGSFLAGS) $(AM_CTAGSFLAGS) $(CTAGS_ARGS) \
  	     $$tags $$unique
-@@ -506,22 +547,24 @@ distclean-tags:
+@@ -531,22 +574,24 @@ distclean-tags:
  
  distdir: $(DISTFILES)
  	$(am__remove_distdir)
@@ -367,7 +381,7 @@ index 3e4972d..95deb48 100644
  	    if test -d $(srcdir)/$$file && test $$d != $(srcdir); then \
  	      cp -pR $(srcdir)/$$file $(distdir)$$dir || exit 1; \
  	    fi; \
-@@ -535,7 +578,7 @@ distdir: $(DISTFILES)
+@@ -560,7 +605,7 @@ distdir: $(DISTFILES)
  	list='$(DIST_SUBDIRS)'; for subdir in $$list; do \
  	  if test "$$subdir" = .; then :; else \
  	    test -d "$(distdir)/$$subdir" \
@@ -376,7 +390,7 @@ index 3e4972d..95deb48 100644
  	    || exit 1; \
  	    distdir=`$(am__cd) $(distdir) && pwd`; \
  	    top_distdir=`$(am__cd) $(top_distdir) && pwd`; \
-@@ -543,8 +586,6 @@ distdir: $(DISTFILES)
+@@ -568,8 +613,6 @@ distdir: $(DISTFILES)
  	      $(MAKE) $(AM_MAKEFLAGS) \
  	        top_distdir="$$top_distdir" \
  	        distdir="$$distdir/$$subdir" \
@@ -385,7 +399,7 @@ index 3e4972d..95deb48 100644
  	        distdir) \
  	      || exit 1; \
  	  fi; \
-@@ -552,7 +593,7 @@ distdir: $(DISTFILES)
+@@ -577,7 +620,7 @@ distdir: $(DISTFILES)
  	-find $(distdir) -type d ! -perm -777 -exec chmod a+rwx {} \; -o \
  	  ! -type d ! -perm -444 -links 1 -exec chmod a+r {} \; -o \
  	  ! -type d ! -perm -400 -exec chmod a+r {} \; -o \
@@ -394,7 +408,7 @@ index 3e4972d..95deb48 100644
  	|| chmod -R a+r $(distdir)
  dist-gzip: distdir
  	tardir=$(distdir) && $(am__tar) | GZIP=$(GZIP_ENV) gzip -c >$(distdir).tar.gz
-@@ -562,10 +603,6 @@ dist-bzip2: distdir
+@@ -587,10 +630,6 @@ dist-bzip2: distdir
  	tardir=$(distdir) && $(am__tar) | bzip2 -9 -c >$(distdir).tar.bz2
  	$(am__remove_distdir)
  
@@ -405,7 +419,7 @@ index 3e4972d..95deb48 100644
  dist-tarZ: distdir
  	tardir=$(distdir) && $(am__tar) | compress -c >$(distdir).tar.Z
  	$(am__remove_distdir)
-@@ -592,8 +629,6 @@ distcheck: dist
+@@ -617,8 +656,6 @@ distcheck: dist
  	  GZIP=$(GZIP_ENV) gunzip -c $(distdir).tar.gz | $(am__untar) ;;\
  	*.tar.bz2*) \
  	  bunzip2 -c $(distdir).tar.bz2 | $(am__untar) ;;\
@@ -414,7 +428,7 @@ index 3e4972d..95deb48 100644
  	*.tar.Z*) \
  	  uncompress -c $(distdir).tar.Z | $(am__untar) ;;\
  	*.shar.gz*) \
-@@ -633,7 +668,7 @@ distcheck: dist
+@@ -658,7 +695,7 @@ distcheck: dist
  	$(am__remove_distdir)
  	@(echo "$(distdir) archives ready for distribution: "; \
  	  list='$(DIST_ARCHIVES)'; for i in $$list; do echo $$i; done) | \
@@ -423,18 +437,18 @@ index 3e4972d..95deb48 100644
  distuninstallcheck:
  	@cd $(distuninstallcheck_dir) \
  	&& test `$(distuninstallcheck_listfiles) | wc -l` -le 1 \
-@@ -658,7 +693,7 @@ all-am: Makefile $(DATA) config.h
+@@ -683,7 +720,7 @@ all-am: Makefile $(DATA) config.h
  installdirs: installdirs-recursive
  installdirs-am:
- 	for dir in "$(DESTDIR)$(docdir)" "$(DESTDIR)$(pkgconfigdir)"; do \
+ 	for dir in "$(DESTDIR)$(docdir)" "$(DESTDIR)$(pkgconfigdir)" "$(DESTDIR)$(schemasdir)"; do \
 -	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 +	  test -z "$$dir" || $(mkdir_p) "$$dir"; \
  	done
  install: install-recursive
  install-exec: install-exec-recursive
-@@ -707,20 +742,12 @@ info-am:
- 
- install-data-am: install-dist_docDATA install-pkgconfigDATA
+@@ -733,20 +770,12 @@ info-am:
+ install-data-am: install-data-local install-dist_docDATA \
+ 	install-pkgconfigDATA install-schemasDATA
  
 -install-dvi: install-dvi-recursive
 -
@@ -453,11 +467,12 @@ index 3e4972d..95deb48 100644
  installcheck-am:
  
  maintainer-clean: maintainer-clean-recursive
-@@ -741,27 +768,27 @@ ps: ps-recursive
+@@ -767,29 +796,28 @@ ps: ps-recursive
  
  ps-am:
  
--uninstall-am: uninstall-dist_docDATA uninstall-pkgconfigDATA
+-uninstall-am: uninstall-dist_docDATA uninstall-pkgconfigDATA \
+-	uninstall-schemasDATA
 -
 -.MAKE: $(RECURSIVE_CLEAN_TARGETS) $(RECURSIVE_TARGETS) install-am \
 -	install-strip
@@ -469,17 +484,18 @@ index 3e4972d..95deb48 100644
 -	distclean distclean-generic distclean-hdr distclean-libtool \
 -	distclean-tags distcleancheck distdir distuninstallcheck dvi \
 -	dvi-am html html-am info info-am install install-am \
--	install-data install-data-am install-dist_docDATA install-dvi \
--	install-dvi-am install-exec install-exec-am install-html \
--	install-html-am install-info install-info-am install-man \
--	install-pdf install-pdf-am install-pkgconfigDATA install-ps \
--	install-ps-am install-strip installcheck installcheck-am \
+-	install-data install-data-am install-data-local \
+-	install-dist_docDATA install-dvi install-dvi-am install-exec \
+-	install-exec-am install-html install-html-am install-info \
+-	install-info-am install-man install-pdf install-pdf-am \
+-	install-pkgconfigDATA install-ps install-ps-am \
+-	install-schemasDATA install-strip installcheck installcheck-am \
 -	installdirs installdirs-am maintainer-clean \
 -	maintainer-clean-generic mostlyclean mostlyclean-generic \
 -	mostlyclean-libtool pdf pdf-am ps ps-am tags tags-recursive \
 -	uninstall uninstall-am uninstall-dist_docDATA \
 +uninstall-am: uninstall-dist_docDATA uninstall-info-am \
-+	uninstall-pkgconfigDATA
++	uninstall-pkgconfigDATA uninstall-schemasDATA
 +
 +uninstall-info: uninstall-info-recursive
 +
@@ -491,19 +507,20 @@ index 3e4972d..95deb48 100644
 +	distclean-recursive distclean-tags distcleancheck distdir \
 +	distuninstallcheck dvi dvi-am html html-am info info-am \
 +	install install-am install-data install-data-am \
-+	install-dist_docDATA install-exec install-exec-am install-info \
-+	install-info-am install-man install-pkgconfigDATA \
-+	install-strip installcheck installcheck-am installdirs \
-+	installdirs-am maintainer-clean maintainer-clean-generic \
++	install-data-local install-dist_docDATA install-exec \
++	install-exec-am install-info install-info-am install-man \
++	install-pkgconfigDATA install-schemasDATA install-strip \
++	installcheck installcheck-am installdirs installdirs-am \
++	maintainer-clean maintainer-clean-generic \
 +	maintainer-clean-recursive mostlyclean mostlyclean-generic \
 +	mostlyclean-libtool mostlyclean-recursive pdf pdf-am ps ps-am \
 +	tags tags-recursive uninstall uninstall-am \
 +	uninstall-dist_docDATA uninstall-info-am \
- 	uninstall-pkgconfigDATA
+ 	uninstall-pkgconfigDATA uninstall-schemasDATA
  
  
 diff --git a/aclocal.m4 b/aclocal.m4
-index e562c26..af83195 100644
+index 6c21daf..5c93eb7 100644
 --- a/aclocal.m4
 +++ b/aclocal.m4
 @@ -1,7 +1,7 @@
@@ -522,16 +539,42 @@ index e562c26..af83195 100644
  
 -m4_ifndef([AC_AUTOCONF_VERSION],
 -  [m4_copy([m4_PACKAGE_VERSION], [AC_AUTOCONF_VERSION])])dnl
--m4_if(AC_AUTOCONF_VERSION, [2.62],,
--[m4_warning([this file was generated for autoconf 2.62.
+-m4_if(AC_AUTOCONF_VERSION, [2.63],,
+-[m4_warning([this file was generated for autoconf 2.63.
 -You have another version of autoconf.  It may work, but is not guaranteed to.
 -If you have problems, you may need to regenerate the build system entirely.
 -To do so, use the procedure documented by the package, typically `autoreconf'.])])
 -
- # iconv.m4 serial AM6 (gettext-0.17)
- dnl Copyright (C) 2000-2002, 2007 Free Software Foundation, Inc.
- dnl This file is free software; the Free Software Foundation
-@@ -1209,7 +1201,7 @@ AC_DEFUN([AC_LIB_PREPARE_MULTILIB],
+ dnl AM_GCONF_SOURCE_2
+ dnl Defines GCONF_SCHEMA_CONFIG_SOURCE which is where you should install schemas
+ dnl  (i.e. pass to gconftool-2
+@@ -34,10 +26,8 @@ AC_DEFUN([AM_GCONF_SOURCE_2],
+     GCONF_SCHEMA_CONFIG_SOURCE=$GCONF_SCHEMA_INSTALL_SOURCE
+   fi
+ 
+-  AC_ARG_WITH([gconf-source],
+-	      AC_HELP_STRING([--with-gconf-source=sourceaddress],
+-			     [Config database for installing schema files.]),
+-	      [GCONF_SCHEMA_CONFIG_SOURCE="$withval"],)
++  AC_ARG_WITH(gconf-source, 
++  [  --with-gconf-source=sourceaddress      Config database for installing schema files.],GCONF_SCHEMA_CONFIG_SOURCE="$withval",)
+ 
+   AC_SUBST(GCONF_SCHEMA_CONFIG_SOURCE)
+   AC_MSG_RESULT([Using config source $GCONF_SCHEMA_CONFIG_SOURCE for schema installation])
+@@ -46,10 +36,8 @@ AC_DEFUN([AM_GCONF_SOURCE_2],
+     GCONF_SCHEMA_FILE_DIR='$(sysconfdir)/gconf/schemas'
+   fi
+ 
+-  AC_ARG_WITH([gconf-schema-file-dir],
+-	      AC_HELP_STRING([--with-gconf-schema-file-dir=dir],
+-			     [Directory for installing schema files.]),
+-	      [GCONF_SCHEMA_FILE_DIR="$withval"],)
++  AC_ARG_WITH(gconf-schema-file-dir, 
++  [  --with-gconf-schema-file-dir=dir        Directory for installing schema files.],GCONF_SCHEMA_FILE_DIR="$withval",)
+ 
+   AC_SUBST(GCONF_SCHEMA_FILE_DIR)
+   AC_MSG_RESULT([Using $GCONF_SCHEMA_FILE_DIR as install directory for schema files])
+@@ -1253,7 +1241,7 @@ AC_DEFUN([AC_LIB_PREPARE_MULTILIB],
  
  # libtool.m4 - Configure libtool for the host system. -*-Autoconf-*-
  
@@ -540,7 +583,7 @@ index e562c26..af83195 100644
  
  
  # AC_PROVIDE_IFELSE(MACRO-NAME, IF-PROVIDED, IF-NOT-PROVIDED)
-@@ -1833,7 +1825,6 @@ s390*-*linux*|sparc*-*linux*)
+@@ -1877,7 +1865,6 @@ s390*-*linux*|sparc*-*linux*)
        esac
        ;;
      *64-bit*)
@@ -548,7 +591,7 @@ index e562c26..af83195 100644
        case $host in
          x86_64-*kfreebsd*-gnu)
            LD="${LD-ld} -m elf_x86_64_fbsd"
-@@ -2896,13 +2887,11 @@ linux* | k*bsd*-gnu)
+@@ -2940,13 +2927,11 @@ linux* | k*bsd*-gnu)
    # Some rework will be needed to allow for fast_install
    # before this can be enabled.
    hardcode_into_libs=yes
@@ -563,7 +606,7 @@ index e562c26..af83195 100644
    fi
  
    # We used to test for /lib/ld.so.1 and disable shared libraries on
-@@ -2914,6 +2903,18 @@ linux* | k*bsd*-gnu)
+@@ -2958,6 +2943,18 @@ linux* | k*bsd*-gnu)
    dynamic_linker='GNU/Linux ld.so'
    ;;
  
@@ -582,7 +625,7 @@ index e562c26..af83195 100644
  netbsd*)
    version_type=sunos
    need_lib_prefix=no
-@@ -3695,7 +3696,7 @@ linux* | k*bsd*-gnu)
+@@ -3739,7 +3736,7 @@ linux* | k*bsd*-gnu)
    lt_cv_deplibs_check_method=pass_all
    ;;
  
@@ -591,7 +634,7 @@ index e562c26..af83195 100644
    if echo __ELF__ | $CC -E - | grep __ELF__ > /dev/null; then
      lt_cv_deplibs_check_method='match_pattern /lib[[^/]]+(\.so\.[[0-9]]+\.[[0-9]]+|_pic\.a)$'
    else
-@@ -4702,7 +4703,7 @@ case $host_os in
+@@ -4746,7 +4743,7 @@ case $host_os in
  	;;
      esac
      ;;
@@ -600,7 +643,7 @@ index e562c26..af83195 100644
      if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
        _LT_AC_TAGVAR(archive_cmds, $1)='$LD -Bshareable  -o $lib $predep_objects $libobjs $deplibs $postdep_objects $linker_flags'
        wlarc=
-@@ -6394,7 +6395,7 @@ AC_MSG_CHECKING([for $compiler option to produce PIC])
+@@ -6438,7 +6435,7 @@ AC_MSG_CHECKING([for $compiler option to produce PIC])
  	    ;;
  	esac
  	;;
@@ -609,7 +652,7 @@ index e562c26..af83195 100644
  	;;
        osf3* | osf4* | osf5*)
  	case $cc_basename in
-@@ -6771,6 +6772,9 @@ ifelse([$1],[CXX],[
+@@ -6815,6 +6812,9 @@ ifelse([$1],[CXX],[
    cygwin* | mingw*)
      _LT_AC_TAGVAR(export_symbols_cmds, $1)='$NM $libobjs $convenience | $global_symbol_pipe | $SED -e '\''/^[[BCDGRS]][[ ]]/s/.*[[ ]]\([[^ ]]*\)/\1 DATA/;/^.*[[ ]]__nm__/s/^.*[[ ]]__nm__\([[^ ]]*\)[[ ]][[^ ]]*/\1 DATA/;/^I[[ ]]/d;/^[[AITW]][[ ]]/s/.*[[ ]]//'\'' | sort | uniq > $export_symbols'
    ;;
@@ -619,7 +662,7 @@ index e562c26..af83195 100644
    *)
      _LT_AC_TAGVAR(export_symbols_cmds, $1)='$NM $libobjs $convenience | $global_symbol_pipe | $SED '\''s/.* //'\'' | sort | uniq > $export_symbols'
    ;;
-@@ -6979,12 +6983,13 @@ EOF
+@@ -7023,12 +7023,13 @@ EOF
    $echo "local: *; };" >> $output_objdir/$libname.ver~
  	  $CC '"$tmp_sharedflag""$tmp_addflag"' $libobjs $deplibs $compiler_flags ${wl}-soname $wl$soname ${wl}-version-script ${wl}$output_objdir/$libname.ver -o $lib'
  	fi
@@ -634,7 +677,7 @@ index e562c26..af83195 100644
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	_LT_AC_TAGVAR(archive_cmds, $1)='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
  	wlarc=
-@@ -7415,7 +7420,7 @@ _LT_EOF
+@@ -7459,7 +7460,7 @@ _LT_EOF
        _LT_AC_TAGVAR(link_all_deplibs, $1)=yes
        ;;
  
@@ -643,7 +686,7 @@ index e562c26..af83195 100644
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	_LT_AC_TAGVAR(archive_cmds, $1)='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
        else
-@@ -7992,7 +7997,7 @@ AC_CACHE_CHECK([whether deplibs are loaded by dlopen],
+@@ -8036,7 +8037,7 @@ AC_CACHE_CHECK([whether deplibs are loaded by dlopen],
      # at 6.2 and later dlopen does load deplibs.
      libltdl_cv_sys_dlopen_deplibs=yes
      ;;
@@ -652,7 +695,7 @@ index e562c26..af83195 100644
      libltdl_cv_sys_dlopen_deplibs=yes
      ;;
    openbsd*)
-@@ -8333,14 +8338,16 @@ fi])
+@@ -8377,14 +8378,16 @@ fi])
  # _PKG_CONFIG([VARIABLE], [COMMAND], [MODULES])
  # ---------------------------------------------
  m4_define([_PKG_CONFIG],
@@ -677,7 +720,7 @@ index e562c26..af83195 100644
  fi[]dnl
  ])# _PKG_CONFIG
  
-@@ -8384,9 +8391,9 @@ See the pkg-config man page for more details.])
+@@ -8428,9 +8431,9 @@ See the pkg-config man page for more details.])
  if test $pkg_failed = yes; then
          _PKG_SHORT_ERRORS_SUPPORTED
          if test $_pkg_short_errors_supported = yes; then
@@ -689,7 +732,7 @@ index e562c26..af83195 100644
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$$1[]_PKG_ERRORS" >&AS_MESSAGE_LOG_FD
-@@ -8421,7 +8428,7 @@ else
+@@ -8465,7 +8468,7 @@ else
  fi[]dnl
  ])# PKG_CHECK_MODULES
  
@@ -698,7 +741,7 @@ index e562c26..af83195 100644
  #
  # This file is free software; the Free Software Foundation
  # gives unlimited permission to copy and/or distribute it,
-@@ -8431,31 +8438,14 @@ fi[]dnl
+@@ -8475,31 +8478,14 @@ fi[]dnl
  # ----------------------------
  # Automake X.Y traces this macro to ensure aclocal.m4 has been
  # generated from the m4 files accompanying Automake X.Y.
@@ -733,7 +776,7 @@ index e562c26..af83195 100644
  
  # AM_AUX_DIR_EXPAND                                         -*- Autoconf -*-
  
-@@ -8512,14 +8502,14 @@ am_aux_dir=`cd $ac_aux_dir && pwd`
+@@ -8556,14 +8542,14 @@ am_aux_dir=`cd $ac_aux_dir && pwd`
  
  # AM_CONDITIONAL                                            -*- Autoconf -*-
  
@@ -750,7 +793,7 @@ index e562c26..af83195 100644
  
  # AM_CONDITIONAL(NAME, SHELL-CONDITION)
  # -------------------------------------
-@@ -8528,10 +8518,8 @@ AC_DEFUN([AM_CONDITIONAL],
+@@ -8572,10 +8558,8 @@ AC_DEFUN([AM_CONDITIONAL],
  [AC_PREREQ(2.52)dnl
   ifelse([$1], [TRUE],  [AC_FATAL([$0: invalid condition: $1])],
  	[$1], [FALSE], [AC_FATAL([$0: invalid condition: $1])])dnl
@@ -763,7 +806,7 @@ index e562c26..af83195 100644
  if $2; then
    $1_TRUE=
    $1_FALSE='#'
-@@ -8545,14 +8533,15 @@ AC_CONFIG_COMMANDS_PRE(
+@@ -8589,14 +8573,15 @@ AC_CONFIG_COMMANDS_PRE(
  Usually this means the macro was only invoked conditionally.]])
  fi])])
  
@@ -781,7 +824,7 @@ index e562c26..af83195 100644
  
  # There are a few dirty hacks below to avoid letting `AC_PROG_CC' be
  # written in clear, in which case automake, when reading aclocal.m4,
-@@ -8580,7 +8569,6 @@ AC_REQUIRE([AM_DEP_TRACK])dnl
+@@ -8624,7 +8609,6 @@ AC_REQUIRE([AM_DEP_TRACK])dnl
  ifelse([$1], CC,   [depcc="$CC"   am_compiler_list=],
         [$1], CXX,  [depcc="$CXX"  am_compiler_list=],
         [$1], OBJC, [depcc="$OBJC" am_compiler_list='gcc3 gcc'],
@@ -789,7 +832,7 @@ index e562c26..af83195 100644
         [$1], GCJ,  [depcc="$GCJ"  am_compiler_list='gcc3 gcc'],
                     [depcc="$$1"   am_compiler_list=])
  
-@@ -8646,7 +8634,6 @@ AC_CACHE_CHECK([dependency style of $depcc],
+@@ -8690,7 +8674,6 @@ AC_CACHE_CHECK([dependency style of $depcc],
         depfile=sub/conftest.Po tmpdepfile=sub/conftest.TPo \
         $SHELL ./depcomp $depcc -c -o sub/conftest.${OBJEXT-o} sub/conftest.c \
           >/dev/null 2>conftest.err &&
@@ -797,7 +840,7 @@ index e562c26..af83195 100644
         grep sub/conftst6.h sub/conftest.Po > /dev/null 2>&1 &&
         grep sub/conftest.${OBJEXT-o} sub/conftest.Po > /dev/null 2>&1 &&
         ${MAKE-make} -s -f confmf > /dev/null 2>&1; then
-@@ -8699,8 +8686,7 @@ if test "x$enable_dependency_tracking" != xno; then
+@@ -8743,8 +8726,7 @@ if test "x$enable_dependency_tracking" != xno; then
    AMDEPBACKSLASH='\'
  fi
  AM_CONDITIONAL([AMDEP], [test "x$enable_dependency_tracking" != xno])
@@ -807,7 +850,7 @@ index e562c26..af83195 100644
  ])
  
  # Generate code to set up dependency tracking.              -*- Autoconf -*-
-@@ -8725,9 +8711,8 @@ AC_DEFUN([_AM_OUTPUT_DEPENDENCY_COMMANDS],
+@@ -8769,9 +8751,8 @@ AC_DEFUN([_AM_OUTPUT_DEPENDENCY_COMMANDS],
    # some people rename them; so instead we look at the file content.
    # Grep'ing the first line is not enough: some people post-process
    # each Makefile.in and add a new line on top of each file to say so.
@@ -819,7 +862,7 @@ index e562c26..af83195 100644
      dirpart=`AS_DIRNAME("$mf")`
    else
      continue
-@@ -8774,14 +8759,14 @@ AC_DEFUN([AM_OUTPUT_DEPENDENCY_COMMANDS],
+@@ -8818,14 +8799,14 @@ AC_DEFUN([AM_OUTPUT_DEPENDENCY_COMMANDS],
  
  # Do all the work for Automake.                             -*- Autoconf -*-
  
@@ -837,7 +880,7 @@ index e562c26..af83195 100644
  
  # This macro actually does too much.  Some checks are only needed if
  # your package does certain things.  But this isn't really a big deal.
-@@ -8798,20 +8783,16 @@ AC_DEFUN([AM_OUTPUT_DEPENDENCY_COMMANDS],
+@@ -8842,20 +8823,16 @@ AC_DEFUN([AM_OUTPUT_DEPENDENCY_COMMANDS],
  # arguments mandatory, and then we can depend on a new Autoconf
  # release and drop the old call support.
  AC_DEFUN([AM_INIT_AUTOMAKE],
@@ -863,7 +906,7 @@ index e562c26..af83195 100644
  fi
  
  # test whether we have cygpath
-@@ -8831,9 +8812,6 @@ m4_ifval([$2],
+@@ -8875,9 +8852,6 @@ m4_ifval([$2],
   AC_SUBST([PACKAGE], [$1])dnl
   AC_SUBST([VERSION], [$2])],
  [_AM_SET_OPTIONS([$1])dnl
@@ -873,7 +916,7 @@ index e562c26..af83195 100644
   AC_SUBST([PACKAGE], ['AC_PACKAGE_TARNAME'])dnl
   AC_SUBST([VERSION], ['AC_PACKAGE_VERSION'])])dnl
  
-@@ -8869,10 +8847,6 @@ AC_PROVIDE_IFELSE([AC_PROG_CXX],
+@@ -8913,10 +8887,6 @@ AC_PROVIDE_IFELSE([AC_PROG_CXX],
                    [_AM_DEPENDENCIES(CXX)],
                    [define([AC_PROG_CXX],
                            defn([AC_PROG_CXX])[_AM_DEPENDENCIES(CXX)])])dnl
@@ -884,7 +927,7 @@ index e562c26..af83195 100644
  ])
  ])
  
-@@ -8886,17 +8860,16 @@ AC_PROVIDE_IFELSE([AC_PROG_OBJC],
+@@ -8930,17 +8900,16 @@ AC_PROVIDE_IFELSE([AC_PROG_OBJC],
  # our stamp files there.
  AC_DEFUN([_AC_AM_CONFIG_HEADER_HOOK],
  [# Compute $1's index in $config_headers.
@@ -904,7 +947,7 @@ index e562c26..af83195 100644
  
  # Copyright (C) 2001, 2003, 2005  Free Software Foundation, Inc.
  #
-@@ -8909,7 +8882,7 @@ echo "timestamp for $_am_arg" >`AS_DIRNAME(["$_am_arg"])`/stamp-h[]$_am_stamp_co
+@@ -8953,7 +8922,7 @@ echo "timestamp for $_am_arg" >`AS_DIRNAME(["$_am_arg"])`/stamp-h[]$_am_stamp_co
  # Define $install_sh.
  AC_DEFUN([AM_PROG_INSTALL_SH],
  [AC_REQUIRE([AM_AUX_DIR_EXPAND])dnl
@@ -913,7 +956,7 @@ index e562c26..af83195 100644
  AC_SUBST(install_sh)])
  
  # Copyright (C) 2003, 2005  Free Software Foundation, Inc.
-@@ -8985,14 +8958,13 @@ AC_MSG_RESULT([$_am_result])
+@@ -9029,14 +8998,13 @@ AC_MSG_RESULT([$_am_result])
  rm -f confinc confmf
  ])
  
@@ -930,7 +973,7 @@ index e562c26..af83195 100644
  
  # AM_PROG_CC_C_O
  # --------------
-@@ -9000,7 +8972,6 @@ rm -f confinc confmf
+@@ -9044,7 +9012,6 @@ rm -f confinc confmf
  AC_DEFUN([AM_PROG_CC_C_O],
  [AC_REQUIRE([AC_PROG_CC_C_O])dnl
  AC_REQUIRE([AM_AUX_DIR_EXPAND])dnl
@@ -938,7 +981,7 @@ index e562c26..af83195 100644
  # FIXME: we rely on the cache variable name because
  # there is no other way.
  set dummy $CC
-@@ -9013,22 +8984,18 @@ if eval "test \"`echo '$ac_cv_prog_cc_'${ac_cc}_c_o`\" != yes"; then
+@@ -9057,22 +9024,18 @@ if eval "test \"`echo '$ac_cv_prog_cc_'${ac_cc}_c_o`\" != yes"; then
     # and then we could set am__CC="\$(top_srcdir)/compile \$(CC)"
     CC="$am_aux_dir/compile $CC"
  fi
@@ -963,7 +1006,7 @@ index e562c26..af83195 100644
  
  # AM_MISSING_PROG(NAME, PROGRAM)
  # ------------------------------
-@@ -9044,7 +9011,6 @@ AC_SUBST($1)])
+@@ -9088,7 +9051,6 @@ AC_SUBST($1)])
  # If it does, set am_missing_run to use it, otherwise, to nothing.
  AC_DEFUN([AM_MISSING_HAS_RUN],
  [AC_REQUIRE([AM_AUX_DIR_EXPAND])dnl
@@ -971,7 +1014,7 @@ index e562c26..af83195 100644
  test x"${MISSING+set}" = xset || MISSING="\${SHELL} $am_aux_dir/missing"
  # Use eval to expand $SHELL
  if eval "$MISSING --run true"; then
-@@ -9055,7 +9021,7 @@ else
+@@ -9099,7 +9061,7 @@ else
  fi
  ])
  
@@ -980,7 +1023,7 @@ index e562c26..af83195 100644
  #
  # This file is free software; the Free Software Foundation
  # gives unlimited permission to copy and/or distribute it,
-@@ -9063,23 +9029,60 @@ fi
+@@ -9107,23 +9069,60 @@ fi
  
  # AM_PROG_MKDIR_P
  # ---------------
@@ -1057,7 +1100,7 @@ index e562c26..af83195 100644
  
  # Helper functions for option handling.                     -*- Autoconf -*-
  
-@@ -9191,21 +9194,9 @@ dnl Don't test for $cross_compiling = yes, because it might be `maybe'.
+@@ -9235,21 +9234,9 @@ dnl Don't test for $cross_compiling = yes, because it might be `maybe'.
  if test "$cross_compiling" != no; then
    AC_CHECK_TOOL([STRIP], [strip], :)
  fi
@@ -1080,27 +1123,592 @@ index e562c26..af83195 100644
  # Check how to create a tarball.                            -*- Autoconf -*-
  
  # Copyright (C) 2004, 2005  Free Software Foundation, Inc.
+diff --git a/config.h.in b/config.h.in
+index 2d91b52..48350ee 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -1,8 +1,5 @@
+ /* config.h.in.  Generated from configure.ac by autoheader.  */
+ 
+-/* Define if building universal (internal helper macro) */
+-#undef AC_APPLE_UNIVERSAL_BUILD
+-
+ /* Canonical host string. */
+ #undef CANONICAL_HOST
+ 
+@@ -178,41 +175,15 @@
+ /* Define to 1 if you have the ANSI C header files. */
+ #undef STDC_HEADERS
+ 
+-/* Enable extensions on AIX 3, Interix.  */
+-#ifndef _ALL_SOURCE
+-# undef _ALL_SOURCE
+-#endif
+-/* Enable GNU extensions on systems that have them.  */
+-#ifndef _GNU_SOURCE
+-# undef _GNU_SOURCE
+-#endif
+-/* Enable threading extensions on Solaris.  */
+-#ifndef _POSIX_PTHREAD_SEMANTICS
+-# undef _POSIX_PTHREAD_SEMANTICS
+-#endif
+-/* Enable extensions on HP NonStop.  */
+-#ifndef _TANDEM_SOURCE
+-# undef _TANDEM_SOURCE
+-#endif
+-/* Enable general extensions on Solaris.  */
+-#ifndef __EXTENSIONS__
+-# undef __EXTENSIONS__
+-#endif
+-
+-
+ /* Version number of package */
+ #undef VERSION
+ 
+ /* Define WORDS_BIGENDIAN to 1 if your processor stores words with the most
+-   significant byte first (like Motorola and SPARC, unlike Intel). */
+-#if defined AC_APPLE_UNIVERSAL_BUILD
+-# if defined __BIG_ENDIAN__
+-#  define WORDS_BIGENDIAN 1
+-# endif
+-#else
+-# ifndef WORDS_BIGENDIAN
+-#  undef WORDS_BIGENDIAN
+-# endif
++   significant byte first (like Motorola and SPARC, unlike Intel and VAX). */
++#if defined __BIG_ENDIAN__
++# define WORDS_BIGENDIAN 1
++#elif ! defined __LITTLE_ENDIAN__
++# undef WORDS_BIGENDIAN
+ #endif
+ 
+ /* Number of bits in a file offset, on hosts where this is settable. */
+@@ -231,6 +202,28 @@
+ /* Define to 1 if you need to in order for `stat' and other things to work. */
+ #undef _POSIX_SOURCE
+ 
++/* Enable extensions on AIX 3, Interix.  */
++#ifndef _ALL_SOURCE
++# undef _ALL_SOURCE
++#endif
++/* Enable GNU extensions on systems that have them.  */
++#ifndef _GNU_SOURCE
++# undef _GNU_SOURCE
++#endif
++/* Enable threading extensions on Solaris.  */
++#ifndef _POSIX_PTHREAD_SEMANTICS
++# undef _POSIX_PTHREAD_SEMANTICS
++#endif
++/* Enable extensions on HP NonStop.  */
++#ifndef _TANDEM_SOURCE
++# undef _TANDEM_SOURCE
++#endif
++/* Enable general extensions on Solaris.  */
++#ifndef __EXTENSIONS__
++# undef __EXTENSIONS__
++#endif
++
++
+ /* Define to empty if `const' does not conform to ANSI C. */
+ #undef const
+ 
 diff --git a/configure b/configure
-index 0d4e05b..18fc149 100755
+index bc02da6..838bfec 100755
 --- a/configure
 +++ b/configure
-@@ -832,7 +832,6 @@ target_alias
- INSTALL_PROGRAM
- INSTALL_SCRIPT
- INSTALL_DATA
--am__isrc
- CYGPATH_W
- PACKAGE
- VERSION
-@@ -844,7 +843,6 @@ MAKEINFO
- install_sh
- STRIP
- INSTALL_STRIP_PROGRAM
+@@ -1,6 +1,6 @@
+ #! /bin/sh
+ # Guess values for system-dependent variables and create Makefiles.
+-# Generated by GNU Autoconf 2.63 for libcanberra 0.10.
++# Generated by GNU Autoconf 2.62 for libcanberra 0.10.
+ #
+ # Report bugs to <mzyvopnaoreen (at) 0pointer (dot) de>.
+ #
+@@ -792,210 +792,208 @@ ac_includes_default="\
+ #endif"
+ 
+ enable_option_checking=no
+-ac_subst_vars='LTLIBOBJS
+-LIBOBJS
+-GTK_DOC_USE_LIBTOOL_FALSE
+-GTK_DOC_USE_LIBTOOL_TRUE
+-ENABLE_GTK_DOC_FALSE
+-ENABLE_GTK_DOC_TRUE
+-GTKDOC_CHECK
+-HTML_DIR
+-BUILTIN_NULL_FALSE
+-BUILTIN_NULL_TRUE
+-BUILTIN_GSTREAMER_FALSE
+-BUILTIN_GSTREAMER_TRUE
+-BUILTIN_OSS_FALSE
+-BUILTIN_OSS_TRUE
+-BUILTIN_ALSA_FALSE
+-BUILTIN_ALSA_TRUE
+-BUILTIN_PULSE_FALSE
+-BUILTIN_PULSE_TRUE
+-BUILTIN_DSO_FALSE
+-BUILTIN_DSO_TRUE
+-HAVE_NULL_FALSE
+-HAVE_NULL_TRUE
+-HAVE_GSTREAMER_FALSE
+-HAVE_GSTREAMER_TRUE
+-HAVE_OSS_FALSE
+-HAVE_OSS_TRUE
+-HAVE_ALSA_FALSE
+-HAVE_ALSA_TRUE
+-HAVE_PULSE_FALSE
+-HAVE_PULSE_TRUE
+-BUILTIN_NULL
+-BUILTIN_GSTREAMER
+-BUILTIN_OSS
+-BUILTIN_ALSA
+-BUILTIN_PULSE
+-BUILTIN_DSO
+-HAVE_NULL
+-HAVE_GSTREAMER
+-HAVE_OSS
+-HAVE_ALSA
+-HAVE_PULSE
+-HAVE_DSO
+-VORBIS_LIBS
+-VORBIS_CFLAGS
+-USE_LYNX_FALSE
+-USE_LYNX_TRUE
+-have_lynx
+-HAVE_CACHE_FALSE
+-HAVE_CACHE_TRUE
+-HAVE_CACHE
+-HAVE_TDB_FALSE
+-HAVE_TDB_TRUE
+-HAVE_TDB
+-TDB_LIBS
+-TDB_CFLAGS
+-HAVE_GTK_FALSE
+-HAVE_GTK_TRUE
+-HAVE_GTK
+-GTK_MODULES_DIR
+-GCONF_SCHEMAS_INSTALL_FALSE
+-GCONF_SCHEMAS_INSTALL_TRUE
+-GCONF_SCHEMA_FILE_DIR
+-GCONF_SCHEMA_CONFIG_SOURCE
+-GCONFTOOL
+-GTK_LIBS
+-GTK_CFLAGS
+-GSTREAMER_LIBS
+-GSTREAMER_CFLAGS
+-GST_LIBS
+-GST_CFLAGS
+-PULSE_LIBS
+-PULSE_CFLAGS
+-ALSA_LIBS
+-ALSA_CFLAGS
+-PKG_CONFIG
+-have_pkg_config
+-LTLIBICONV
+-LIBICONV
+-PTHREAD_CFLAGS
+-PTHREAD_LIBS
+-PTHREAD_CC
+-acx_pthread_config
+-USE_VERSION_SCRIPT_FALSE
+-USE_VERSION_SCRIPT_TRUE
+-OS_IS_WIN32_FALSE
+-OS_IS_WIN32_TRUE
+-subdirs
+-LIBLTDL
+-LTDLINCL
+-LIBTOOL
+-ac_ct_F77
+-FFLAGS
+-F77
+-CXXCPP
+-OBJDUMP
+-AS
+-DLLTOOL
+-NMEDIT
+-DSYMUTIL
+-RANLIB
+-AR
+-ECHO
+-LN_S
+-SED
+-CONVENIENCE_LTDL_FALSE
+-CONVENIENCE_LTDL_TRUE
+-INSTALL_LTDL_FALSE
+-INSTALL_LTDL_TRUE
+-am__fastdepCXX_FALSE
+-am__fastdepCXX_TRUE
+-CXXDEPMODE
+-ac_ct_CXX
+-CXXFLAGS
+-CXX
+-EGREP
+-GREP
+-CPP
+-am__fastdepCC_FALSE
+-am__fastdepCC_TRUE
+-CCDEPMODE
+-AMDEPBACKSLASH
+-AMDEP_FALSE
+-AMDEP_TRUE
+-am__quote
+-am__include
+-DEPDIR
+-OBJEXT
+-EXEEXT
+-ac_ct_CC
+-CPPFLAGS
+-LDFLAGS
+-CFLAGS
+-CC
+-host_os
+-host_vendor
+-host_cpu
+-host
+-build_os
+-build_vendor
+-build_cpu
+-build
+-LIBCANBERRA_GTK_VERSION_INFO
+-LIBCANBERRA_VERSION_INFO
+-PACKAGE_URL
+-am__untar
+-am__tar
+-AMTAR
+-am__leading_dot
+-SET_MAKE
+-AWK
+-mkdir_p
 -MKDIR_P
- mkdir_p
- AWK
- SET_MAKE
-@@ -2190,8 +2188,7 @@ ac_config_headers="$ac_config_headers config.h"
+-INSTALL_STRIP_PROGRAM
+-STRIP
+-install_sh
+-MAKEINFO
+-AUTOHEADER
+-AUTOMAKE
+-AUTOCONF
+-ACLOCAL
+-VERSION
+-PACKAGE
+-CYGPATH_W
+-am__isrc
+-INSTALL_DATA
+-INSTALL_SCRIPT
+-INSTALL_PROGRAM
+-target_alias
+-host_alias
+-build_alias
+-LIBS
+-ECHO_T
+-ECHO_N
+-ECHO_C
+-DEFS
+-mandir
+-localedir
+-libdir
+-psdir
+-pdfdir
+-dvidir
+-htmldir
+-infodir
+-docdir
+-oldincludedir
+-includedir
+-localstatedir
+-sharedstatedir
+-sysconfdir
+-datadir
+-datarootdir
+-libexecdir
+-sbindir
+-bindir
+-program_transform_name
+-prefix
+-exec_prefix
+-PACKAGE_BUGREPORT
+-PACKAGE_STRING
+-PACKAGE_VERSION
+-PACKAGE_TARNAME
+-PACKAGE_NAME
++ac_subst_vars='SHELL
+ PATH_SEPARATOR
+-SHELL'
++PACKAGE_NAME
++PACKAGE_TARNAME
++PACKAGE_VERSION
++PACKAGE_STRING
++PACKAGE_BUGREPORT
++exec_prefix
++prefix
++program_transform_name
++bindir
++sbindir
++libexecdir
++datarootdir
++datadir
++sysconfdir
++sharedstatedir
++localstatedir
++includedir
++oldincludedir
++docdir
++infodir
++htmldir
++dvidir
++pdfdir
++psdir
++libdir
++localedir
++mandir
++DEFS
++ECHO_C
++ECHO_N
++ECHO_T
++LIBS
++build_alias
++host_alias
++target_alias
++INSTALL_PROGRAM
++INSTALL_SCRIPT
++INSTALL_DATA
++CYGPATH_W
++PACKAGE
++VERSION
++ACLOCAL
++AUTOCONF
++AUTOMAKE
++AUTOHEADER
++MAKEINFO
++install_sh
++STRIP
++INSTALL_STRIP_PROGRAM
++mkdir_p
++AWK
++SET_MAKE
++am__leading_dot
++AMTAR
++am__tar
++am__untar
++PACKAGE_URL
++LIBCANBERRA_VERSION_INFO
++LIBCANBERRA_GTK_VERSION_INFO
++build
++build_cpu
++build_vendor
++build_os
++host
++host_cpu
++host_vendor
++host_os
++CC
++CFLAGS
++LDFLAGS
++CPPFLAGS
++ac_ct_CC
++EXEEXT
++OBJEXT
++DEPDIR
++am__include
++am__quote
++AMDEP_TRUE
++AMDEP_FALSE
++AMDEPBACKSLASH
++CCDEPMODE
++am__fastdepCC_TRUE
++am__fastdepCC_FALSE
++CPP
++GREP
++EGREP
++CXX
++CXXFLAGS
++ac_ct_CXX
++CXXDEPMODE
++am__fastdepCXX_TRUE
++am__fastdepCXX_FALSE
++INSTALL_LTDL_TRUE
++INSTALL_LTDL_FALSE
++CONVENIENCE_LTDL_TRUE
++CONVENIENCE_LTDL_FALSE
++SED
++LN_S
++ECHO
++AR
++RANLIB
++DSYMUTIL
++NMEDIT
++DLLTOOL
++AS
++OBJDUMP
++CXXCPP
++F77
++FFLAGS
++ac_ct_F77
++LIBTOOL
++LTDLINCL
++LIBLTDL
++subdirs
++OS_IS_WIN32_TRUE
++OS_IS_WIN32_FALSE
++USE_VERSION_SCRIPT_TRUE
++USE_VERSION_SCRIPT_FALSE
++acx_pthread_config
++PTHREAD_CC
++PTHREAD_LIBS
++PTHREAD_CFLAGS
++LIBICONV
++LTLIBICONV
++have_pkg_config
++PKG_CONFIG
++ALSA_CFLAGS
++ALSA_LIBS
++PULSE_CFLAGS
++PULSE_LIBS
++GST_CFLAGS
++GST_LIBS
++GSTREAMER_CFLAGS
++GSTREAMER_LIBS
++GTK_CFLAGS
++GTK_LIBS
++GCONFTOOL
++GCONF_SCHEMA_CONFIG_SOURCE
++GCONF_SCHEMA_FILE_DIR
++GCONF_SCHEMAS_INSTALL_TRUE
++GCONF_SCHEMAS_INSTALL_FALSE
++GTK_MODULES_DIR
++HAVE_GTK
++HAVE_GTK_TRUE
++HAVE_GTK_FALSE
++TDB_CFLAGS
++TDB_LIBS
++HAVE_TDB
++HAVE_TDB_TRUE
++HAVE_TDB_FALSE
++HAVE_CACHE
++HAVE_CACHE_TRUE
++HAVE_CACHE_FALSE
++have_lynx
++USE_LYNX_TRUE
++USE_LYNX_FALSE
++VORBIS_CFLAGS
++VORBIS_LIBS
++HAVE_DSO
++HAVE_PULSE
++HAVE_ALSA
++HAVE_OSS
++HAVE_GSTREAMER
++HAVE_NULL
++BUILTIN_DSO
++BUILTIN_PULSE
++BUILTIN_ALSA
++BUILTIN_OSS
++BUILTIN_GSTREAMER
++BUILTIN_NULL
++HAVE_PULSE_TRUE
++HAVE_PULSE_FALSE
++HAVE_ALSA_TRUE
++HAVE_ALSA_FALSE
++HAVE_OSS_TRUE
++HAVE_OSS_FALSE
++HAVE_GSTREAMER_TRUE
++HAVE_GSTREAMER_FALSE
++HAVE_NULL_TRUE
++HAVE_NULL_FALSE
++BUILTIN_DSO_TRUE
++BUILTIN_DSO_FALSE
++BUILTIN_PULSE_TRUE
++BUILTIN_PULSE_FALSE
++BUILTIN_ALSA_TRUE
++BUILTIN_ALSA_FALSE
++BUILTIN_OSS_TRUE
++BUILTIN_OSS_FALSE
++BUILTIN_GSTREAMER_TRUE
++BUILTIN_GSTREAMER_FALSE
++BUILTIN_NULL_TRUE
++BUILTIN_NULL_FALSE
++HTML_DIR
++GTKDOC_CHECK
++ENABLE_GTK_DOC_TRUE
++ENABLE_GTK_DOC_FALSE
++GTK_DOC_USE_LIBTOOL_TRUE
++GTK_DOC_USE_LIBTOOL_FALSE
++LIBOBJS
++LTLIBOBJS'
+ ac_subst_files=''
+ ac_user_opts='
+ enable_option_checking
+@@ -1476,9 +1474,9 @@ fi
+ if test -n "$ac_unrecognized_opts"; then
+   case $enable_option_checking in
+     no) ;;
+-    fatal) { $as_echo "$as_me: error: unrecognized options: $ac_unrecognized_opts" >&2
++    fatal) { $as_echo "$as_me: error: Unrecognized options: $ac_unrecognized_opts" >&2
+    { (exit 1); exit 1; }; } ;;
+-    *)     $as_echo "$as_me: WARNING: unrecognized options: $ac_unrecognized_opts" >&2 ;;
++    *)     $as_echo "$as_me: WARNING: Unrecognized options: $ac_unrecognized_opts" >&2 ;;
+   esac
+ fi
+ 
+@@ -1531,7 +1529,7 @@ test "$silent" = yes && exec 6>/dev/null
+ ac_pwd=`pwd` && test -n "$ac_pwd" &&
+ ac_ls_di=`ls -di .` &&
+ ac_pwd_ls_di=`cd "$ac_pwd" && ls -di .` ||
+-  { $as_echo "$as_me: error: working directory cannot be determined" >&2
++  { $as_echo "$as_me: error: Working directory cannot be determined" >&2
+    { (exit 1); exit 1; }; }
+ test "X$ac_ls_di" = "X$ac_pwd_ls_di" ||
+   { $as_echo "$as_me: error: pwd does not report name of working directory" >&2
+@@ -1715,10 +1713,8 @@ Optional Packages:
+   --with-gnu-ld           assume the C compiler uses GNU ld default=no
+   --with-libiconv-prefix[=DIR]  search for libiconv in DIR/include and DIR/lib
+   --without-libiconv-prefix     don't search for libiconv in includedir and libdir
+-  --with-gconf-source=sourceaddress
+-                          Config database for installing schema files.
+-  --with-gconf-schema-file-dir=dir
+-                          Directory for installing schema files.
++  --with-gconf-source=sourceaddress      Config database for installing schema files.
++  --with-gconf-schema-file-dir=dir        Directory for installing schema files.
+   --with-builtin          Choose builtin driver
+   --with-html-dir=PATH    path to installed docs
+ 
+@@ -1819,7 +1815,7 @@ test -n "$ac_init_help" && exit $ac_status
+ if $ac_init_version; then
+   cat <<\_ACEOF
+ libcanberra configure 0.10
+-generated by GNU Autoconf 2.63
++generated by GNU Autoconf 2.62
+ 
+ Copyright (C) 1992, 1993, 1994, 1995, 1996, 1998, 1999, 2000, 2001,
+ 2002, 2003, 2004, 2005, 2006, 2007, 2008 Free Software Foundation, Inc.
+@@ -1833,7 +1829,7 @@ This file contains any messages produced by compilers while
+ running configure, to aid debugging if configure makes a mistake.
+ 
+ It was created by libcanberra $as_me 0.10, which was
+-generated by GNU Autoconf 2.63.  Invocation command line was
++generated by GNU Autoconf 2.62.  Invocation command line was
+ 
+   $ $0 $@
+ 
+@@ -1956,8 +1952,8 @@ _ASBOX
+     case $ac_val in #(
+     *${as_nl}*)
+       case $ac_var in #(
+-      *_cv_*) { $as_echo "$as_me:$LINENO: WARNING: cache variable $ac_var contains a newline" >&5
+-$as_echo "$as_me: WARNING: cache variable $ac_var contains a newline" >&2;} ;;
++      *_cv_*) { $as_echo "$as_me:$LINENO: WARNING: Cache variable $ac_var contains a newline." >&5
++$as_echo "$as_me: WARNING: Cache variable $ac_var contains a newline." >&2;} ;;
+       esac
+       case $ac_var in #(
+       _ | IFS | as_nl) ;; #(
+@@ -2160,8 +2156,6 @@ $as_echo "$as_me:   current value: \`$ac_new_val'" >&2;}
+   fi
+ done
+ if $ac_cache_corrupted; then
+-  { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+   { $as_echo "$as_me:$LINENO: error: changes in the environment can compromise the build" >&5
+ $as_echo "$as_me: error: changes in the environment can compromise the build" >&2;}
+   { { $as_echo "$as_me:$LINENO: error: run \`make distclean' and/or \`rm $cache_file' and start over" >&5
+@@ -2205,8 +2199,7 @@ ac_config_headers="$ac_config_headers config.h"
  
  
  
@@ -1110,7 +1718,7 @@ index 0d4e05b..18fc149 100755
  ac_aux_dir=
  for ac_dir in "$srcdir" "$srcdir/.." "$srcdir/../.."; do
    if test -f "$ac_dir/install-sh"; then
-@@ -2384,53 +2381,38 @@ else
+@@ -2399,53 +2392,38 @@ else
  $as_echo "$as_me: WARNING: \`missing' script is too old or missing" >&2;}
  fi
  
@@ -1193,7 +1801,7 @@ index 0d4e05b..18fc149 100755
  
  for ac_prog in gawk mawk nawk awk
  do
-@@ -2514,16 +2496,12 @@ else
+@@ -2529,16 +2507,12 @@ else
  fi
  rmdir .tst 2>/dev/null
  
@@ -1214,7 +1822,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  # test whether we have cygpath
-@@ -2566,7 +2544,7 @@ AUTOHEADER=${AUTOHEADER-"${am_missing_run}autoheader"}
+@@ -2581,7 +2555,7 @@ AUTOHEADER=${AUTOHEADER-"${am_missing_run}autoheader"}
  
  MAKEINFO=${MAKEINFO-"${am_missing_run}makeinfo"}
  
@@ -1223,7 +1831,22 @@ index 0d4e05b..18fc149 100755
  
  # Installed binaries are usually stripped using `strip' when the user
  # run `make install-strip'.  However `strip' might not be the right
-@@ -2670,7 +2648,7 @@ else
+@@ -2670,8 +2644,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     STRIP=$ac_ct_STRIP
+@@ -2681,7 +2659,7 @@ else
  fi
  
  fi
@@ -1232,7 +1855,117 @@ index 0d4e05b..18fc149 100755
  
  # We need awk for the "check" target.  The system "awk" is bad on
  # some platforms.
-@@ -3775,7 +3753,9 @@ if test "x$enable_dependency_tracking" != xno; then
+@@ -2890,8 +2868,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     CC=$ac_ct_CC
+@@ -3090,8 +3072,12 @@ done
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     CC=$ac_ct_CC
+@@ -3101,13 +3087,11 @@ fi
+ fi
+ 
+ 
+-test -z "$CC" && { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: no acceptable C compiler found in \$PATH
++test -z "$CC" && { { $as_echo "$as_me:$LINENO: error: no acceptable C compiler found in \$PATH
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: no acceptable C compiler found in \$PATH
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ 
+ # Provide some information about the compiler.
+ $as_echo "$as_me:$LINENO: checking for C compiler version" >&5
+@@ -3237,13 +3221,11 @@ if test -z "$ac_file"; then
+   $as_echo "$as_me: failed program was:" >&5
+ sed 's/^/| /' conftest.$ac_ext >&5
+ 
+-{ { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+ { { $as_echo "$as_me:$LINENO: error: C compiler cannot create executables
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: C compiler cannot create executables
+ See \`config.log' for more details." >&2;}
+-   { (exit 77); exit 77; }; }; }
++   { (exit 77); exit 77; }; }
+ fi
+ 
+ ac_exeext=$ac_cv_exeext
+@@ -3271,15 +3253,13 @@ $as_echo "$ac_try_echo") >&5
+     if test "$cross_compiling" = maybe; then
+ 	cross_compiling=yes
+     else
+-	{ { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: cannot run C compiled programs.
++	{ { $as_echo "$as_me:$LINENO: error: cannot run C compiled programs.
+ If you meant to cross compile, use \`--host'.
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: cannot run C compiled programs.
+ If you meant to cross compile, use \`--host'.
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+     fi
+   fi
+ fi
+@@ -3322,13 +3302,11 @@ for ac_file in conftest.exe conftest conftest.*; do
+   esac
+ done
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: cannot compute suffix of executables: cannot compile and link
++  { { $as_echo "$as_me:$LINENO: error: cannot compute suffix of executables: cannot compile and link
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: cannot compute suffix of executables: cannot compile and link
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ fi
+ 
+ rm -f conftest$ac_cv_exeext
+@@ -3382,13 +3360,11 @@ else
+   $as_echo "$as_me: failed program was:" >&5
+ sed 's/^/| /' conftest.$ac_ext >&5
+ 
+-{ { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+ { { $as_echo "$as_me:$LINENO: error: cannot compute suffix of object files: cannot compile
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: cannot compute suffix of object files: cannot compile
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ fi
+ 
+ rm -f conftest.$ac_cv_objext conftest.$ac_ext
+@@ -3788,7 +3764,9 @@ if test "x$enable_dependency_tracking" != xno; then
    am_depcomp="$ac_aux_dir/depcomp"
    AMDEPBACKSLASH='\'
  fi
@@ -1243,7 +1976,7 @@ index 0d4e05b..18fc149 100755
    AMDEP_TRUE=
    AMDEP_FALSE='#'
  else
-@@ -3785,6 +3765,7 @@ fi
+@@ -3798,6 +3776,7 @@ fi
  
  
  
@@ -1251,7 +1984,7 @@ index 0d4e05b..18fc149 100755
  depcc="$CC"   am_compiler_list=
  
  { $as_echo "$as_me:$LINENO: checking dependency style of $depcc" >&5
-@@ -3852,7 +3833,6 @@ else
+@@ -3865,7 +3844,6 @@ else
         depfile=sub/conftest.Po tmpdepfile=sub/conftest.TPo \
         $SHELL ./depcomp $depcc -c -o sub/conftest.${OBJEXT-o} sub/conftest.c \
           >/dev/null 2>conftest.err &&
@@ -1259,7 +1992,7 @@ index 0d4e05b..18fc149 100755
         grep sub/conftst6.h sub/conftest.Po > /dev/null 2>&1 &&
         grep sub/conftest.${OBJEXT-o} sub/conftest.Po > /dev/null 2>&1 &&
         ${MAKE-make} -s -f confmf > /dev/null 2>&1; then
-@@ -3882,7 +3862,9 @@ fi
+@@ -3895,7 +3873,9 @@ fi
  $as_echo "$am_cv_CC_dependencies_compiler_type" >&6; }
  CCDEPMODE=depmode=$am_cv_CC_dependencies_compiler_type
  
@@ -1270,7 +2003,7 @@ index 0d4e05b..18fc149 100755
    test "x$enable_dependency_tracking" != xno \
    && test "$am_cv_CC_dependencies_compiler_type" = gcc3; then
    am__fastdepCC_TRUE=
-@@ -4226,7 +4208,6 @@ if eval "test \"`echo '$ac_cv_prog_cc_'${ac_cc}_c_o`\" != yes"; then
+@@ -4239,7 +4219,6 @@ if eval "test \"`echo '$ac_cv_prog_cc_'${ac_cc}_c_o`\" != yes"; then
  fi
  
  
@@ -1278,7 +2011,59 @@ index 0d4e05b..18fc149 100755
  ac_ext=c
  ac_cpp='$CPP $CPPFLAGS'
  ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
-@@ -5576,7 +5557,6 @@ else
+@@ -4461,13 +4440,11 @@ rm -f conftest.err conftest.$ac_ext
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
++  { { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ fi
+ 
+ ac_ext=c
+@@ -4900,9 +4877,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -5045,7 +5021,7 @@ fi
+ $as_echo "$ac_cv_header_minix_config_h" >&6; }
+ 
+ fi
+-if test "x$ac_cv_header_minix_config_h" = x""yes; then
++if test $ac_cv_header_minix_config_h = yes; then
+   MINIX=yes
+ else
+   MINIX=
+@@ -5250,8 +5226,12 @@ done
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     CXX=$ac_ct_CXX
+@@ -5588,7 +5568,6 @@ else
         depfile=sub/conftest.Po tmpdepfile=sub/conftest.TPo \
         $SHELL ./depcomp $depcc -c -o sub/conftest.${OBJEXT-o} sub/conftest.c \
           >/dev/null 2>conftest.err &&
@@ -1286,7 +2071,7 @@ index 0d4e05b..18fc149 100755
         grep sub/conftst6.h sub/conftest.Po > /dev/null 2>&1 &&
         grep sub/conftest.${OBJEXT-o} sub/conftest.Po > /dev/null 2>&1 &&
         ${MAKE-make} -s -f confmf > /dev/null 2>&1; then
-@@ -5606,7 +5586,9 @@ fi
+@@ -5618,7 +5597,9 @@ fi
  $as_echo "$am_cv_CXX_dependencies_compiler_type" >&6; }
  CXXDEPMODE=depmode=$am_cv_CXX_dependencies_compiler_type
  
@@ -1297,7 +2082,7 @@ index 0d4e05b..18fc149 100755
    test "x$enable_dependency_tracking" != xno \
    && test "$am_cv_CXX_dependencies_compiler_type" = gcc3; then
    am__fastdepCXX_TRUE=
-@@ -5691,7 +5673,9 @@ if test "${enable_ltdl_install+set}" = set; then
+@@ -5703,7 +5684,9 @@ if test "${enable_ltdl_install+set}" = set; then
  fi
  
  
@@ -1308,7 +2093,7 @@ index 0d4e05b..18fc149 100755
    INSTALL_LTDL_TRUE=
    INSTALL_LTDL_FALSE='#'
  else
-@@ -5699,7 +5683,9 @@ else
+@@ -5711,7 +5694,9 @@ else
    INSTALL_LTDL_FALSE=
  fi
  
@@ -1319,7 +2104,16 @@ index 0d4e05b..18fc149 100755
    CONVENIENCE_LTDL_TRUE=
    CONVENIENCE_LTDL_FALSE='#'
  else
-@@ -6243,7 +6229,7 @@ linux* | k*bsd*-gnu)
+@@ -5785,7 +5770,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_ltdl_lt_dlinit" >&5
+ $as_echo "$ac_cv_lib_ltdl_lt_dlinit" >&6; }
+-if test "x$ac_cv_lib_ltdl_lt_dlinit" = x""yes; then
++if test $ac_cv_lib_ltdl_lt_dlinit = yes; then
+   test x"$enable_ltdl_install" != xyes && enable_ltdl_install=no
+ else
+   if test x"$enable_ltdl_install" = xno; then
+@@ -6255,7 +6240,7 @@ linux* | k*bsd*-gnu)
    lt_cv_deplibs_check_method=pass_all
    ;;
  
@@ -1328,16 +2122,16 @@ index 0d4e05b..18fc149 100755
    if echo __ELF__ | $CC -E - | grep __ELF__ > /dev/null; then
      lt_cv_deplibs_check_method='match_pattern /lib[^/]+(\.so\.[0-9]+\.[0-9]+|_pic\.a)$'
    else
-@@ -6363,7 +6349,7 @@ ia64-*-hpux*)
+@@ -6375,7 +6360,7 @@ ia64-*-hpux*)
    ;;
  *-*-irix6*)
    # Find out which ABI we are using.
--  echo '#line 6366 "configure"' > conftest.$ac_ext
-+  echo '#line 6352 "configure"' > conftest.$ac_ext
+-  echo '#line 6378 "configure"' > conftest.$ac_ext
++  echo '#line 6363 "configure"' > conftest.$ac_ext
    if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
    (eval $ac_compile) 2>&5
    ac_status=$?
-@@ -6428,7 +6414,6 @@ s390*-*linux*|sparc*-*linux*)
+@@ -6440,7 +6425,6 @@ s390*-*linux*|sparc*-*linux*)
        esac
        ;;
      *64-bit*)
@@ -1345,49 +2139,212 @@ index 0d4e05b..18fc149 100755
        case $host in
          x86_64-*kfreebsd*-gnu)
            LD="${LD-ld} -m elf_x86_64_fbsd"
-@@ -8792,11 +8777,11 @@ else
+@@ -6647,8 +6631,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     DLLTOOL=$ac_ct_DLLTOOL
+@@ -6739,8 +6727,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     AS=$ac_ct_AS
+@@ -6831,8 +6823,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     OBJDUMP=$ac_ct_OBJDUMP
+@@ -6988,9 +6984,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -7221,13 +7216,11 @@ rm -f conftest.err conftest.$ac_ext
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C++ preprocessor \"$CXXCPP\" fails sanity check
++  { { $as_echo "$as_me:$LINENO: error: C++ preprocessor \"$CXXCPP\" fails sanity check
+ See \`config.log' for more details." >&5
+ $as_echo "$as_me: error: C++ preprocessor \"$CXXCPP\" fails sanity check
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ fi
+ 
+ ac_ext=cpp
+@@ -7335,8 +7328,12 @@ done
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     F77=$ac_ct_F77
+@@ -7991,8 +7988,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     AR=$ac_ct_AR
+@@ -8083,8 +8084,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     RANLIB=$ac_ct_RANLIB
+@@ -8175,8 +8180,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     STRIP=$ac_ct_STRIP
+@@ -8455,8 +8464,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     DSYMUTIL=$ac_ct_DSYMUTIL
+@@ -8547,8 +8560,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     NMEDIT=$ac_ct_NMEDIT
+@@ -8771,11 +8788,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:8795: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:8780: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:8774: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:8791: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:8799: \$? = $ac_status" >&5
-+   echo "$as_me:8784: \$? = $ac_status" >&5
+-   echo "$as_me:8778: \$? = $ac_status" >&5
++   echo "$as_me:8795: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -9082,11 +9067,11 @@ else
+@@ -9061,11 +9078,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:9085: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:9070: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:9064: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:9081: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:9089: \$? = $ac_status" >&5
-+   echo "$as_me:9074: \$? = $ac_status" >&5
+-   echo "$as_me:9068: \$? = $ac_status" >&5
++   echo "$as_me:9085: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -9186,11 +9171,11 @@ else
+@@ -9165,11 +9182,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:9189: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:9174: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:9168: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:9185: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>out/conftest.err)
     ac_status=$?
     cat out/conftest.err >&5
--   echo "$as_me:9193: \$? = $ac_status" >&5
-+   echo "$as_me:9178: \$? = $ac_status" >&5
+-   echo "$as_me:9172: \$? = $ac_status" >&5
++   echo "$as_me:9189: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s out/conftest2.$ac_objext
     then
       # The compiler can only warn and ignore the option if not recognized
-@@ -9451,12 +9436,13 @@ EOF
+@@ -9430,12 +9447,13 @@ EOF
    $echo "local: *; };" >> $output_objdir/$libname.ver~
  	  $CC '"$tmp_sharedflag""$tmp_addflag"' $libobjs $deplibs $compiler_flags ${wl}-soname $wl$soname ${wl}-version-script ${wl}$output_objdir/$libname.ver -o $lib'
  	fi
@@ -1402,7 +2359,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
  	wlarc=
-@@ -10007,7 +9993,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
+@@ -9986,7 +10004,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
        link_all_deplibs=yes
        ;;
  
@@ -1411,7 +2368,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
        else
-@@ -10702,13 +10688,11 @@ linux* | k*bsd*-gnu)
+@@ -10681,13 +10699,11 @@ linux* | k*bsd*-gnu)
    # Some rework will be needed to allow for fast_install
    # before this can be enabled.
    hardcode_into_libs=yes
@@ -1426,7 +2383,7 @@ index 0d4e05b..18fc149 100755
    fi
  
    # We used to test for /lib/ld.so.1 and disable shared libraries on
-@@ -10720,6 +10704,18 @@ linux* | k*bsd*-gnu)
+@@ -10699,6 +10715,18 @@ linux* | k*bsd*-gnu)
    dynamic_linker='GNU/Linux ld.so'
    ;;
  
@@ -1445,25 +2402,88 @@ index 0d4e05b..18fc149 100755
  netbsd*)
    version_type=sunos
    need_lib_prefix=no
-@@ -11588,7 +11584,7 @@ else
+@@ -11059,7 +11087,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_dl_dlopen" >&5
+ $as_echo "$ac_cv_lib_dl_dlopen" >&6; }
+-if test "x$ac_cv_lib_dl_dlopen" = x""yes; then
++if test $ac_cv_lib_dl_dlopen = yes; then
+   lt_cv_dlopen="dlopen" lt_cv_dlopen_libs="-ldl"
+ else
+ 
+@@ -11157,7 +11185,7 @@ rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_func_shl_load" >&5
+ $as_echo "$ac_cv_func_shl_load" >&6; }
+-if test "x$ac_cv_func_shl_load" = x""yes; then
++if test $ac_cv_func_shl_load = yes; then
+   lt_cv_dlopen="shl_load"
+ else
+   { $as_echo "$as_me:$LINENO: checking for shl_load in -ldld" >&5
+@@ -11225,7 +11253,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_dld_shl_load" >&5
+ $as_echo "$ac_cv_lib_dld_shl_load" >&6; }
+-if test "x$ac_cv_lib_dld_shl_load" = x""yes; then
++if test $ac_cv_lib_dld_shl_load = yes; then
+   lt_cv_dlopen="shl_load" lt_cv_dlopen_libs="-ldld"
+ else
+   { $as_echo "$as_me:$LINENO: checking for dlopen" >&5
+@@ -11313,7 +11341,7 @@ rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_func_dlopen" >&5
+ $as_echo "$ac_cv_func_dlopen" >&6; }
+-if test "x$ac_cv_func_dlopen" = x""yes; then
++if test $ac_cv_func_dlopen = yes; then
+   lt_cv_dlopen="dlopen"
+ else
+   { $as_echo "$as_me:$LINENO: checking for dlopen in -ldl" >&5
+@@ -11381,7 +11409,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_dl_dlopen" >&5
+ $as_echo "$ac_cv_lib_dl_dlopen" >&6; }
+-if test "x$ac_cv_lib_dl_dlopen" = x""yes; then
++if test $ac_cv_lib_dl_dlopen = yes; then
+   lt_cv_dlopen="dlopen" lt_cv_dlopen_libs="-ldl"
+ else
+   { $as_echo "$as_me:$LINENO: checking for dlopen in -lsvld" >&5
+@@ -11449,7 +11477,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_svld_dlopen" >&5
+ $as_echo "$ac_cv_lib_svld_dlopen" >&6; }
+-if test "x$ac_cv_lib_svld_dlopen" = x""yes; then
++if test $ac_cv_lib_svld_dlopen = yes; then
+   lt_cv_dlopen="dlopen" lt_cv_dlopen_libs="-lsvld"
+ else
+   { $as_echo "$as_me:$LINENO: checking for dld_link in -ldld" >&5
+@@ -11517,7 +11545,7 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_lib_dld_dld_link" >&5
+ $as_echo "$ac_cv_lib_dld_dld_link" >&6; }
+-if test "x$ac_cv_lib_dld_dld_link" = x""yes; then
++if test $ac_cv_lib_dld_dld_link = yes; then
+   lt_cv_dlopen="dld_link" lt_cv_dlopen_libs="-ldld"
+ fi
+ 
+@@ -11567,7 +11595,7 @@ else
    lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
    lt_status=$lt_dlunknown
    cat > conftest.$ac_ext <<EOF
--#line 11591 "configure"
-+#line 11587 "configure"
+-#line 11570 "configure"
++#line 11598 "configure"
  #include "confdefs.h"
  
  #if HAVE_DLFCN_H
-@@ -11688,7 +11684,7 @@ else
+@@ -11667,7 +11695,7 @@ else
    lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
    lt_status=$lt_dlunknown
    cat > conftest.$ac_ext <<EOF
--#line 11691 "configure"
-+#line 11687 "configure"
+-#line 11670 "configure"
++#line 11698 "configure"
  #include "confdefs.h"
  
  #if HAVE_DLFCN_H
-@@ -13284,7 +13280,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
+@@ -13263,7 +13291,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
  	;;
      esac
      ;;
@@ -1472,7 +2492,7 @@ index 0d4e05b..18fc149 100755
      if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
        archive_cmds_CXX='$LD -Bshareable  -o $lib $predep_objects $libobjs $deplibs $postdep_objects $linker_flags'
        wlarc=
-@@ -13988,7 +13984,7 @@ $as_echo_n "checking for $compiler option to produce PIC... " >&6; }
+@@ -13967,7 +13995,7 @@ $as_echo_n "checking for $compiler option to produce PIC... " >&6; }
  	    ;;
  	esac
  	;;
@@ -1481,35 +2501,35 @@ index 0d4e05b..18fc149 100755
  	;;
        osf3* | osf4* | osf5*)
  	case $cc_basename in
-@@ -14097,11 +14093,11 @@ else
+@@ -14076,11 +14104,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:14100: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:14096: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:14079: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:14107: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:14104: \$? = $ac_status" >&5
-+   echo "$as_me:14100: \$? = $ac_status" >&5
+-   echo "$as_me:14083: \$? = $ac_status" >&5
++   echo "$as_me:14111: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -14201,11 +14197,11 @@ else
+@@ -14180,11 +14208,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:14204: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:14200: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:14183: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:14211: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>out/conftest.err)
     ac_status=$?
     cat out/conftest.err >&5
--   echo "$as_me:14208: \$? = $ac_status" >&5
-+   echo "$as_me:14204: \$? = $ac_status" >&5
+-   echo "$as_me:14187: \$? = $ac_status" >&5
++   echo "$as_me:14215: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s out/conftest2.$ac_objext
     then
       # The compiler can only warn and ignore the option if not recognized
-@@ -14273,6 +14269,9 @@ $as_echo_n "checking whether the $compiler linker ($LD) supports shared librarie
+@@ -14252,6 +14280,9 @@ $as_echo_n "checking whether the $compiler linker ($LD) supports shared librarie
    cygwin* | mingw*)
      export_symbols_cmds_CXX='$NM $libobjs $convenience | $global_symbol_pipe | $SED -e '\''/^[BCDGRS][ ]/s/.*[ ]\([^ ]*\)/\1 DATA/;/^.*[ ]__nm__/s/^.*[ ]__nm__\([^ ]*\)[ ][^ ]*/\1 DATA/;/^I[ ]/d;/^[AITW][ ]/s/.*[ ]//'\'' | sort | uniq > $export_symbols'
    ;;
@@ -1519,7 +2539,7 @@ index 0d4e05b..18fc149 100755
    *)
      export_symbols_cmds_CXX='$NM $libobjs $convenience | $global_symbol_pipe | $SED '\''s/.* //'\'' | sort | uniq > $export_symbols'
    ;;
-@@ -14703,13 +14702,11 @@ linux* | k*bsd*-gnu)
+@@ -14682,13 +14713,11 @@ linux* | k*bsd*-gnu)
    # Some rework will be needed to allow for fast_install
    # before this can be enabled.
    hardcode_into_libs=yes
@@ -1534,7 +2554,7 @@ index 0d4e05b..18fc149 100755
    fi
  
    # We used to test for /lib/ld.so.1 and disable shared libraries on
-@@ -14721,6 +14718,18 @@ linux* | k*bsd*-gnu)
+@@ -14700,6 +14729,18 @@ linux* | k*bsd*-gnu)
    dynamic_linker='GNU/Linux ld.so'
    ;;
  
@@ -1553,35 +2573,35 @@ index 0d4e05b..18fc149 100755
  netbsd*)
    version_type=sunos
    need_lib_prefix=no
-@@ -15786,11 +15795,11 @@ else
+@@ -15765,11 +15806,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:15789: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:15798: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:15768: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:15809: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:15793: \$? = $ac_status" >&5
-+   echo "$as_me:15802: \$? = $ac_status" >&5
+-   echo "$as_me:15772: \$? = $ac_status" >&5
++   echo "$as_me:15813: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -15890,11 +15899,11 @@ else
+@@ -15869,11 +15910,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:15893: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:15902: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:15872: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:15913: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>out/conftest.err)
     ac_status=$?
     cat out/conftest.err >&5
--   echo "$as_me:15897: \$? = $ac_status" >&5
-+   echo "$as_me:15906: \$? = $ac_status" >&5
+-   echo "$as_me:15876: \$? = $ac_status" >&5
++   echo "$as_me:15917: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s out/conftest2.$ac_objext
     then
       # The compiler can only warn and ignore the option if not recognized
-@@ -16155,12 +16164,13 @@ EOF
+@@ -16134,12 +16175,13 @@ EOF
    $echo "local: *; };" >> $output_objdir/$libname.ver~
  	  $CC '"$tmp_sharedflag""$tmp_addflag"' $libobjs $deplibs $compiler_flags ${wl}-soname $wl$soname ${wl}-version-script ${wl}$output_objdir/$libname.ver -o $lib'
  	fi
@@ -1596,7 +2616,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds_F77='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
  	wlarc=
-@@ -16691,7 +16701,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
+@@ -16670,7 +16712,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
        link_all_deplibs_F77=yes
        ;;
  
@@ -1605,7 +2625,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds_F77='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
        else
-@@ -17334,13 +17344,11 @@ linux* | k*bsd*-gnu)
+@@ -17313,13 +17355,11 @@ linux* | k*bsd*-gnu)
    # Some rework will be needed to allow for fast_install
    # before this can be enabled.
    hardcode_into_libs=yes
@@ -1620,7 +2640,7 @@ index 0d4e05b..18fc149 100755
    fi
  
    # We used to test for /lib/ld.so.1 and disable shared libraries on
-@@ -17352,6 +17360,18 @@ linux* | k*bsd*-gnu)
+@@ -17331,6 +17371,18 @@ linux* | k*bsd*-gnu)
    dynamic_linker='GNU/Linux ld.so'
    ;;
  
@@ -1639,49 +2659,49 @@ index 0d4e05b..18fc149 100755
  netbsd*)
    version_type=sunos
    need_lib_prefix=no
-@@ -18107,11 +18127,11 @@ else
+@@ -18086,11 +18138,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:18110: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:18130: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:18089: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:18141: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:18114: \$? = $ac_status" >&5
-+   echo "$as_me:18134: \$? = $ac_status" >&5
+-   echo "$as_me:18093: \$? = $ac_status" >&5
++   echo "$as_me:18145: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -18397,11 +18417,11 @@ else
+@@ -18376,11 +18428,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:18400: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:18420: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:18379: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:18431: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>conftest.err)
     ac_status=$?
     cat conftest.err >&5
--   echo "$as_me:18404: \$? = $ac_status" >&5
-+   echo "$as_me:18424: \$? = $ac_status" >&5
+-   echo "$as_me:18383: \$? = $ac_status" >&5
++   echo "$as_me:18435: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s "$ac_outfile"; then
       # The compiler can only warn and ignore the option if not recognized
       # So say no if there are warnings other than the usual output.
-@@ -18501,11 +18521,11 @@ else
+@@ -18480,11 +18532,11 @@ else
     -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
     -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
     -e 's:$: $lt_compiler_flag:'`
--   (eval echo "\"\$as_me:18504: $lt_compile\"" >&5)
-+   (eval echo "\"\$as_me:18524: $lt_compile\"" >&5)
+-   (eval echo "\"\$as_me:18483: $lt_compile\"" >&5)
++   (eval echo "\"\$as_me:18535: $lt_compile\"" >&5)
     (eval "$lt_compile" 2>out/conftest.err)
     ac_status=$?
     cat out/conftest.err >&5
--   echo "$as_me:18508: \$? = $ac_status" >&5
-+   echo "$as_me:18528: \$? = $ac_status" >&5
+-   echo "$as_me:18487: \$? = $ac_status" >&5
++   echo "$as_me:18539: \$? = $ac_status" >&5
     if (exit $ac_status) && test -s out/conftest2.$ac_objext
     then
       # The compiler can only warn and ignore the option if not recognized
-@@ -18766,12 +18786,13 @@ EOF
+@@ -18745,12 +18797,13 @@ EOF
    $echo "local: *; };" >> $output_objdir/$libname.ver~
  	  $CC '"$tmp_sharedflag""$tmp_addflag"' $libobjs $deplibs $compiler_flags ${wl}-soname $wl$soname ${wl}-version-script ${wl}$output_objdir/$libname.ver -o $lib'
  	fi
@@ -1696,7 +2716,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds_GCJ='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
  	wlarc=
-@@ -19322,7 +19343,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
+@@ -19301,7 +19354,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
        link_all_deplibs_GCJ=yes
        ;;
  
@@ -1705,7 +2725,7 @@ index 0d4e05b..18fc149 100755
        if echo __ELF__ | $CC -E - | grep __ELF__ >/dev/null; then
  	archive_cmds_GCJ='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
        else
-@@ -19965,13 +19986,11 @@ linux* | k*bsd*-gnu)
+@@ -19944,13 +19997,11 @@ linux* | k*bsd*-gnu)
    # Some rework will be needed to allow for fast_install
    # before this can be enabled.
    hardcode_into_libs=yes
@@ -1720,7 +2740,7 @@ index 0d4e05b..18fc149 100755
    fi
  
    # We used to test for /lib/ld.so.1 and disable shared libraries on
-@@ -19983,6 +20002,18 @@ linux* | k*bsd*-gnu)
+@@ -19962,6 +20013,18 @@ linux* | k*bsd*-gnu)
    dynamic_linker='GNU/Linux ld.so'
    ;;
  
@@ -1739,7 +2759,7 @@ index 0d4e05b..18fc149 100755
  netbsd*)
    version_type=sunos
    need_lib_prefix=no
-@@ -21210,7 +21241,9 @@ _ACEOF
+@@ -21189,7 +21252,9 @@ _ACEOF
       ;;
  esac
  
@@ -1750,7 +2770,7 @@ index 0d4e05b..18fc149 100755
    OS_IS_WIN32_TRUE=
    OS_IS_WIN32_FALSE='#'
  else
-@@ -21219,7 +21252,9 @@ else
+@@ -21198,7 +21263,9 @@ else
  fi
  
  
@@ -1761,54 +2781,215 @@ index 0d4e05b..18fc149 100755
    USE_VERSION_SCRIPT_TRUE=
    USE_VERSION_SCRIPT_FALSE='#'
  else
-@@ -21984,6 +22019,46 @@ if test "${ac_cv_c_bigendian+set}" = set; then
+@@ -21534,9 +21601,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -21687,9 +21753,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -21838,9 +21903,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -21966,15 +22030,15 @@ if test "${ac_cv_c_bigendian+set}" = set; then
    $as_echo_n "(cached) " >&6
  else
    ac_cv_c_bigendian=unknown
+-    # See if we're dealing with a universal compiler.
+-    cat >conftest.$ac_ext <<_ACEOF
 +    # See if __BIG_ENDIAN__ or __LITTLE_ENDIAN__ is defined.
 +       cat >conftest.$ac_ext <<_ACEOF
-+/* confdefs.h.  */
-+_ACEOF
-+cat confdefs.h >>conftest.$ac_ext
-+cat >>conftest.$ac_ext <<_ACEOF
-+/* end confdefs.h.  */
+ /* confdefs.h.  */
+ _ACEOF
+ cat confdefs.h >>conftest.$ac_ext
+ cat >>conftest.$ac_ext <<_ACEOF
+ /* end confdefs.h.  */
+-#ifndef __APPLE_CC__
+-	       not a universal capable compiler
 +#if ! (defined __BIG_ENDIAN__ || defined __LITTLE_ENDIAN__)
 +	       neither is defined;
-+	     #endif
-+	     typedef int dummy;
-+
-+_ACEOF
-+rm -f conftest.$ac_objext
-+if { (ac_try="$ac_compile"
-+case "(($ac_try" in
-+  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
-+  *) ac_try_echo=$ac_try;;
-+esac
-+eval ac_try_echo="\"\$as_me:$LINENO: $ac_try_echo\""
-+$as_echo "$ac_try_echo") >&5
-+  (eval "$ac_compile") 2>conftest.er1
-+  ac_status=$?
-+  grep -v '^ *+' conftest.er1 >conftest.err
-+  rm -f conftest.er1
-+  cat conftest.err >&5
-+  $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
-+  (exit $ac_status); } && {
-+	 test -z "$ac_c_werror_flag" ||
-+	 test ! -s conftest.err
-+       } && test -s conftest.$ac_objext; then
+ 	     #endif
+ 	     typedef int dummy;
+ 
+@@ -21997,13 +22061,7 @@ $as_echo "$ac_try_echo") >&5
+ 	 test -z "$ac_c_werror_flag" ||
+ 	 test ! -s conftest.err
+        } && test -s conftest.$ac_objext; then
+-
+-	# Check for potential -arch flags.  It is not universal unless
+-	# there are some -arch flags.  Note that *ppc* also matches
+-	# ppc64.  This check is also rather less than ideal.
+-	case "${CC} ${CFLAGS} ${CPPFLAGS} ${LDFLAGS}" in  #(
+-	  *-arch*ppc*|*-arch*i386*|*-arch*x86_64*) ac_cv_c_bigendian=universal;;
+-	esac
 +  ac_cv_c_bigendian=universal
-+else
-+  $as_echo "$as_me: failed program was:" >&5
-+sed 's/^/| /' conftest.$ac_ext >&5
-+
-+
-+fi
-+
-+rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
-     if test $ac_cv_c_bigendian = unknown; then
-       # See if sys/param.h defines the BYTE_ORDER macro.
-       cat >conftest.$ac_ext <<_ACEOF
-@@ -26039,10 +26114,11 @@ pkg_failed=no
+ else
+   $as_echo "$as_me: failed program was:" >&5
+ sed 's/^/| /' conftest.$ac_ext >&5
+@@ -22351,12 +22409,7 @@ _ACEOF
+    no)
+       ;; #(
+    universal)
+-
+-cat >>confdefs.h <<\_ACEOF
+-#define AC_APPLE_UNIVERSAL_BUILD 1
+-_ACEOF
+-
+-     ;; #(
++      ;; #(
+    *)
+      { { $as_echo "$as_me:$LINENO: error: unknown endianness
+  presetting ac_cv_c_bigendian=no (or yes) will help" >&5
+@@ -22459,7 +22512,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_type_pid_t" >&5
+ $as_echo "$ac_cv_type_pid_t" >&6; }
+-if test "x$ac_cv_type_pid_t" = x""yes; then
++if test $ac_cv_type_pid_t = yes; then
+   :
+ else
+ 
+@@ -22563,7 +22616,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_type_size_t" >&5
+ $as_echo "$ac_cv_type_size_t" >&6; }
+-if test "x$ac_cv_type_size_t" = x""yes; then
++if test $ac_cv_type_size_t = yes; then
+   :
+ else
+ 
+@@ -22667,7 +22720,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_type_ssize_t" >&5
+ $as_echo "$ac_cv_type_ssize_t" >&6; }
+-if test "x$ac_cv_type_ssize_t" = x""yes; then
++if test $ac_cv_type_ssize_t = yes; then
+ 
+ cat >>confdefs.h <<_ACEOF
+ #define HAVE_SSIZE_T 1
+@@ -22776,7 +22829,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+ fi
+ { $as_echo "$as_me:$LINENO: result: $ac_cv_type_off_t" >&5
+ $as_echo "$ac_cv_type_off_t" >&6; }
+-if test "x$ac_cv_type_off_t" = x""yes; then
++if test $ac_cv_type_off_t = yes; then
+   :
+ else
+ 
+@@ -23160,9 +23213,8 @@ ac_res=`eval 'as_val=${'$as_ac_var'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_var'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_var'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_func" | $as_tr_cpp` 1
+ _ACEOF
+@@ -23313,9 +23365,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -23510,9 +23561,8 @@ ac_res=`eval 'as_val=${'$as_ac_var'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_var'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_var'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_func" | $as_tr_cpp` 1
+ _ACEOF
+@@ -23613,9 +23663,8 @@ ac_res=`eval 'as_val=${'$as_ac_var'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_var'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_var'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_func" | $as_tr_cpp` 1
+ _ACEOF
+@@ -23716,9 +23765,8 @@ ac_res=`eval 'as_val=${'$as_ac_var'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_var'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_var'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_func" | $as_tr_cpp` 1
+ _ACEOF
+@@ -23819,9 +23867,8 @@ ac_res=`eval 'as_val=${'$as_ac_var'}
+ 		 $as_echo "$as_val"'`
+ 	       { $as_echo "$as_me:$LINENO: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-as_val=`eval 'as_val=${'$as_ac_var'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_var'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_func" | $as_tr_cpp` 1
+ _ACEOF
+@@ -26024,8 +26071,12 @@ fi
+   else
+     case $cross_compiling:$ac_tool_warned in
+ yes:)
+-{ $as_echo "$as_me:$LINENO: WARNING: using cross tools not prefixed with host triplet" >&5
+-$as_echo "$as_me: WARNING: using cross tools not prefixed with host triplet" >&2;}
++{ $as_echo "$as_me:$LINENO: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&5
++$as_echo "$as_me: WARNING: In the future, Autoconf will not detect cross-tools
++whose name does not start with the host triplet.  If you think this
++configuration is useful to you, please write to autoconf@gnu.org." >&2;}
+ ac_tool_warned=yes ;;
+ esac
+     PKG_CONFIG=$ac_pt_PKG_CONFIG
+@@ -26074,10 +26125,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for ALSA" >&5
  $as_echo_n "checking for ALSA... " >&6; }
  
@@ -1824,7 +3005,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" alsa >= 1.0.0 \"") >&5
    ($PKG_CONFIG --exists --print-errors " alsa >= 1.0.0 ") 2>&5
    ac_status=$?
-@@ -26052,13 +26128,15 @@ if test -n "$ALSA_CFLAGS"; then
+@@ -26087,13 +26139,15 @@ if test -n "$ALSA_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -1846,7 +3027,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" alsa >= 1.0.0 \"") >&5
    ($PKG_CONFIG --exists --print-errors " alsa >= 1.0.0 ") 2>&5
    ac_status=$?
-@@ -26068,8 +26146,9 @@ if test -n "$ALSA_LIBS"; then
+@@ -26103,8 +26157,9 @@ if test -n "$ALSA_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -1858,7 +3039,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26082,9 +26161,9 @@ else
+@@ -26117,9 +26172,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -1870,7 +3051,19 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$ALSA_PKG_ERRORS" >&5
-@@ -26356,10 +26435,11 @@ pkg_failed=no
+@@ -26325,9 +26380,8 @@ ac_res=`eval 'as_val=${'$as_ac_Header'}
+ $as_echo "$ac_res" >&6; }
+ 
+ fi
+-as_val=`eval 'as_val=${'$as_ac_Header'}
+-		 $as_echo "$as_val"'`
+-   if test "x$as_val" = x""yes; then
++if test `eval 'as_val=${'$as_ac_Header'}
++		 $as_echo "$as_val"'` = yes; then
+   cat >>confdefs.h <<_ACEOF
+ #define `$as_echo "HAVE_$ac_header" | $as_tr_cpp` 1
+ _ACEOF
+@@ -26393,10 +26447,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for PULSE" >&5
  $as_echo_n "checking for PULSE... " >&6; }
  
@@ -1886,7 +3079,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" libpulse >= 0.9.11 \"") >&5
    ($PKG_CONFIG --exists --print-errors " libpulse >= 0.9.11 ") 2>&5
    ac_status=$?
-@@ -26369,13 +26449,15 @@ if test -n "$PULSE_CFLAGS"; then
+@@ -26406,13 +26461,15 @@ if test -n "$PULSE_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -1908,7 +3101,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" libpulse >= 0.9.11 \"") >&5
    ($PKG_CONFIG --exists --print-errors " libpulse >= 0.9.11 ") 2>&5
    ac_status=$?
-@@ -26385,8 +26467,9 @@ if test -n "$PULSE_LIBS"; then
+@@ -26422,8 +26479,9 @@ if test -n "$PULSE_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -1920,7 +3113,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26399,9 +26482,9 @@ else
+@@ -26436,9 +26494,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -1932,7 +3125,7 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$PULSE_PKG_ERRORS" >&5
-@@ -26471,10 +26554,11 @@ pkg_failed=no
+@@ -26508,10 +26566,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for GST" >&5
  $as_echo_n "checking for GST... " >&6; }
  
@@ -1948,7 +3141,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gstreamer-0.10 >= 0.10.15 \"") >&5
    ($PKG_CONFIG --exists --print-errors " gstreamer-0.10 >= 0.10.15 ") 2>&5
    ac_status=$?
-@@ -26484,13 +26568,15 @@ if test -n "$GST_CFLAGS"; then
+@@ -26521,13 +26580,15 @@ if test -n "$GST_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -1970,7 +3163,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gstreamer-0.10 >= 0.10.15 \"") >&5
    ($PKG_CONFIG --exists --print-errors " gstreamer-0.10 >= 0.10.15 ") 2>&5
    ac_status=$?
-@@ -26500,8 +26586,9 @@ if test -n "$GST_LIBS"; then
+@@ -26537,8 +26598,9 @@ if test -n "$GST_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -1982,7 +3175,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26514,9 +26601,9 @@ else
+@@ -26551,9 +26613,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -1994,7 +3187,7 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$GST_PKG_ERRORS" >&5
-@@ -26614,37 +26701,41 @@ pkg_failed=no
+@@ -26651,37 +26713,41 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for GTK" >&5
  $as_echo_n "checking for GTK... " >&6; }
  
@@ -2054,7 +3247,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26657,9 +26748,9 @@ else
+@@ -26694,9 +26760,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -2066,7 +3259,18 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$GTK_PKG_ERRORS" >&5
-@@ -26708,7 +26799,9 @@ fi
+@@ -26825,7 +26891,9 @@ $as_echo "$as_me: error: bad value ${enableval} for --enable-schemas-install" >&
+       esac
+ fi
+ 
+-   if test "$enable_schemas_install" != no; then
++
++
++if test "$enable_schemas_install" != no; then
+   GCONF_SCHEMAS_INSTALL_TRUE=
+   GCONF_SCHEMAS_INSTALL_FALSE='#'
+ else
+@@ -26839,7 +26907,9 @@ fi
  
  
  
@@ -2077,7 +3281,7 @@ index 0d4e05b..18fc149 100755
    HAVE_GTK_TRUE=
    HAVE_GTK_FALSE='#'
  else
-@@ -26741,10 +26834,11 @@ pkg_failed=no
+@@ -26872,10 +26942,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for TDB" >&5
  $as_echo_n "checking for TDB... " >&6; }
  
@@ -2093,7 +3297,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" tdb >= 1.1 \"") >&5
    ($PKG_CONFIG --exists --print-errors " tdb >= 1.1 ") 2>&5
    ac_status=$?
-@@ -26754,13 +26848,15 @@ if test -n "$TDB_CFLAGS"; then
+@@ -26885,13 +26956,15 @@ if test -n "$TDB_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -2115,7 +3319,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" tdb >= 1.1 \"") >&5
    ($PKG_CONFIG --exists --print-errors " tdb >= 1.1 ") 2>&5
    ac_status=$?
-@@ -26770,8 +26866,9 @@ if test -n "$TDB_LIBS"; then
+@@ -26901,8 +26974,9 @@ if test -n "$TDB_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -2127,7 +3331,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26784,9 +26881,9 @@ else
+@@ -26915,9 +26989,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -2139,7 +3343,7 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$TDB_PKG_ERRORS" >&5
-@@ -26832,7 +26929,9 @@ fi
+@@ -26963,7 +27037,9 @@ fi
  
  
  
@@ -2150,7 +3354,7 @@ index 0d4e05b..18fc149 100755
    HAVE_TDB_TRUE=
    HAVE_TDB_FALSE='#'
  else
-@@ -26847,7 +26946,9 @@ fi
+@@ -26978,7 +27054,9 @@ fi
  
  HAVE_CACHE=$HAVE_TDB
  
@@ -2161,7 +3365,7 @@ index 0d4e05b..18fc149 100755
    HAVE_CACHE_TRUE=
    HAVE_CACHE_FALSE='#'
  else
-@@ -26928,7 +27029,9 @@ $as_echo "$as_me: WARNING: *** lynx not found, plain text README will not be bui
+@@ -27059,7 +27137,9 @@ $as_echo "$as_me: WARNING: *** lynx not found, plain text README will not be bui
     fi
  fi
  
@@ -2172,7 +3376,7 @@ index 0d4e05b..18fc149 100755
    USE_LYNX_TRUE=
    USE_LYNX_FALSE='#'
  else
-@@ -26944,10 +27047,11 @@ pkg_failed=no
+@@ -27075,10 +27155,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for VORBIS" >&5
  $as_echo_n "checking for VORBIS... " >&6; }
  
@@ -2188,7 +3392,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" vorbisfile \"") >&5
    ($PKG_CONFIG --exists --print-errors " vorbisfile ") 2>&5
    ac_status=$?
-@@ -26957,13 +27061,15 @@ if test -n "$VORBIS_CFLAGS"; then
+@@ -27088,13 +27169,15 @@ if test -n "$VORBIS_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -2210,7 +3414,7 @@ index 0d4e05b..18fc149 100755
      { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" vorbisfile \"") >&5
    ($PKG_CONFIG --exists --print-errors " vorbisfile ") 2>&5
    ac_status=$?
-@@ -26973,8 +27079,9 @@ if test -n "$VORBIS_LIBS"; then
+@@ -27104,8 +27187,9 @@ if test -n "$VORBIS_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -2222,7 +3426,7 @@ index 0d4e05b..18fc149 100755
  fi
  
  
-@@ -26987,9 +27094,9 @@ else
+@@ -27118,9 +27202,9 @@ else
          _pkg_short_errors_supported=no
  fi
          if test $_pkg_short_errors_supported = yes; then
@@ -2234,7 +3438,27 @@ index 0d4e05b..18fc149 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$VORBIS_PKG_ERRORS" >&5
-@@ -27171,7 +27278,9 @@ fi
+@@ -27149,9 +27233,7 @@ See the pkg-config man page for more details.
+ " >&2;}
+    { (exit 1); exit 1; }; }
+ elif test $pkg_failed = untried; then
+-	{ { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: The pkg-config script could not be found or is too old.  Make sure it
++	{ { $as_echo "$as_me:$LINENO: error: The pkg-config script could not be found or is too old.  Make sure it
+ is in your PATH or set the PKG_CONFIG environment variable to the full
+ path to pkg-config.
+ 
+@@ -27171,7 +27253,7 @@ See the pkg-config man page for more details.
+ 
+ To get pkg-config, see <http://pkg-config.freedesktop.org/>.
+ See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++   { (exit 1); exit 1; }; }
+ else
+ 	VORBIS_CFLAGS=$pkg_cv_VORBIS_CFLAGS
+ 	VORBIS_LIBS=$pkg_cv_VORBIS_LIBS
+@@ -27304,7 +27386,9 @@ fi
  
  
  
@@ -2245,7 +3469,7 @@ index 0d4e05b..18fc149 100755
    HAVE_PULSE_TRUE=
    HAVE_PULSE_FALSE='#'
  else
-@@ -27179,7 +27288,9 @@ else
+@@ -27312,7 +27396,9 @@ else
    HAVE_PULSE_FALSE=
  fi
  
@@ -2256,7 +3480,7 @@ index 0d4e05b..18fc149 100755
    HAVE_ALSA_TRUE=
    HAVE_ALSA_FALSE='#'
  else
-@@ -27187,7 +27298,9 @@ else
+@@ -27320,7 +27406,9 @@ else
    HAVE_ALSA_FALSE=
  fi
  
@@ -2267,7 +3491,7 @@ index 0d4e05b..18fc149 100755
    HAVE_OSS_TRUE=
    HAVE_OSS_FALSE='#'
  else
-@@ -27195,7 +27308,9 @@ else
+@@ -27328,7 +27416,9 @@ else
    HAVE_OSS_FALSE=
  fi
  
@@ -2278,7 +3502,7 @@ index 0d4e05b..18fc149 100755
    HAVE_GSTREAMER_TRUE=
    HAVE_GSTREAMER_FALSE='#'
  else
-@@ -27203,7 +27318,9 @@ else
+@@ -27336,7 +27426,9 @@ else
    HAVE_GSTREAMER_FALSE=
  fi
  
@@ -2289,7 +3513,7 @@ index 0d4e05b..18fc149 100755
    HAVE_NULL_TRUE=
    HAVE_NULL_FALSE='#'
  else
-@@ -27211,7 +27328,9 @@ else
+@@ -27344,7 +27436,9 @@ else
    HAVE_NULL_FALSE=
  fi
  
@@ -2300,7 +3524,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_DSO_TRUE=
    BUILTIN_DSO_FALSE='#'
  else
-@@ -27219,7 +27338,9 @@ else
+@@ -27352,7 +27446,9 @@ else
    BUILTIN_DSO_FALSE=
  fi
  
@@ -2311,7 +3535,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_PULSE_TRUE=
    BUILTIN_PULSE_FALSE='#'
  else
-@@ -27227,7 +27348,9 @@ else
+@@ -27360,7 +27456,9 @@ else
    BUILTIN_PULSE_FALSE=
  fi
  
@@ -2322,7 +3546,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_ALSA_TRUE=
    BUILTIN_ALSA_FALSE='#'
  else
-@@ -27235,7 +27358,9 @@ else
+@@ -27368,7 +27466,9 @@ else
    BUILTIN_ALSA_FALSE=
  fi
  
@@ -2333,7 +3557,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_OSS_TRUE=
    BUILTIN_OSS_FALSE='#'
  else
-@@ -27243,7 +27368,9 @@ else
+@@ -27376,7 +27476,9 @@ else
    BUILTIN_OSS_FALSE=
  fi
  
@@ -2344,7 +3568,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_GSTREAMER_TRUE=
    BUILTIN_GSTREAMER_FALSE='#'
  else
-@@ -27251,7 +27378,9 @@ else
+@@ -27384,7 +27486,9 @@ else
    BUILTIN_GSTREAMER_FALSE=
  fi
  
@@ -2355,7 +3579,7 @@ index 0d4e05b..18fc149 100755
    BUILTIN_NULL_TRUE=
    BUILTIN_NULL_FALSE='#'
  else
-@@ -27346,7 +27475,9 @@ fi
+@@ -27479,7 +27583,9 @@ fi
  done
  
  
@@ -2366,7 +3590,7 @@ index 0d4e05b..18fc149 100755
    ENABLE_GTK_DOC_TRUE=
    ENABLE_GTK_DOC_FALSE='#'
  else
-@@ -27354,7 +27485,9 @@ else
+@@ -27487,7 +27593,9 @@ else
    ENABLE_GTK_DOC_FALSE=
  fi
  
@@ -2377,20 +3601,82 @@ index 0d4e05b..18fc149 100755
    GTK_DOC_USE_LIBTOOL_TRUE=
    GTK_DOC_USE_LIBTOOL_FALSE='#'
  else
-@@ -27973,9 +28106,9 @@ _ACEOF
+@@ -27530,8 +27638,8 @@ _ACEOF
+     case $ac_val in #(
+     *${as_nl}*)
+       case $ac_var in #(
+-      *_cv_*) { $as_echo "$as_me:$LINENO: WARNING: cache variable $ac_var contains a newline" >&5
+-$as_echo "$as_me: WARNING: cache variable $ac_var contains a newline" >&2;} ;;
++      *_cv_*) { $as_echo "$as_me:$LINENO: WARNING: Cache variable $ac_var contains a newline." >&5
++$as_echo "$as_me: WARNING: Cache variable $ac_var contains a newline." >&2;} ;;
+       esac
+       case $ac_var in #(
+       _ | IFS | as_nl) ;; #(
+@@ -27649,7 +27757,6 @@ $as_echo "$as_me: error: conditional \"USE_VERSION_SCRIPT\" was never defined.
+ Usually this means the macro was only invoked conditionally." >&2;}
+    { (exit 1); exit 1; }; }
+ fi
+-
+ if test -z "${GCONF_SCHEMAS_INSTALL_TRUE}" && test -z "${GCONF_SCHEMAS_INSTALL_FALSE}"; then
+   { { $as_echo "$as_me:$LINENO: error: conditional \"GCONF_SCHEMAS_INSTALL\" was never defined.
+ Usually this means the macro was only invoked conditionally." >&5
+@@ -28099,7 +28206,7 @@ exec 6>&1
+ # values after options handling.
+ ac_log="
+ This file was extended by libcanberra $as_me 0.10, which was
+-generated by GNU Autoconf 2.63.  Invocation command line was
++generated by GNU Autoconf 2.62.  Invocation command line was
  
- cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
- # Files that config.status was made for.
--config_files="`echo $ac_config_files`"
--config_headers="`echo $ac_config_headers`"
--config_commands="`echo $ac_config_commands`"
-+config_files="$ac_config_files"
-+config_headers="$ac_config_headers"
-+config_commands="$ac_config_commands"
+   CONFIG_FILES    = $CONFIG_FILES
+   CONFIG_HEADERS  = $CONFIG_HEADERS
+@@ -28112,15 +28219,6 @@ on `(hostname || uname -n) 2>/dev/null | sed 1q`
  
  _ACEOF
  
-@@ -28021,7 +28154,6 @@ gives unlimited permission to copy, distribute and modify it."
+-case $ac_config_files in *"
+-"*) set x $ac_config_files; shift; ac_config_files=$*;;
+-esac
+-
+-case $ac_config_headers in *"
+-"*) set x $ac_config_headers; shift; ac_config_headers=$*;;
+-esac
+-
+-
+ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
+ # Files that config.status was made for.
+ config_files="$ac_config_files"
+@@ -28134,17 +28232,16 @@ ac_cs_usage="\
+ \`$as_me' instantiates files from templates according to the
+ current configuration.
+ 
+-Usage: $0 [OPTION]... [FILE]...
++Usage: $0 [OPTIONS] [FILE]...
+ 
+   -h, --help       print this help, then exit
+   -V, --version    print version number and configuration settings, then exit
+-  -q, --quiet, --silent
+-                   do not print progress messages
++  -q, --quiet      do not print progress messages
+   -d, --debug      don't remove temporary files
+       --recheck    update $as_me by reconfiguring in the same conditions
+-      --file=FILE[:TEMPLATE]
++  --file=FILE[:TEMPLATE]
+                    instantiate the configuration file FILE
+-      --header=FILE[:TEMPLATE]
++  --header=FILE[:TEMPLATE]
+                    instantiate the configuration header FILE
+ 
+ Configuration files:
+@@ -28162,7 +28259,7 @@ _ACEOF
+ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
+ ac_cs_version="\\
+ libcanberra config.status 0.10
+-configured by $0, generated by GNU Autoconf 2.63,
++configured by $0, generated by GNU Autoconf 2.62,
+   with options \\"`$as_echo "$ac_configure_args" | sed 's/^ //; s/[\\""\`\$]/\\\\&/g'`\\"
+ 
+ Copyright (C) 2008 Free Software Foundation, Inc.
+@@ -28172,7 +28269,6 @@ gives unlimited permission to copy, distribute and modify it."
  ac_pwd='$ac_pwd'
  srcdir='$srcdir'
  INSTALL='$INSTALL'
@@ -2398,7 +3684,17 @@ index 0d4e05b..18fc149 100755
  AWK='$AWK'
  test -n "\$AWK" || AWK=awk
  _ACEOF
-@@ -28428,9 +28560,9 @@ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
+@@ -28374,8 +28470,7 @@ for ac_last_try in false false false false false :; do
+ $as_echo "$as_me: error: could not make $CONFIG_STATUS" >&2;}
+    { (exit 1); exit 1; }; }
+ 
+-  ac_delim_n=`sed -n "s/.*$ac_delim\$/X/p" conf$$subs.awk | grep -c X`
+-  if test $ac_delim_n = $ac_delim_num; then
++  if test `sed -n "s/.*$ac_delim\$/X/p" conf$$subs.awk | grep -c X` = $ac_delim_num; then
+     break
+   elif $ac_last_try; then
+     { { $as_echo "$as_me:$LINENO: error: could not make $CONFIG_STATUS" >&5
+@@ -28580,9 +28675,9 @@ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
    }
    split(mac1, mac2, "(") #)
    macro = mac2[1]
@@ -2409,7 +3705,7 @@ index 0d4e05b..18fc149 100755
      print prefix "define", macro P[macro] D[macro]
      next
    } else {
-@@ -28438,7 +28570,7 @@ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
+@@ -28590,7 +28685,7 @@ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
      # in the case of _POSIX_SOURCE, which is predefined and required
      # on some systems where configure will not decide to define it.
      if (defundef == "undef") {
@@ -2418,7 +3714,18 @@ index 0d4e05b..18fc149 100755
        next
      }
    }
-@@ -28637,11 +28769,6 @@ ac_abs_srcdir=$ac_abs_top_srcdir$ac_dir_suffix
+@@ -28614,8 +28709,8 @@ do
+   esac
+   case $ac_mode$ac_tag in
+   :[FHL]*:*);;
+-  :L* | :C*:*) { { $as_echo "$as_me:$LINENO: error: invalid tag $ac_tag" >&5
+-$as_echo "$as_me: error: invalid tag $ac_tag" >&2;}
++  :L* | :C*:*) { { $as_echo "$as_me:$LINENO: error: Invalid tag $ac_tag." >&5
++$as_echo "$as_me: error: Invalid tag $ac_tag." >&2;}
+    { (exit 1); exit 1; }; };;
+   :[FH]-) ac_tag=-:-;;
+   :[FH]*) ac_tag=$ac_tag:$ac_tag.in;;
+@@ -28789,11 +28884,6 @@ ac_abs_srcdir=$ac_abs_top_srcdir$ac_dir_suffix
    [\\/$]* | ?:[\\/]* ) ac_INSTALL=$INSTALL ;;
    *) ac_INSTALL=$ac_top_build_prefix$INSTALL ;;
    esac
@@ -2430,7 +3737,7 @@ index 0d4e05b..18fc149 100755
  _ACEOF
  
  cat >>$CONFIG_STATUS <<\_ACEOF || ac_write_fail=1
-@@ -28698,7 +28825,6 @@ s&@builddir@&$ac_builddir&;t t
+@@ -28850,7 +28940,6 @@ s&@builddir@&$ac_builddir&;t t
  s&@abs_builddir@&$ac_abs_builddir&;t t
  s&@abs_top_builddir@&$ac_abs_top_builddir&;t t
  s&@INSTALL@&$ac_INSTALL&;t t
@@ -2438,7 +3745,7 @@ index 0d4e05b..18fc149 100755
  $ac_datarootdir_hack
  "
  eval sed \"\$ac_sed_extra\" "$ac_file_inputs" | $AWK -f "$tmp/subs.awk" >$tmp/out \
-@@ -28753,22 +28879,21 @@ $as_echo "$as_me: error: could not create -" >&2;}
+@@ -28905,22 +28994,21 @@ $as_echo "$as_me: error: could not create -" >&2;}
     { (exit 1); exit 1; }; }
    fi
  # Compute "$ac_file"'s index in $config_headers.
@@ -2468,7 +3775,7 @@ index 0d4e05b..18fc149 100755
      sed '/^X\(.*[^/]\)\/\/*[^/][^/]*\/*$/{
  	    s//\1/
  	    q
-@@ -28803,9 +28928,8 @@ $as_echo "$as_me: executing $ac_file commands" >&6;}
+@@ -28955,9 +29043,8 @@ $as_echo "$as_me: executing $ac_file commands" >&6;}
    # some people rename them; so instead we look at the file content.
    # Grep'ing the first line is not enough: some people post-process
    # each Makefile.in and add a new line on top of each file to say so.
@@ -2480,8 +3787,19 @@ index 0d4e05b..18fc149 100755
      dirpart=`$as_dirname -- "$mf" ||
  $as_expr X"$mf" : 'X\(.*[^/]\)//*[^/][^/]*/*$' \| \
  	 X"$mf" : 'X\(//\)[^/]' \| \
+@@ -29295,8 +29382,8 @@ $as_echo "$as_me: error: $ac_sub_configure failed for $ac_dir" >&2;}
+   done
+ fi
+ if test -n "$ac_unrecognized_opts" && test "$enable_option_checking" != no; then
+-  { $as_echo "$as_me:$LINENO: WARNING: unrecognized options: $ac_unrecognized_opts" >&5
+-$as_echo "$as_me: WARNING: unrecognized options: $ac_unrecognized_opts" >&2;}
++  { $as_echo "$as_me:$LINENO: WARNING: Unrecognized options: $ac_unrecognized_opts" >&5
++$as_echo "$as_me: WARNING: Unrecognized options: $ac_unrecognized_opts" >&2;}
+ fi
+ 
+ 
 diff --git a/doc/Makefile.in b/doc/Makefile.in
-index 060839a..6302fa1 100644
+index 3fa6026..3b2518b 100644
 --- a/doc/Makefile.in
 +++ b/doc/Makefile.in
 @@ -1,8 +1,8 @@
@@ -2549,7 +3867,7 @@ index 060839a..6302fa1 100644
  CPP = @CPP@
  CPPFLAGS = @CPPFLAGS@
  CXX = @CXX@
-@@ -102,6 +122,8 @@ ECHO_C = @ECHO_C@
+@@ -102,10 +122,14 @@ ECHO_C = @ECHO_C@
  ECHO_N = @ECHO_N@
  ECHO_T = @ECHO_T@
  EGREP = @EGREP@
@@ -2558,7 +3876,13 @@ index 060839a..6302fa1 100644
  EXEEXT = @EXEEXT@
  F77 = @F77@
  FFLAGS = @FFLAGS@
-@@ -112,20 +134,39 @@ GST_CFLAGS = @GST_CFLAGS@
+ GCONFTOOL = @GCONFTOOL@
++GCONF_SCHEMAS_INSTALL_FALSE = @GCONF_SCHEMAS_INSTALL_FALSE@
++GCONF_SCHEMAS_INSTALL_TRUE = @GCONF_SCHEMAS_INSTALL_TRUE@
+ GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+ GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
+ GREP = @GREP@
+@@ -115,20 +139,39 @@ GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTKDOC_CHECK = @GTKDOC_CHECK@
  GTK_CFLAGS = @GTK_CFLAGS@
@@ -2599,7 +3923,7 @@ index 060839a..6302fa1 100644
  INSTALL_PROGRAM = @INSTALL_PROGRAM@
  INSTALL_SCRIPT = @INSTALL_SCRIPT@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
-@@ -142,10 +183,11 @@ LTDLINCL = @LTDLINCL@
+@@ -145,10 +188,11 @@ LTDLINCL = @LTDLINCL@
  LTLIBICONV = @LTLIBICONV@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
@@ -2612,7 +3936,7 @@ index 060839a..6302fa1 100644
  PACKAGE = @PACKAGE@
  PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
  PACKAGE_NAME = @PACKAGE_NAME@
-@@ -167,17 +209,21 @@ SHELL = @SHELL@
+@@ -170,17 +214,21 @@ SHELL = @SHELL@
  STRIP = @STRIP@
  TDB_CFLAGS = @TDB_CFLAGS@
  TDB_LIBS = @TDB_LIBS@
@@ -2638,7 +3962,7 @@ index 060839a..6302fa1 100644
  am__include = @am__include@
  am__leading_dot = @am__leading_dot@
  am__quote = @am__quote@
-@@ -189,7 +235,6 @@ build_alias = @build_alias@
+@@ -192,7 +240,6 @@ build_alias = @build_alias@
  build_cpu = @build_cpu@
  build_os = @build_os@
  build_vendor = @build_vendor@
@@ -2646,7 +3970,7 @@ index 060839a..6302fa1 100644
  datadir = @datadir@
  datarootdir = @datarootdir@
  docdir = @docdir@
-@@ -219,13 +264,9 @@ program_transform_name = @program_transform_name@
+@@ -222,13 +269,9 @@ program_transform_name = @program_transform_name@
  psdir = @psdir@
  sbindir = @sbindir@
  sharedstatedir = @sharedstatedir@
@@ -2660,7 +3984,7 @@ index 060839a..6302fa1 100644
  noinst_DATA = README.html README
  EXTRA_DIST = $(noinst_DATA) style.css README.html.in
  MAINTAINERCLEANFILES = README.html
-@@ -270,6 +311,10 @@ mostlyclean-libtool:
+@@ -273,6 +316,10 @@ mostlyclean-libtool:
  
  clean-libtool:
  	-rm -rf .libs _libs
@@ -2671,7 +3995,7 @@ index 060839a..6302fa1 100644
  tags: TAGS
  TAGS:
  
-@@ -278,21 +323,22 @@ CTAGS:
+@@ -281,21 +328,22 @@ CTAGS:
  
  
  distdir: $(DISTFILES)
@@ -2707,7 +4031,7 @@ index 060839a..6302fa1 100644
  	    if test -d $(srcdir)/$$file && test $$d != $(srcdir); then \
  	      cp -pR $(srcdir)/$$file $(distdir)$$dir || exit 1; \
  	    fi; \
-@@ -339,7 +385,7 @@ clean-am: clean-generic clean-libtool mostlyclean-am
+@@ -342,7 +390,7 @@ clean-am: clean-generic clean-libtool mostlyclean-am
  
  distclean: distclean-am
  	-rm -f Makefile
@@ -2716,7 +4040,7 @@ index 060839a..6302fa1 100644
  
  dvi: dvi-am
  
-@@ -353,20 +399,12 @@ info-am:
+@@ -356,20 +404,12 @@ info-am:
  
  install-data-am:
  
@@ -2737,7 +4061,7 @@ index 060839a..6302fa1 100644
  installcheck-am:
  
  maintainer-clean: maintainer-clean-am
-@@ -385,20 +423,17 @@ ps: ps-am
+@@ -388,20 +428,17 @@ ps: ps-am
  
  ps-am:
  
@@ -2763,179 +4087,8 @@ index 060839a..6302fa1 100644
  
  
  @USE_LYNX_TRUE@README: README.html
-diff --git a/doc/README b/doc/README
-deleted file mode 100644
-index 56a6ae4..0000000
---- a/doc/README
-+++ /dev/null
-@@ -1,165 +0,0 @@
--                                libcanberra 0.9
--
--   Copyright 2008 Lennart Poettering <mzyvopnaoreen (at) 0pointer (dot)
--   de>
--     * [1]License
--     * [2]News
--     * [3]Overview
--     * [4]Current Status
--     * [5]Documentation
--     * [6]Requirements
--     * [7]Installation
--     * [8]Acknowledgements
--     * [9]Download
--
--License
--
--   This program is free software; you can redistribute it and/or modify it
--   under the terms of the GNU Lesser General Public License as published
--   by the Free Software Foundation, either version 2.1 of the License, or
--   (at your option) any later version.
--
--   This program is distributed in the hope that it will be useful, but
--   WITHOUT ANY WARRANTY; without even the implied warranty of
--   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser
--   General Public License for more details.
--
--News
--
--   Tue 9 Sep 2008:
--
--   [10]Version 0.9 released; changes include: GStreamer fixes, include
--   (optional) libtdb based lookup cache.
--
--   Thu 28 Aug 2008:
--
--   [11]Version 0.8 released; changes include: new OSS and GStreamer
--   backend; portability fixes for FreeBSD/Solaris; the multi backend works
--   now
--
--   Thu 14 Aug 2008:
--
--   [12]Version 0.7 released; changes include: documentation updates;
--   various bug fixes; add this web site/README; allow playback of event
--   sounds with only a sound file path specified; other changes
--
--Overview
--
--   libcanberra is an implementation of the [13]XDG Sound Theme and Name
--   Specifications, for generating event sounds on free desktops, such as
--   [14]GNOME. It comes with several backends ([15]ALSA, [16]PulseAudio,
--   OSS, [17]GStreamer, null) and is designed to be portable. It consists
--   of the following parts:
--    1. libcanberra: the main library
--    2. libcanberra-gtk: some glue code to make it easier to use
--       libcanberra from Gtk+ applications
--    3. libcanberra-gtk-module: a Gtk+ module that uses libcanberra-gtk to
--       trigger input feedback event sounds
--
--   For more information see [18]the original announcement.
--
--Current Status
--
--   libcanberra is mostly feature complete. For now however it includes
--   backends only for ALSA, PulseAudio, OSS and GStreamer.
--
--   libcanberra has been declared [19]a blessed GNOME dependency.
--
--   The OSS driver is incomplete: only sound files that are in a format
--   natively understood by the sound card are supported. If the sample
--   type, channel map or sampling rate of the sound file are not supported
--   by the sound card no automatic conversion will take place and the file
--   will not be played. Also note that the OSS backend is most likely
--   incompatible with OSS4, due to subtle incompatibilities between OSS4
--   and the OSS 3.x.
--
--   It is recommended to always take the "shortest" path from libcanberra
--   to the audio device. I.e. don't use the GStreamer plugin if libcanberra
--   supports the final output target natively. Besides being more
--   resource-friendly and less error-prone, some advanced functionality
--   might get lost with each layer you add to your stack. For example:
--   while you could use libcanberra's Gstreamer backend to output to a
--   PulseAudio server this will not be able to make use of sample cacheing
--   or will be able to attach additional meta data to the sounds played,
--   which might be necessary for effects like positional event sounds.
--
--Documentation
--
--   You may browse the [20]gtkdoc generated [21]programing documentation of
--   the API.
--
--Requirements
--
--   Currently, libcanberra is tested on Linux only.
--
--   libcanberra was developed and tested on Fedora Rawhide from August
--   2008, it should work on most other Linux distributions (and maybe Unix
--   versions) since it uses GNU autoconf and GNU libtool for source code
--   configuration and shared library management.
--
--   libcanberra has no dependencies besides the OGG Vorbis development
--   headers and whatever the selected backends require. Gtk+ support is
--   optional. An optional lookup cache can be used if Samba's tdb trivial
--   database is available.
--
--Installation
--
--   As this package is made with the GNU autotools you should run
--   ./configure inside the distribution directory for configuring the
--   source tree. After that you should run make for compilation and make
--   install (as root) for installation of libcanberra.
--
--Acknowledgements
--
--   Marc-André Lureau for the GStreamer backend.
--
--   Joe Marcus Clarke for the OSS backend.
--
--Download
--
--   The newest release is always available from
--   [22]http://0pointer.de/lennart/projects/libcanberra/
--
--   The current release is [23]0.9
--
--   Get libcanberra's development sources from the [24]GIT [25]repository
--   ([26]gitweb):
--git clone git://git.0pointer.de/libcanberra
--
--   If you want to report bugs, have questions or want to be notified about
--   new releases, please join the [27]libcanberra-discuss mailing list.
--     __________________________________________________________________
--
--
--    Lennart Poettering <mzyvopnaoreen (at) 0pointer (dot) de>, September
--    2008
--
--References
--
--   1. README#license
--   2. README#news
--   3. README#overview
--   4. README#status
--   5. README#documentation
--   6. README#requirements
--   7. README#installation
--   8. README#acks
--   9. README#download
--  10. http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.9.tar.gz
--  11. http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.8.tar.gz
--  12. http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.7.tar.gz
--  13. http://freedesktop.org/wiki/Specifications/sound-theme-spec
--  14. http://www.gnome.org/
--  15. http://alsa-project.org/
--  16. http://pulseaudio.org/
--  17. http://gstreamer.org/
--  18. http://0pointer.de/blog/projects/sixfold-announcement.html
--  19. http://mail.gnome.org/archives/devel-announce-list/2008-August/msg00001.html
--  20. http://www.gtk.org/gtk-doc/
--  21. http://0pointer.de/lennart/projects/libcanberra/gtkdoc/
--  22. http://0pointer.de/lennart/projects/libcanberra/
--  23. http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.9.tar.gz
--  24. http://git.or.cz/
--  25. git://git.0pointer.de/libcanberra
--  26. http://git.0pointer.de/?p=libcanberra.git
--  27. https://tango.0pointer.de/mailman/listinfo/libcanberra-discuss/
 diff --git a/gtkdoc/Makefile.in b/gtkdoc/Makefile.in
-index 9c35918..b5fbed8 100644
+index 15ebfa1..4689ba4 100644
 --- a/gtkdoc/Makefile.in
 +++ b/gtkdoc/Makefile.in
 @@ -1,8 +1,8 @@
@@ -3003,7 +4156,7 @@ index 9c35918..b5fbed8 100644
  CPP = @CPP@
  CPPFLAGS = @CPPFLAGS@
  CXX = @CXX@
-@@ -87,6 +107,8 @@ ECHO_C = @ECHO_C@
+@@ -87,10 +107,14 @@ ECHO_C = @ECHO_C@
  ECHO_N = @ECHO_N@
  ECHO_T = @ECHO_T@
  EGREP = @EGREP@
@@ -3012,7 +4165,13 @@ index 9c35918..b5fbed8 100644
  EXEEXT = @EXEEXT@
  F77 = @F77@
  FFLAGS = @FFLAGS@
-@@ -97,20 +119,39 @@ GST_CFLAGS = @GST_CFLAGS@
+ GCONFTOOL = @GCONFTOOL@
++GCONF_SCHEMAS_INSTALL_FALSE = @GCONF_SCHEMAS_INSTALL_FALSE@
++GCONF_SCHEMAS_INSTALL_TRUE = @GCONF_SCHEMAS_INSTALL_TRUE@
+ GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+ GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
+ GREP = @GREP@
+@@ -100,20 +124,39 @@ GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTKDOC_CHECK = @GTKDOC_CHECK@
  GTK_CFLAGS = @GTK_CFLAGS@
@@ -3053,7 +4212,7 @@ index 9c35918..b5fbed8 100644
  INSTALL_PROGRAM = @INSTALL_PROGRAM@
  INSTALL_SCRIPT = @INSTALL_SCRIPT@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
-@@ -127,10 +168,11 @@ LTDLINCL = @LTDLINCL@
+@@ -130,10 +173,11 @@ LTDLINCL = @LTDLINCL@
  LTLIBICONV = @LTLIBICONV@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
@@ -3066,7 +4225,7 @@ index 9c35918..b5fbed8 100644
  PACKAGE = @PACKAGE@
  PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
  PACKAGE_NAME = @PACKAGE_NAME@
-@@ -152,17 +194,21 @@ SHELL = @SHELL@
+@@ -155,17 +199,21 @@ SHELL = @SHELL@
  STRIP = @STRIP@
  TDB_CFLAGS = @TDB_CFLAGS@
  TDB_LIBS = @TDB_LIBS@
@@ -3092,7 +4251,7 @@ index 9c35918..b5fbed8 100644
  am__include = @am__include@
  am__leading_dot = @am__leading_dot@
  am__quote = @am__quote@
-@@ -174,7 +220,6 @@ build_alias = @build_alias@
+@@ -177,7 +225,6 @@ build_alias = @build_alias@
  build_cpu = @build_cpu@
  build_os = @build_os@
  build_vendor = @build_vendor@
@@ -3100,7 +4259,7 @@ index 9c35918..b5fbed8 100644
  datadir = @datadir@
  datarootdir = @datarootdir@
  docdir = @docdir@
-@@ -204,13 +249,9 @@ program_transform_name = @program_transform_name@
+@@ -207,13 +254,9 @@ program_transform_name = @program_transform_name@
  psdir = @psdir@
  sbindir = @sbindir@
  sharedstatedir = @sharedstatedir@
@@ -3114,7 +4273,7 @@ index 9c35918..b5fbed8 100644
  
  # We require automake 1.6 at least.
  AUTOMAKE_OPTIONS = 1.6
-@@ -354,6 +395,10 @@ mostlyclean-libtool:
+@@ -357,6 +400,10 @@ mostlyclean-libtool:
  
  clean-libtool:
  	-rm -rf .libs _libs
@@ -3125,7 +4284,7 @@ index 9c35918..b5fbed8 100644
  tags: TAGS
  TAGS:
  
-@@ -362,21 +407,23 @@ CTAGS:
+@@ -365,21 +412,23 @@ CTAGS:
  
  
  distdir: $(DISTFILES)
@@ -3162,7 +4321,7 @@ index 9c35918..b5fbed8 100644
  	    if test -d $(srcdir)/$$file && test $$d != $(srcdir); then \
  	      cp -pR $(srcdir)/$$file $(distdir)$$dir || exit 1; \
  	    fi; \
-@@ -425,7 +472,8 @@ clean-am: clean-generic clean-libtool clean-local mostlyclean-am
+@@ -428,7 +477,8 @@ clean-am: clean-generic clean-libtool clean-local mostlyclean-am
  
  distclean: distclean-am
  	-rm -f Makefile
@@ -3172,7 +4331,7 @@ index 9c35918..b5fbed8 100644
  
  dvi: dvi-am
  
-@@ -439,20 +487,12 @@ info-am:
+@@ -442,20 +492,12 @@ info-am:
  
  install-data-am: install-data-local
  
@@ -3193,7 +4352,7 @@ index 9c35918..b5fbed8 100644
  installcheck-am:
  
  maintainer-clean: maintainer-clean-am
-@@ -472,23 +512,19 @@ ps: ps-am
+@@ -475,23 +517,19 @@ ps: ps-am
  
  ps-am:
  
@@ -3374,7 +4533,7 @@ index b8e983a..986ff00 100644
  If you have problems, you may need to regenerate the build system entirely.
  To do so, use the procedure documented by the package, typically `autoreconf'.])])
 diff --git a/libltdl/configure b/libltdl/configure
-index 964e003..1474e7d 100755
+index 1a177c2..1474e7d 100755
 --- a/libltdl/configure
 +++ b/libltdl/configure
 @@ -1,11 +1,11 @@
@@ -13045,16 +14204,19 @@ index 964e003..1474e7d 100755
  
    CONFIG_FILES    = $CONFIG_FILES
    CONFIG_HEADERS  = $CONFIG_HEADERS
-@@ -23589,7 +23258,7 @@ on `(hostname || uname -n) 2>/dev/null | sed 1q`
+@@ -23589,15 +23258,15 @@ on `(hostname || uname -n) 2>/dev/null | sed 1q`
  
  _ACEOF
  
 -cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
 +cat >>$CONFIG_STATUS <<_ACEOF
  # Files that config.status was made for.
- config_files="$ac_config_files"
- config_headers="$ac_config_headers"
-@@ -23597,7 +23266,7 @@ config_commands="$ac_config_commands"
+-config_files="`echo $ac_config_files`"
+-config_headers="`echo $ac_config_headers`"
+-config_commands="`echo $ac_config_commands`"
++config_files="$ac_config_files"
++config_headers="$ac_config_headers"
++config_commands="$ac_config_commands"
  
  _ACEOF
  
@@ -13638,9 +14800,9 @@ index 964e003..1474e7d 100755
 -  }
 -  split(mac1, mac2, "(") #)
 -  macro = mac2[1]
+-  prefix = substr(line, 1, index(line, defundef) - 1)
 -  if (D_is_set[macro]) {
 -    # Preserve the white space surrounding the "#".
--    prefix = substr(line, 1, index(line, defundef) - 1)
 -    print prefix "define", macro P[macro] D[macro]
 -    next
 -  } else {
@@ -13648,7 +14810,7 @@ index 964e003..1474e7d 100755
 -    # in the case of _POSIX_SOURCE, which is predefined and required
 -    # on some systems where configure will not decide to define it.
 -    if (defundef == "undef") {
--      print "/*", line, "*/"
+-      print "/*", prefix defundef, macro, "*/"
 -      next
 -    }
 -  }
@@ -14194,7 +15356,7 @@ index 2bcb848..0bf3848 100644
  	  ;;
  	no)
 diff --git a/src/Makefile.in b/src/Makefile.in
-index a6b38c3..88dac81 100644
+index 22bc3f6..6b8c67e 100644
 --- a/src/Makefile.in
 +++ b/src/Makefile.in
 @@ -1,8 +1,8 @@
@@ -14393,7 +15555,7 @@ index a6b38c3..88dac81 100644
  CPP = @CPP@
  CPPFLAGS = @CPPFLAGS@
  CXX = @CXX@
-@@ -392,6 +372,8 @@ ECHO_C = @ECHO_C@
+@@ -392,10 +372,14 @@ ECHO_C = @ECHO_C@
  ECHO_N = @ECHO_N@
  ECHO_T = @ECHO_T@
  EGREP = @EGREP@
@@ -14402,7 +15564,13 @@ index a6b38c3..88dac81 100644
  EXEEXT = @EXEEXT@
  F77 = @F77@
  FFLAGS = @FFLAGS@
-@@ -402,20 +384,39 @@ GST_CFLAGS = @GST_CFLAGS@
+ GCONFTOOL = @GCONFTOOL@
++GCONF_SCHEMAS_INSTALL_FALSE = @GCONF_SCHEMAS_INSTALL_FALSE@
++GCONF_SCHEMAS_INSTALL_TRUE = @GCONF_SCHEMAS_INSTALL_TRUE@
+ GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+ GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
+ GREP = @GREP@
+@@ -405,20 +389,39 @@ GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTKDOC_CHECK = @GTKDOC_CHECK@
  GTK_CFLAGS = @GTK_CFLAGS@
@@ -14443,7 +15611,7 @@ index a6b38c3..88dac81 100644
  INSTALL_PROGRAM = @INSTALL_PROGRAM@
  INSTALL_SCRIPT = @INSTALL_SCRIPT@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
-@@ -432,10 +433,11 @@ LTDLINCL = @LTDLINCL@
+@@ -435,10 +438,11 @@ LTDLINCL = @LTDLINCL@
  LTLIBICONV = @LTLIBICONV@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
@@ -14456,7 +15624,7 @@ index a6b38c3..88dac81 100644
  PACKAGE = @PACKAGE@
  PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
  PACKAGE_NAME = @PACKAGE_NAME@
-@@ -457,17 +459,21 @@ SHELL = @SHELL@
+@@ -460,17 +464,21 @@ SHELL = @SHELL@
  STRIP = @STRIP@
  TDB_CFLAGS = @TDB_CFLAGS@
  TDB_LIBS = @TDB_LIBS@
@@ -14482,7 +15650,7 @@ index a6b38c3..88dac81 100644
  am__include = @am__include@
  am__leading_dot = @am__leading_dot@
  am__quote = @am__quote@
-@@ -479,7 +485,6 @@ build_alias = @build_alias@
+@@ -482,7 +490,6 @@ build_alias = @build_alias@
  build_cpu = @build_cpu@
  build_os = @build_os@
  build_vendor = @build_vendor@
@@ -14490,7 +15658,7 @@ index a6b38c3..88dac81 100644
  datadir = @datadir@
  datarootdir = @datarootdir@
  docdir = @docdir@
-@@ -509,13 +514,9 @@ program_transform_name = @program_transform_name@
+@@ -512,13 +519,9 @@ program_transform_name = @program_transform_name@
  psdir = @psdir@
  sbindir = @sbindir@
  sharedstatedir = @sharedstatedir@
@@ -14504,7 +15672,7 @@ index a6b38c3..88dac81 100644
  gtkmoduledir = @GTK_MODULES_DIR@
  plugindir = $(libdir)/libcanberra
  gnomeshutdowndir = $(datadir)/gnome/shutdown
-@@ -750,21 +751,21 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+@@ -753,21 +756,21 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
  	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
  install-gtkmoduleLTLIBRARIES: $(gtkmodule_LTLIBRARIES)
  	@$(NORMAL_INSTALL)
@@ -14532,7 +15700,7 @@ index a6b38c3..88dac81 100644
  	done
  
  clean-gtkmoduleLTLIBRARIES:
-@@ -777,21 +778,21 @@ clean-gtkmoduleLTLIBRARIES:
+@@ -780,21 +783,21 @@ clean-gtkmoduleLTLIBRARIES:
  	done
  install-libLTLIBRARIES: $(lib_LTLIBRARIES)
  	@$(NORMAL_INSTALL)
@@ -14560,7 +15728,7 @@ index a6b38c3..88dac81 100644
  	done
  
  clean-libLTLIBRARIES:
-@@ -804,21 +805,21 @@ clean-libLTLIBRARIES:
+@@ -807,21 +810,21 @@ clean-libLTLIBRARIES:
  	done
  install-pluginLTLIBRARIES: $(plugin_LTLIBRARIES)
  	@$(NORMAL_INSTALL)
@@ -14588,7 +15756,7 @@ index a6b38c3..88dac81 100644
  	done
  
  clean-pluginLTLIBRARIES:
-@@ -830,34 +831,34 @@ clean-pluginLTLIBRARIES:
+@@ -833,34 +836,34 @@ clean-pluginLTLIBRARIES:
  	  rm -f "$${dir}/so_locations"; \
  	done
  libcanberra-alsa.la: $(libcanberra_alsa_la_OBJECTS) $(libcanberra_alsa_la_DEPENDENCIES) 
@@ -14635,7 +15803,7 @@ index a6b38c3..88dac81 100644
  	  else :; fi; \
  	done
  
-@@ -884,13 +885,13 @@ clean-noinstPROGRAMS:
+@@ -887,13 +890,13 @@ clean-noinstPROGRAMS:
  	done
  canberra-gtk-play$(EXEEXT): $(canberra_gtk_play_OBJECTS) $(canberra_gtk_play_DEPENDENCIES) 
  	@rm -f canberra-gtk-play$(EXEEXT)
@@ -14652,7 +15820,7 @@ index a6b38c3..88dac81 100644
  	@list='$(gnomeshutdown_SCRIPTS)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  if test -f $$d$$p; then \
-@@ -943,211 +944,211 @@ distclean-compile:
+@@ -946,211 +949,211 @@ distclean-compile:
  @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/test-canberra.Po@am__quote@
  
  .c.o:
@@ -14949,7 +16117,7 @@ index a6b38c3..88dac81 100644
  @AMDEP_TRUE@@am__fastdepCC_FALSE@	source='canberra-gtk-play.c' object='canberra_gtk_play-canberra-gtk-play.obj' libtool=no @AMDEPBACKSLASH@
  @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
  @am__fastdepCC_FALSE@	$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(canberra_gtk_play_CFLAGS) $(CFLAGS) -c -o canberra_gtk_play-canberra-gtk-play.obj `if test -f 'canberra-gtk-play.c'; then $(CYGPATH_W) 'canberra-gtk-play.c'; else $(CYGPATH_W) '$(srcdir)/canberra-gtk-play.c'; fi`
-@@ -1157,9 +1158,13 @@ mostlyclean-libtool:
+@@ -1160,9 +1163,13 @@ mostlyclean-libtool:
  
  clean-libtool:
  	-rm -rf .libs _libs
@@ -14964,7 +16132,7 @@ index a6b38c3..88dac81 100644
  	@list='$(gnomeautostart_DATA)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
-@@ -1176,7 +1181,7 @@ uninstall-gnomeautostartDATA:
+@@ -1179,7 +1186,7 @@ uninstall-gnomeautostartDATA:
  	done
  install-includeHEADERS: $(include_HEADERS)
  	@$(NORMAL_INSTALL)
@@ -14973,7 +16141,7 @@ index a6b38c3..88dac81 100644
  	@list='$(include_HEADERS)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
-@@ -1197,8 +1202,8 @@ ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
+@@ -1200,8 +1207,8 @@ ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
  	unique=`for i in $$list; do \
  	    if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
  	  done | \
@@ -14984,7 +16152,7 @@ index a6b38c3..88dac81 100644
  	mkid -fID $$unique
  tags: TAGS
  
-@@ -1210,8 +1215,8 @@ TAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
+@@ -1213,8 +1220,8 @@ TAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
  	unique=`for i in $$list; do \
  	    if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
  	  done | \
@@ -14995,7 +16163,7 @@ index a6b38c3..88dac81 100644
  	if test -z "$(ETAGS_ARGS)$$tags$$unique"; then :; else \
  	  test -n "$$unique" || unique=$$empty_fix; \
  	  $(ETAGS) $(ETAGSFLAGS) $(AM_ETAGSFLAGS) $(ETAGS_ARGS) \
-@@ -1221,12 +1226,13 @@ ctags: CTAGS
+@@ -1224,12 +1231,13 @@ ctags: CTAGS
  CTAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
  		$(TAGS_FILES) $(LISP)
  	tags=; \
@@ -15011,7 +16179,7 @@ index a6b38c3..88dac81 100644
  	test -z "$(CTAGS_ARGS)$$tags$$unique" \
  	  || $(CTAGS) $(CTAGSFLAGS) $(AM_CTAGSFLAGS) $(CTAGS_ARGS) \
  	     $$tags $$unique
-@@ -1240,21 +1246,22 @@ distclean-tags:
+@@ -1243,21 +1251,22 @@ distclean-tags:
  	-rm -f TAGS ID GTAGS GRTAGS GSYMS GPATH tags
  
  distdir: $(DISTFILES)
@@ -15047,7 +16215,7 @@ index a6b38c3..88dac81 100644
  	    if test -d $(srcdir)/$$file && test $$d != $(srcdir); then \
  	      cp -pR $(srcdir)/$$file $(distdir)$$dir || exit 1; \
  	    fi; \
-@@ -1273,7 +1280,7 @@ install-binPROGRAMS: install-libLTLIBRARIES
+@@ -1276,7 +1285,7 @@ install-binPROGRAMS: install-libLTLIBRARIES
  
  installdirs:
  	for dir in "$(DESTDIR)$(gtkmoduledir)" "$(DESTDIR)$(libdir)" "$(DESTDIR)$(plugindir)" "$(DESTDIR)$(bindir)" "$(DESTDIR)$(gnomeshutdowndir)" "$(DESTDIR)$(gnomeautostartdir)" "$(DESTDIR)$(includedir)"; do \
@@ -15056,7 +16224,7 @@ index a6b38c3..88dac81 100644
  	done
  install: install-am
  install-exec: install-exec-am
-@@ -1310,7 +1317,7 @@ distclean: distclean-am
+@@ -1313,7 +1322,7 @@ distclean: distclean-am
  	-rm -rf ./$(DEPDIR)
  	-rm -f Makefile
  distclean-am: clean-am distclean-compile distclean-generic \
@@ -15065,7 +16233,7 @@ index a6b38c3..88dac81 100644
  
  dvi: dvi-am
  
-@@ -1326,20 +1333,12 @@ install-data-am: install-gnomeautostartDATA \
+@@ -1329,20 +1338,12 @@ install-data-am: install-gnomeautostartDATA \
  	install-gnomeshutdownSCRIPTS install-gtkmoduleLTLIBRARIES \
  	install-includeHEADERS install-pluginLTLIBRARIES
  
@@ -15086,7 +16254,7 @@ index a6b38c3..88dac81 100644
  installcheck-am:
  
  maintainer-clean: maintainer-clean-am
-@@ -1362,10 +1361,8 @@ ps-am:
+@@ -1365,10 +1366,8 @@ ps-am:
  
  uninstall-am: uninstall-binPROGRAMS uninstall-gnomeautostartDATA \
  	uninstall-gnomeshutdownSCRIPTS uninstall-gtkmoduleLTLIBRARIES \
@@ -15099,7 +16267,7 @@ index a6b38c3..88dac81 100644
  
  .PHONY: CTAGS GTAGS all all-am check check-am clean clean-binPROGRAMS \
  	clean-generic clean-gtkmoduleLTLIBRARIES clean-libLTLIBRARIES \
-@@ -1373,20 +1370,18 @@ uninstall-am: uninstall-binPROGRAMS uninstall-gnomeautostartDATA \
+@@ -1376,20 +1375,18 @@ uninstall-am: uninstall-binPROGRAMS uninstall-gnomeautostartDATA \
  	ctags distclean distclean-compile distclean-generic \
  	distclean-libtool distclean-tags distdir dvi dvi-am html \
  	html-am info info-am install install-am install-binPROGRAMS \

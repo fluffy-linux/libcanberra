@@ -1,4 +1,4 @@
-From 08ba15102eb155294be1e243168bb9c9fede7f79 Mon Sep 17 00:00:00 2001
+From 861574f5d4159baf9ffc4b9607edf7cc4925ca26 Mon Sep 17 00:00:00 2001
 From: =?utf-8?q?Marc-Andr=E9=20Lureau?= <marcandre.lureau@gmail.com>
 Date: Thu, 28 Aug 2008 19:58:57 +0300
 Subject: [PATCH] Remove debug warning about GtkSettings from 2.13.4
@@ -9,10 +9,10 @@ Subject: [PATCH] Remove debug warning about GtkSettings from 2.13.4
  2 files changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index 1a90942..ace9fa5 100644
+index 73225b2..5dfb3ea 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -339,7 +339,7 @@ AC_ARG_ENABLE([gtk],
+@@ -340,7 +340,7 @@ AC_ARG_ENABLE([gtk],
          [gtk=auto])
  
  if test "x${gtk}" != xno ; then
@@ -22,7 +22,7 @@ index 1a90942..ace9fa5 100644
              HAVE_GTK=1
              AC_DEFINE([HAVE_GTK], 1, [Have GTK?])
 diff --git a/src/canberra-gtk-module.c b/src/canberra-gtk-module.c
-index 49cded7..133251c 100644
+index 96410b5..c3ee0b0 100644
 --- a/src/canberra-gtk-module.c
 +++ b/src/canberra-gtk-module.c
 @@ -729,8 +729,7 @@ G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
