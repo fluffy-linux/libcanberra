@@ -29,7 +29,7 @@
 # Lesser General Public License for more details.
 #
 # You should have received a copy of the GNU Lesser General Public
-# License along with libcanberra. If not, If not, see
+# License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
 
@@ -55,57 +55,86 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 noinst_PROGRAMS = test-canberra$(EXEEXT)
-@BUILTIN_DSO_TRUE@am__append_1 = \
+@USE_VERSION_SCRIPT_TRUE@am__append_1 = -Wl,-version-script=$(srcdir)/map-file
+@HAVE_CACHE_TRUE@am__append_2 = \
+@HAVE_CACHE_TRUE@	cache.c cache.h
+
+@HAVE_CACHE_TRUE@am__append_3 = \
+@HAVE_CACHE_TRUE@	$(TDB_CLFAGS) \
+@HAVE_CACHE_TRUE@	-DCA_MACHINE_ID=\"$(localstatedir)/lib/dbus/machine-id\"
+
+@HAVE_CACHE_TRUE@am__append_4 = \
+@HAVE_CACHE_TRUE@	$(TDB_LIBS)
+
+@BUILTIN_DSO_TRUE@am__append_5 = \
 @BUILTIN_DSO_TRUE@	dso.c \
 @BUILTIN_DSO_TRUE@	driver-order.c driver-order.h
 
-@BUILTIN_DSO_TRUE@am__append_2 = \
+@BUILTIN_DSO_TRUE@am__append_6 = \
 @BUILTIN_DSO_TRUE@	$(LTDLINCL)
 
-@BUILTIN_DSO_TRUE@am__append_3 = \
+@BUILTIN_DSO_TRUE@am__append_7 = \
 @BUILTIN_DSO_TRUE@	$(LIBLTDL)
 
-@BUILTIN_DSO_TRUE@am__append_4 = \
+@BUILTIN_DSO_TRUE@am__append_8 = \
 @BUILTIN_DSO_TRUE@	libcanberra-multi.la
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_5 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_9 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	pulse.c
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_6 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_10 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	$(PULSE_CFLAGS)
 
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_7 = \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__append_11 = \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	$(PULSE_LIBS)
 
-@BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@am__append_8 = \
+@BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@am__append_12 = \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	libcanberra-pulse.la
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_9 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_13 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	alsa.c
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_10 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_14 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	$(ALSA_CFLAGS)
 
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_11 = \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__append_15 = \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	 $(ALSA_LIBS)
 
-@BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@am__append_12 = \
+@BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@am__append_16 = \
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@	libcanberra-alsa.la
 
-@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__append_13 = \
+@BUILTIN_OSS_TRUE@@HAVE_OSS_TRUE@am__append_17 = \
+@BUILTIN_OSS_TRUE@@HAVE_OSS_TRUE@	oss.c
+
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@am__append_18 = \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	libcanberra-oss.la
+
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@am__append_19 = \
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@	gstreamer.c
+
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@am__append_20 = \
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@	$(GST_CFLAGS)
+
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@am__append_21 = \
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@	 $(GST_LIBS)
+
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@am__append_22 = \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	libcanberra-gstreamer.la
+
+@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__append_23 = \
 @BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@	null.c
 
-@BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@am__append_14 = \
+@BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@am__append_24 = \
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@	libcanberra-null.la
 
-@HAVE_GTK_TRUE@am__append_15 = \
+@HAVE_GTK_TRUE@am__append_25 = \
 @HAVE_GTK_TRUE@	libcanberra-gtk.la
 
-@HAVE_GTK_TRUE@am__append_16 = \
+@HAVE_GTK_TRUE@am__append_26 = \
 @HAVE_GTK_TRUE@	canberra-gtk.h
 
 @HAVE_GTK_TRUE@bin_PROGRAMS = canberra-gtk-play$(EXEEXT)
-@HAVE_GTK_TRUE@am__append_17 = \
+@HAVE_GTK_TRUE@am__append_27 = \
 @HAVE_GTK_TRUE@	libcanberra-login-sound.desktop.in \
 @HAVE_GTK_TRUE@	libcanberra-logout-sound.sh.in
 
@@ -113,7 +142,8 @@ subdir = src
 DIST_COMMON = $(am__include_HEADERS_DIST) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/acinclude.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/m4/attributes.m4 \
+	$(top_srcdir)/m4/gtk-doc.m4 $(top_srcdir)/acinclude.m4 \
 	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -148,6 +178,19 @@ libcanberra_alsa_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(libcanberra_alsa_la_LDFLAGS) $(LDFLAGS) -o $@
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@am_libcanberra_alsa_la_rpath =  \
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@	-rpath $(plugindir)
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@libcanberra_gstreamer_la_DEPENDENCIES = $(am__DEPENDENCIES_1) \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	libcanberra.la
+am__libcanberra_gstreamer_la_SOURCES_DIST = gstreamer.c
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@am_libcanberra_gstreamer_la_OBJECTS = libcanberra_gstreamer_la-gstreamer.lo
+libcanberra_gstreamer_la_OBJECTS =  \
+	$(am_libcanberra_gstreamer_la_OBJECTS)
+libcanberra_gstreamer_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) \
+	$(libcanberra_gstreamer_la_CFLAGS) $(CFLAGS) \
+	$(libcanberra_gstreamer_la_LDFLAGS) $(LDFLAGS) -o $@
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@am_libcanberra_gstreamer_la_rpath =  \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	-rpath \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	$(plugindir)
 @HAVE_GTK_TRUE@libcanberra_gtk_module_la_DEPENDENCIES =  \
 @HAVE_GTK_TRUE@	$(am__DEPENDENCIES_1) libcanberra.la \
 @HAVE_GTK_TRUE@	libcanberra-gtk.la
@@ -193,6 +236,18 @@ libcanberra_null_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(libcanberra_null_la_LDFLAGS) $(LDFLAGS) -o $@
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@am_libcanberra_null_la_rpath =  \
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@	-rpath $(plugindir)
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@libcanberra_oss_la_DEPENDENCIES =  \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	libcanberra.la
+am__libcanberra_oss_la_SOURCES_DIST = oss.c
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@am_libcanberra_oss_la_OBJECTS =  \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	libcanberra_oss_la-oss.lo
+libcanberra_oss_la_OBJECTS = $(am_libcanberra_oss_la_OBJECTS)
+libcanberra_oss_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) \
+	$(libcanberra_oss_la_CFLAGS) $(CFLAGS) \
+	$(libcanberra_oss_la_LDFLAGS) $(LDFLAGS) -o $@
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@am_libcanberra_oss_la_rpath =  \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	-rpath $(plugindir)
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@libcanberra_pulse_la_DEPENDENCIES =  \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	$(am__DEPENDENCIES_1) \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	libcanberra.la
@@ -205,27 +260,35 @@ libcanberra_pulse_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(libcanberra_pulse_la_LDFLAGS) $(LDFLAGS) -o $@
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@am_libcanberra_pulse_la_rpath =  \
 @BUILTIN_PULSE_FALSE@@HAVE_PULSE_TRUE@	-rpath $(plugindir)
-@BUILTIN_DSO_TRUE@am__DEPENDENCIES_2 = $(am__DEPENDENCIES_1)
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__DEPENDENCIES_3 =  \
+@HAVE_CACHE_TRUE@am__DEPENDENCIES_2 = $(am__DEPENDENCIES_1)
+@BUILTIN_DSO_TRUE@am__DEPENDENCIES_3 = $(am__DEPENDENCIES_1)
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__DEPENDENCIES_4 =  \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	$(am__DEPENDENCIES_1)
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__DEPENDENCIES_4 =  \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__DEPENDENCIES_5 =  \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	$(am__DEPENDENCIES_1)
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@am__DEPENDENCIES_6 = $(am__DEPENDENCIES_1)
 libcanberra_la_DEPENDENCIES = $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_3) \
-	$(am__DEPENDENCIES_4)
+	$(am__DEPENDENCIES_4) $(am__DEPENDENCIES_5) \
+	$(am__DEPENDENCIES_6)
 am__libcanberra_la_SOURCES_DIST = canberra.h common.c common.h \
 	mutex-posix.c mutex.h proplist.c proplist.h driver.h \
 	read-sound-file.c read-sound-file.h read-vorbis.c \
 	read-vorbis.h read-wav.c read-wav.h sound-theme-spec.c \
 	sound-theme-spec.h llist.h macro.h macro.c malloc.c malloc.h \
-	dso.c driver-order.c driver-order.h pulse.c alsa.c null.c
-@BUILTIN_DSO_TRUE@am__objects_1 = libcanberra_la-dso.lo \
+	cache.c cache.h dso.c driver-order.c driver-order.h pulse.c \
+	alsa.c oss.c gstreamer.c null.c
+@HAVE_CACHE_TRUE@am__objects_1 = libcanberra_la-cache.lo
+@BUILTIN_DSO_TRUE@am__objects_2 = libcanberra_la-dso.lo \
 @BUILTIN_DSO_TRUE@	libcanberra_la-driver-order.lo
-@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__objects_2 =  \
+@BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@am__objects_3 =  \
 @BUILTIN_PULSE_TRUE@@HAVE_PULSE_TRUE@	libcanberra_la-pulse.lo
-@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__objects_3 =  \
+@BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@am__objects_4 =  \
 @BUILTIN_ALSA_TRUE@@HAVE_ALSA_TRUE@	libcanberra_la-alsa.lo
-@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__objects_4 =  \
+@BUILTIN_OSS_TRUE@@HAVE_OSS_TRUE@am__objects_5 =  \
+@BUILTIN_OSS_TRUE@@HAVE_OSS_TRUE@	libcanberra_la-oss.lo
+@BUILTIN_GSTREAMER_TRUE@@HAVE_GSTREAMER_TRUE@am__objects_6 = libcanberra_la-gstreamer.lo
+@BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@am__objects_7 =  \
 @BUILTIN_NULL_TRUE@@HAVE_NULL_TRUE@	libcanberra_la-null.lo
 am_libcanberra_la_OBJECTS = libcanberra_la-common.lo \
 	libcanberra_la-mutex-posix.lo libcanberra_la-proplist.lo \
@@ -233,7 +296,8 @@ am_libcanberra_la_OBJECTS = libcanberra_la-common.lo \
 	libcanberra_la-read-vorbis.lo libcanberra_la-read-wav.lo \
 	libcanberra_la-sound-theme-spec.lo libcanberra_la-macro.lo \
 	libcanberra_la-malloc.lo $(am__objects_1) $(am__objects_2) \
-	$(am__objects_3) $(am__objects_4)
+	$(am__objects_3) $(am__objects_4) $(am__objects_5) \
+	$(am__objects_6) $(am__objects_7)
 libcanberra_la_OBJECTS = $(am_libcanberra_la_OBJECTS)
 libcanberra_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(libcanberra_la_CFLAGS) \
@@ -252,8 +316,8 @@ canberra_gtk_play_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
 	-o $@
 am_test_canberra_OBJECTS = test-canberra.$(OBJEXT)
 test_canberra_OBJECTS = $(am_test_canberra_OBJECTS)
-am__DEPENDENCIES_5 = $(am__DEPENDENCIES_1)
-test_canberra_DEPENDENCIES = $(am__DEPENDENCIES_5) libcanberra.la
+am__DEPENDENCIES_7 = $(am__DEPENDENCIES_1)
+test_canberra_DEPENDENCIES = $(am__DEPENDENCIES_7) libcanberra.la
 gnomeshutdownSCRIPT_INSTALL = $(INSTALL_SCRIPT)
 SCRIPTS = $(gnomeshutdown_SCRIPTS)
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
@@ -269,16 +333,19 @@ LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) \
 	$(LDFLAGS) -o $@
 SOURCES = $(libcanberra_alsa_la_SOURCES) \
+	$(libcanberra_gstreamer_la_SOURCES) \
 	$(libcanberra_gtk_module_la_SOURCES) \
 	$(libcanberra_gtk_la_SOURCES) $(libcanberra_multi_la_SOURCES) \
-	$(libcanberra_null_la_SOURCES) $(libcanberra_pulse_la_SOURCES) \
-	$(libcanberra_la_SOURCES) $(canberra_gtk_play_SOURCES) \
-	$(test_canberra_SOURCES)
+	$(libcanberra_null_la_SOURCES) $(libcanberra_oss_la_SOURCES) \
+	$(libcanberra_pulse_la_SOURCES) $(libcanberra_la_SOURCES) \
+	$(canberra_gtk_play_SOURCES) $(test_canberra_SOURCES)
 DIST_SOURCES = $(am__libcanberra_alsa_la_SOURCES_DIST) \
+	$(am__libcanberra_gstreamer_la_SOURCES_DIST) \
 	$(am__libcanberra_gtk_module_la_SOURCES_DIST) \
 	$(am__libcanberra_gtk_la_SOURCES_DIST) \
 	$(am__libcanberra_multi_la_SOURCES_DIST) \
 	$(am__libcanberra_null_la_SOURCES_DIST) \
+	$(am__libcanberra_oss_la_SOURCES_DIST) \
 	$(am__libcanberra_pulse_la_SOURCES_DIST) \
 	$(am__libcanberra_la_SOURCES_DIST) \
 	$(am__canberra_gtk_play_SOURCES_DIST) $(test_canberra_SOURCES)
@@ -302,7 +369,9 @@ AUTOMAKE = @AUTOMAKE@
 AWK = @AWK@
 BUILTIN_ALSA = @BUILTIN_ALSA@
 BUILTIN_DSO = @BUILTIN_DSO@
+BUILTIN_GSTREAMER = @BUILTIN_GSTREAMER@
 BUILTIN_NULL = @BUILTIN_NULL@
+BUILTIN_OSS = @BUILTIN_OSS@
 BUILTIN_PULSE = @BUILTIN_PULSE@
 CC = @CC@
 CCDEPMODE = @CCDEPMODE@
@@ -326,16 +395,27 @@ EGREP = @EGREP@
 EXEEXT = @EXEEXT@
 F77 = @F77@
 FFLAGS = @FFLAGS@
+GCONFTOOL = @GCONFTOOL@
+GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
 GREP = @GREP@
+GSTREAMER_CFLAGS = @GSTREAMER_CFLAGS@
+GSTREAMER_LIBS = @GSTREAMER_LIBS@
+GST_CFLAGS = @GST_CFLAGS@
+GST_LIBS = @GST_LIBS@
 GTKDOC_CHECK = @GTKDOC_CHECK@
 GTK_CFLAGS = @GTK_CFLAGS@
 GTK_LIBS = @GTK_LIBS@
 GTK_MODULES_DIR = @GTK_MODULES_DIR@
 HAVE_ALSA = @HAVE_ALSA@
+HAVE_CACHE = @HAVE_CACHE@
 HAVE_DSO = @HAVE_DSO@
+HAVE_GSTREAMER = @HAVE_GSTREAMER@
 HAVE_GTK = @HAVE_GTK@
 HAVE_NULL = @HAVE_NULL@
+HAVE_OSS = @HAVE_OSS@
 HAVE_PULSE = @HAVE_PULSE@
+HAVE_TDB = @HAVE_TDB@
 HTML_DIR = @HTML_DIR@
 INSTALL = @INSTALL@
 INSTALL_DATA = @INSTALL_DATA@
@@ -378,6 +458,8 @@ SED = @SED@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
+TDB_CFLAGS = @TDB_CFLAGS@
+TDB_LIBS = @TDB_LIBS@
 VERSION = @VERSION@
 VORBIS_CFLAGS = @VORBIS_CFLAGS@
 VORBIS_LIBS = @VORBIS_LIBS@
@@ -406,6 +488,7 @@ datarootdir = @datarootdir@
 docdir = @docdir@
 dvidir = @dvidir@
 exec_prefix = @exec_prefix@
+have_lynx = @have_lynx@
 have_pkg_config = @have_pkg_config@
 host = @host@
 host_alias = @host_alias@
@@ -443,26 +526,25 @@ gnomeautostartdir = $(datadir)/gnome/autostart
 AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 AM_CXXFLAGS = $(PTHREAD_CFLAGS)
 AM_LDADD = $(PTHREAD_LIBS)
-EXTRA_DIST = map-file $(am__append_17)
-lib_LTLIBRARIES = libcanberra.la $(am__append_15)
-include_HEADERS = canberra.h $(am__append_16)
+EXTRA_DIST = map-file $(am__append_27)
+lib_LTLIBRARIES = libcanberra.la $(am__append_25)
+include_HEADERS = canberra.h $(am__append_26)
 libcanberra_la_SOURCES = canberra.h common.c common.h mutex-posix.c \
 	mutex.h proplist.c proplist.h driver.h read-sound-file.c \
 	read-sound-file.h read-vorbis.c read-vorbis.h read-wav.c \
 	read-wav.h sound-theme-spec.c sound-theme-spec.h llist.h \
-	macro.h macro.c malloc.c malloc.h $(am__append_1) \
-	$(am__append_5) $(am__append_9) $(am__append_13)
-libcanberra_la_CFLAGS = $(AM_CFLAGS) $(VORBIS_CFLAGS) $(am__append_2) \
-	$(am__append_6) $(am__append_10)
-libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_3) $(am__append_7) \
-	$(am__append_11)
-libcanberra_la_LDFLAGS = \
-	-export-dynamic \
-	-version-info $(LIBCANBERRA_VERSION_INFO) \
-	-Wl,-version-script=$(srcdir)/map-file
-
-plugin_LTLIBRARIES = $(am__append_4) $(am__append_8) $(am__append_12) \
-	$(am__append_14)
+	macro.h macro.c malloc.c malloc.h $(am__append_2) \
+	$(am__append_5) $(am__append_9) $(am__append_13) \
+	$(am__append_17) $(am__append_19) $(am__append_23)
+libcanberra_la_CFLAGS = $(AM_CFLAGS) $(VORBIS_CFLAGS) $(am__append_3) \
+	$(am__append_6) $(am__append_10) $(am__append_14) \
+	$(am__append_20)
+libcanberra_la_LIBADD = $(VORBIS_LIBS) $(am__append_4) $(am__append_7) \
+	$(am__append_11) $(am__append_15) $(am__append_21)
+libcanberra_la_LDFLAGS = -export-dynamic -version-info \
+	$(LIBCANBERRA_VERSION_INFO) $(am__append_1)
+plugin_LTLIBRARIES = $(am__append_8) $(am__append_12) $(am__append_16) \
+	$(am__append_18) $(am__append_22) $(am__append_24)
 @BUILTIN_DSO_TRUE@libcanberra_multi_la_SOURCES = \
 @BUILTIN_DSO_TRUE@	multi.c
 
@@ -520,6 +602,44 @@ plugin_LTLIBRARIES = $(am__append_4) $(am__append_8) $(am__append_12) \
 
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@libcanberra_alsa_la_LDFLAGS = \
 @BUILTIN_ALSA_FALSE@@HAVE_ALSA_TRUE@	-avoid-version -module -export-dynamic
+
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@libcanberra_oss_la_SOURCES = \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	oss.c
+
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@libcanberra_oss_la_CFLAGS = \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_open=oss_driver_open \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_destroy=oss_driver_destroy \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_change_device=oss_driver_change_device \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_change_props=oss_driver_change_props \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_play=oss_driver_play \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_cancel=oss_driver_cancel \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	 -Ddriver_cache=oss_driver_cache
+
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@libcanberra_oss_la_LIBADD = \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	libcanberra.la
+
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@libcanberra_oss_la_LDFLAGS = \
+@BUILTIN_OSS_FALSE@@HAVE_OSS_TRUE@	-avoid-version -module -export-dynamic
+
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@libcanberra_gstreamer_la_SOURCES = \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	gstreamer.c
+
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@libcanberra_gstreamer_la_CFLAGS = \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	$(GST_CFLAGS) \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_open=gstreamer_driver_open \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_destroy=gstreamer_driver_destroy \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_change_device=gstreamer_driver_change_device \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_change_props=gstreamer_driver_change_props \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_play=gstreamer_driver_play \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_cancel=gstreamer_driver_cancel \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	 -Ddriver_cache=gstreamer_driver_cache
+
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@libcanberra_gstreamer_la_LIBADD = \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	$(GST_LIBS) \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	libcanberra.la
+
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@libcanberra_gstreamer_la_LDFLAGS = \
+@BUILTIN_GSTREAMER_FALSE@@HAVE_GSTREAMER_TRUE@	-avoid-version -module -export-dynamic
 
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@libcanberra_null_la_SOURCES = \
 @BUILTIN_NULL_FALSE@@HAVE_NULL_TRUE@	null.c
@@ -714,6 +834,8 @@ clean-pluginLTLIBRARIES:
 	done
 libcanberra-alsa.la: $(libcanberra_alsa_la_OBJECTS) $(libcanberra_alsa_la_DEPENDENCIES) 
 	$(libcanberra_alsa_la_LINK) $(am_libcanberra_alsa_la_rpath) $(libcanberra_alsa_la_OBJECTS) $(libcanberra_alsa_la_LIBADD) $(LIBS)
+libcanberra-gstreamer.la: $(libcanberra_gstreamer_la_OBJECTS) $(libcanberra_gstreamer_la_DEPENDENCIES) 
+	$(libcanberra_gstreamer_la_LINK) $(am_libcanberra_gstreamer_la_rpath) $(libcanberra_gstreamer_la_OBJECTS) $(libcanberra_gstreamer_la_LIBADD) $(LIBS)
 libcanberra-gtk-module.la: $(libcanberra_gtk_module_la_OBJECTS) $(libcanberra_gtk_module_la_DEPENDENCIES) 
 	$(libcanberra_gtk_module_la_LINK) $(am_libcanberra_gtk_module_la_rpath) $(libcanberra_gtk_module_la_OBJECTS) $(libcanberra_gtk_module_la_LIBADD) $(LIBS)
 libcanberra-gtk.la: $(libcanberra_gtk_la_OBJECTS) $(libcanberra_gtk_la_DEPENDENCIES) 
@@ -722,6 +844,8 @@ libcanberra-multi.la: $(libcanberra_multi_la_OBJECTS) $(libcanberra_multi_la_DEP
 	$(libcanberra_multi_la_LINK) $(am_libcanberra_multi_la_rpath) $(libcanberra_multi_la_OBJECTS) $(libcanberra_multi_la_LIBADD) $(LIBS)
 libcanberra-null.la: $(libcanberra_null_la_OBJECTS) $(libcanberra_null_la_DEPENDENCIES) 
 	$(libcanberra_null_la_LINK) $(am_libcanberra_null_la_rpath) $(libcanberra_null_la_OBJECTS) $(libcanberra_null_la_LIBADD) $(LIBS)
+libcanberra-oss.la: $(libcanberra_oss_la_OBJECTS) $(libcanberra_oss_la_DEPENDENCIES) 
+	$(libcanberra_oss_la_LINK) $(am_libcanberra_oss_la_rpath) $(libcanberra_oss_la_OBJECTS) $(libcanberra_oss_la_LIBADD) $(LIBS)
 libcanberra-pulse.la: $(libcanberra_pulse_la_OBJECTS) $(libcanberra_pulse_la_DEPENDENCIES) 
 	$(libcanberra_pulse_la_LINK) $(am_libcanberra_pulse_la_rpath) $(libcanberra_pulse_la_OBJECTS) $(libcanberra_pulse_la_LIBADD) $(LIBS)
 libcanberra.la: $(libcanberra_la_OBJECTS) $(libcanberra_la_DEPENDENCIES) 
@@ -795,16 +919,20 @@ distclean-compile:
 
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/canberra_gtk_play-canberra-gtk-play.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_alsa_la-alsa.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_gstreamer_la-gstreamer.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_gtk_la-canberra-gtk.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_gtk_module_la-canberra-gtk-module.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-alsa.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-cache.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-common.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-driver-order.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-dso.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-gstreamer.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-macro.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-malloc.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-mutex-posix.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-null.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-oss.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-proplist.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-pulse.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-read-sound-file.Plo@am__quote@
@@ -813,6 +941,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_la-sound-theme-spec.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_multi_la-multi.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_null_la-null.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_oss_la-oss.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libcanberra_pulse_la-pulse.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/test-canberra.Po@am__quote@
 
@@ -844,6 +973,13 @@ libcanberra_alsa_la-alsa.lo: alsa.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_alsa_la_CFLAGS) $(CFLAGS) -c -o libcanberra_alsa_la-alsa.lo `test -f 'alsa.c' || echo '$(srcdir)/'`alsa.c
 
+libcanberra_gstreamer_la-gstreamer.lo: gstreamer.c
+@am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_gstreamer_la_CFLAGS) $(CFLAGS) -MT libcanberra_gstreamer_la-gstreamer.lo -MD -MP -MF $(DEPDIR)/libcanberra_gstreamer_la-gstreamer.Tpo -c -o libcanberra_gstreamer_la-gstreamer.lo `test -f 'gstreamer.c' || echo '$(srcdir)/'`gstreamer.c
+@am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_gstreamer_la-gstreamer.Tpo $(DEPDIR)/libcanberra_gstreamer_la-gstreamer.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='gstreamer.c' object='libcanberra_gstreamer_la-gstreamer.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_gstreamer_la_CFLAGS) $(CFLAGS) -c -o libcanberra_gstreamer_la-gstreamer.lo `test -f 'gstreamer.c' || echo '$(srcdir)/'`gstreamer.c
+
 libcanberra_gtk_module_la-canberra-gtk-module.lo: canberra-gtk-module.c
 @am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_gtk_module_la_CFLAGS) $(CFLAGS) -MT libcanberra_gtk_module_la-canberra-gtk-module.lo -MD -MP -MF $(DEPDIR)/libcanberra_gtk_module_la-canberra-gtk-module.Tpo -c -o libcanberra_gtk_module_la-canberra-gtk-module.lo `test -f 'canberra-gtk-module.c' || echo '$(srcdir)/'`canberra-gtk-module.c
 @am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_gtk_module_la-canberra-gtk-module.Tpo $(DEPDIR)/libcanberra_gtk_module_la-canberra-gtk-module.Plo
@@ -871,6 +1007,13 @@ libcanberra_null_la-null.lo: null.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	source='null.c' object='libcanberra_null_la-null.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_null_la_CFLAGS) $(CFLAGS) -c -o libcanberra_null_la-null.lo `test -f 'null.c' || echo '$(srcdir)/'`null.c
+
+libcanberra_oss_la-oss.lo: oss.c
+@am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_oss_la_CFLAGS) $(CFLAGS) -MT libcanberra_oss_la-oss.lo -MD -MP -MF $(DEPDIR)/libcanberra_oss_la-oss.Tpo -c -o libcanberra_oss_la-oss.lo `test -f 'oss.c' || echo '$(srcdir)/'`oss.c
+@am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_oss_la-oss.Tpo $(DEPDIR)/libcanberra_oss_la-oss.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='oss.c' object='libcanberra_oss_la-oss.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_oss_la_CFLAGS) $(CFLAGS) -c -o libcanberra_oss_la-oss.lo `test -f 'oss.c' || echo '$(srcdir)/'`oss.c
 
 libcanberra_pulse_la-pulse.lo: pulse.c
 @am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_pulse_la_CFLAGS) $(CFLAGS) -MT libcanberra_pulse_la-pulse.lo -MD -MP -MF $(DEPDIR)/libcanberra_pulse_la-pulse.Tpo -c -o libcanberra_pulse_la-pulse.lo `test -f 'pulse.c' || echo '$(srcdir)/'`pulse.c
@@ -942,6 +1085,13 @@ libcanberra_la-malloc.lo: malloc.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -c -o libcanberra_la-malloc.lo `test -f 'malloc.c' || echo '$(srcdir)/'`malloc.c
 
+libcanberra_la-cache.lo: cache.c
+@am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -MT libcanberra_la-cache.lo -MD -MP -MF $(DEPDIR)/libcanberra_la-cache.Tpo -c -o libcanberra_la-cache.lo `test -f 'cache.c' || echo '$(srcdir)/'`cache.c
+@am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_la-cache.Tpo $(DEPDIR)/libcanberra_la-cache.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='cache.c' object='libcanberra_la-cache.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -c -o libcanberra_la-cache.lo `test -f 'cache.c' || echo '$(srcdir)/'`cache.c
+
 libcanberra_la-dso.lo: dso.c
 @am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -MT libcanberra_la-dso.lo -MD -MP -MF $(DEPDIR)/libcanberra_la-dso.Tpo -c -o libcanberra_la-dso.lo `test -f 'dso.c' || echo '$(srcdir)/'`dso.c
 @am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_la-dso.Tpo $(DEPDIR)/libcanberra_la-dso.Plo
@@ -969,6 +1119,20 @@ libcanberra_la-alsa.lo: alsa.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	source='alsa.c' object='libcanberra_la-alsa.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -c -o libcanberra_la-alsa.lo `test -f 'alsa.c' || echo '$(srcdir)/'`alsa.c
+
+libcanberra_la-oss.lo: oss.c
+@am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -MT libcanberra_la-oss.lo -MD -MP -MF $(DEPDIR)/libcanberra_la-oss.Tpo -c -o libcanberra_la-oss.lo `test -f 'oss.c' || echo '$(srcdir)/'`oss.c
+@am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_la-oss.Tpo $(DEPDIR)/libcanberra_la-oss.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='oss.c' object='libcanberra_la-oss.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -c -o libcanberra_la-oss.lo `test -f 'oss.c' || echo '$(srcdir)/'`oss.c
+
+libcanberra_la-gstreamer.lo: gstreamer.c
+@am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -MT libcanberra_la-gstreamer.lo -MD -MP -MF $(DEPDIR)/libcanberra_la-gstreamer.Tpo -c -o libcanberra_la-gstreamer.lo `test -f 'gstreamer.c' || echo '$(srcdir)/'`gstreamer.c
+@am__fastdepCC_TRUE@	mv -f $(DEPDIR)/libcanberra_la-gstreamer.Tpo $(DEPDIR)/libcanberra_la-gstreamer.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='gstreamer.c' object='libcanberra_la-gstreamer.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -c -o libcanberra_la-gstreamer.lo `test -f 'gstreamer.c' || echo '$(srcdir)/'`gstreamer.c
 
 libcanberra_la-null.lo: null.c
 @am__fastdepCC_TRUE@	$(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libcanberra_la_CFLAGS) $(CFLAGS) -MT libcanberra_la-null.lo -MD -MP -MF $(DEPDIR)/libcanberra_la-null.Tpo -c -o libcanberra_la-null.lo `test -f 'null.c' || echo '$(srcdir)/'`null.c

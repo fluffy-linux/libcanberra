@@ -14,7 +14,7 @@
   Lesser General Public License for more details.
 
   You should have received a copy of the GNU Lesser General Public
-  License along with libcanberra. If not, If not, see
+  License along with libcanberra. If not, see
   <http://www.gnu.org/licenses/>.
 ***/
 
@@ -33,7 +33,7 @@ static unsigned calc_hash(const char *c) {
     unsigned hash = 0;
 
     for (; *c; c++)
-        hash = 31 * hash + *c;
+        hash = 31 * hash + (unsigned) *c;
 
     return hash;
 }
@@ -91,6 +91,7 @@ static int _unset(ca_proplist *p, const char *key) {
         if (prop->next_item)
             prop->next_item->prev_item = prop->prev_item;
 
+        ca_free(prop->key);
         ca_free(prop);
     }
 
@@ -134,7 +135,7 @@ int ca_proplist_setf(ca_proplist *p, const char *key, const char *format, ...) {
     int ret;
     char *k;
     ca_prop *prop;
-    int size = 100;
+    size_t size = 100;
     unsigned h;
 
     ca_return_val_if_fail(p, CA_ERROR_INVALID);
@@ -160,13 +161,13 @@ int ca_proplist_setf(ca_proplist *p, const char *key, const char *format, ...) {
 
         ((char*) CA_PROP_DATA(prop))[size-1] = 0;
 
-        if (r > -1 && r < size) {
-            prop->nbytes = r+1;
+        if (r > -1 && (size_t) r < size) {
+            prop->nbytes = (size_t) r+1;
             break;
         }
 
         if (r > -1)    /* glibc 2.1 */
-            size = r+1;
+            size = (size_t) r+1;
         else           /* glibc 2.0 */
             size *= 2;
 
@@ -359,12 +360,55 @@ int ca_proplist_merge(ca_proplist **_a, ca_proplist *b, ca_proplist *c) {
 ca_bool_t ca_proplist_contains(ca_proplist *p, const char *key) {
     ca_bool_t b;
 
-    ca_return_val_if_fail(p, CA_ERROR_INVALID);
-    ca_return_val_if_fail(key, CA_ERROR_INVALID);
+    ca_return_val_if_fail(p, FALSE);
+    ca_return_val_if_fail(key, FALSE);
 
     ca_mutex_lock(p->mutex);
     b = !!ca_proplist_get_unlocked(p, key);
     ca_mutex_unlock(p->mutex);
 
     return b;
+}
+
+int ca_proplist_merge_ap(ca_proplist *p, va_list ap) {
+    int ret;
+
+    ca_return_val_if_fail(p, CA_ERROR_INVALID);
+
+    for (;;) {
+        const char *key, *value;
+
+        if (!(key = va_arg(ap, const char*)))
+            break;
+
+        if (!(value = va_arg(ap, const char*)))
+            return CA_ERROR_INVALID;
+
+        if ((ret = ca_proplist_sets(p, key, value)) < 0)
+            return ret;
+    }
+
+    return CA_SUCCESS;
+}
+
+int ca_proplist_from_ap(ca_proplist **_p, va_list ap) {
+    int ret;
+    ca_proplist *p;
+
+    ca_return_val_if_fail(_p, CA_ERROR_INVALID);
+
+    if ((ret = ca_proplist_create(&p)) < 0)
+        return ret;
+
+    if ((ret = ca_proplist_merge_ap(p, ap)) < 0)
+        goto fail;
+
+    *_p = p;
+
+    return CA_SUCCESS;
+
+fail:
+    ca_assert_se(ca_proplist_destroy(p) == CA_SUCCESS);
+
+    return ret;
 }
