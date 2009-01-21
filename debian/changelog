@@ -2,6 +2,7 @@ libcanberra (0.11-1) UNRELEASED; urgency=low
 
   * New Upstream Version
   * Modules are now installed under /usr/lib/libcanberra-0.11
+  * Do not ship the static library in libacanberra-dev anymore.
 
  -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Wed, 21 Jan 2009 23:52:01 +0200
 
