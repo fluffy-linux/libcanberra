@@ -11,16 +11,11 @@ common-install-arch::
 common-binary-post-install-arch:: list-missing
 
 update-patch-series:
+	git rm -r -f $(CURDIR)/debian/patches
 	mkdir -p $(CURDIR)/debian/patches
-	rm -f $(CURDIR)/debian/patches/*.patch
-	git-format-patch -o $(CURDIR)/debian/patches patches ^upstream | \
+	git format-patch -o $(CURDIR)/debian/patches patches ^upstream | \
 		xargs -n 1 basename > $(CURDIR)/debian/patches/series
-	for patch in $$(ls $(CURDIR)/debian/patches/*.patch) ; \
-	do \
-		lines=$$(cat $$patch | wc -l) ; \
-		head -n $$(($$lines - 3)) $$patch > $${patch}.chomped ; \
-		mv $${patch}.chomped $$patch ; \
-	done
+	git add $(CURDIR)/debian/patches
 
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--disable-pulse 			\
