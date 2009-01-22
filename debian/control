@@ -8,7 +8,8 @@ Build-Depends: debhelper (>= 5), cdbs, m4, libltdl3-dev (>= 1.5.24), dpkg-dev (>
     libvorbis-dev,
     libgtk2.0-dev (>= 2.12),
     tdb-dev (> 1.1),
-    gtk-doc-tools
+    gtk-doc-tools,
+    quilt
 Standards-Version: 3.8.0
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
 Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
@@ -103,7 +104,7 @@ Description: translates Gtk+ widgets signals to event sounds
 
 Package: gnome-session-canberra
 Architecture: all
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: libcanberra-gtk0
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
  .
