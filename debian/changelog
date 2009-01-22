@@ -1,15 +1,10 @@
 libcanberra (0.11-1) UNRELEASED; urgency=low
 
   * New Upstream Version
-  * Modules are now installed under /usr/lib/libcanberra-0.11
-  * Do not ship the static library in libacanberra-dev anymore.
-
- -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Wed, 21 Jan 2009 23:52:01 +0200
-
-libcanberra (0.10-1) experimental; urgency=low
-
-  * New Upstream Version
-  * Move "canberra-gtk-play" from libcanberra-gtk-dev in libcanberra-gtk0.
+  * libcanberra0.install:
+    + modules are now installed under /usr/lib/libcanberra-0.11
+  * Do not ship static libraries in *-dev anymore.
+  * Move "canberra-gtk-play" from libcanberra-gtk-dev to libcanberra-gtk0.
   * Add gnome-session-canberra to play log in/out events.
   * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d to load
     the GTK module.
@@ -18,9 +13,9 @@ libcanberra (0.10-1) experimental; urgency=low
     debian/README:
     + do not depends on GTK 2.13.4 yet
     + remove debug message about that from canberra-gtk-module
-  * Add tdb-dev dependency, for lookup caching.
+  * Add tdb-dev dependency (for themed file lookup caching)
 
- -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Wed, 10 Sep 2008 22:16:46 +0300
+ -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Thu, 22 Jan 2009 02:25:59 +0200
 
 libcanberra (0.4-1) unstable; urgency=low
 
