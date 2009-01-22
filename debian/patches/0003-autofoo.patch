@@ -1,7 +1,7 @@
 From a3da9b007a502343ead415173014fb06558ee00b Mon Sep 17 00:00:00 2001
 From: =?utf-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@gmail.com>
 Date: Thu, 22 Jan 2009 00:24:45 +0200
-Subject: [PATCH 3/3] autofoo
+Subject: [PATCH 3/4] autofoo
 
 ---
  aclocal.m4          |   34 +++---
