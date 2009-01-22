@@ -1,7 +1,7 @@
-From e006096563c1ec1f02638ba4e4a778015a4c3bb4 Mon Sep 17 00:00:00 2001
+From dc18554a61753b3790560f1b4fe83d8889a4af54 Mon Sep 17 00:00:00 2001
 From: =?utf-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@gmail.com>
 Date: Thu, 22 Jan 2009 02:06:52 +0200
-Subject: [PATCH 4/4] map: Don't export libtool symbols
+Subject: [PATCH 2/3] map: Don't export libtool symbols
 
 ---
  src/map-file |    3 +++

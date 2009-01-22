@@ -1,17 +1,17 @@
-From a3da9b007a502343ead415173014fb06558ee00b Mon Sep 17 00:00:00 2001
+From c94882573c289adc20b880fc2d9741f3f76a7be5 Mon Sep 17 00:00:00 2001
 From: =?utf-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@gmail.com>
 Date: Thu, 22 Jan 2009 00:24:45 +0200
-Subject: [PATCH 3/4] autofoo
+Subject: [PATCH 3/3] autofoo
 
 ---
- aclocal.m4          |   34 +++---
- configure           |  290 ++++++++++++++++++++++++++++++---------------------
- gtkdoc/Makefile.in  |   46 ++------
- gtkdoc/gtk-doc.make |   46 ++------
+ aclocal.m4          |   34 +++----
+ configure           |  278 ++++++++++++++++++++++++++++++---------------------
+ gtkdoc/Makefile.in  |   46 ++-------
+ gtkdoc/gtk-doc.make |   46 ++-------
  ltmain.sh           |   12 ++-
  m4/libtool.m4       |   24 ++++-
  m4/ltdl.m4          |    2 +-
- 7 files changed, 238 insertions(+), 216 deletions(-)
+ 7 files changed, 232 insertions(+), 210 deletions(-)
 
 diff --git a/aclocal.m4 b/aclocal.m4
 index 1517db2..a874fa4 100644
@@ -81,7 +81,7 @@ index 1517db2..a874fa4 100644
  	# Put the nasty error message in config.log where it belongs
  	echo "$$1[]_PKG_ERRORS" >&AS_MESSAGE_LOG_FD
 diff --git a/configure b/configure
-index d7b1f7f..fffa62c 100755
+index d7b1f7f..66be770 100755
 --- a/configure
 +++ b/configure
 @@ -1731,10 +1731,8 @@ Optional Packages:
@@ -535,7 +535,7 @@ index d7b1f7f..fffa62c 100755
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$GST_PKG_ERRORS" >&5
-@@ -24011,37 +24049,41 @@ pkg_failed=no
+@@ -24011,10 +24049,11 @@ pkg_failed=no
  { $as_echo "$as_me:$LINENO: checking for GTK" >&5
  $as_echo_n "checking for GTK... " >&6; }
  
@@ -543,20 +543,15 @@ index d7b1f7f..fffa62c 100755
 -    pkg_cv_GTK_CFLAGS="$GTK_CFLAGS"
 - elif test -n "$PKG_CONFIG"; then
 -    if test -n "$PKG_CONFIG" && \
--    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.13.4 gthread-2.0 \"") >&5
--  ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 ") 2>&5
 +if test -n "$PKG_CONFIG"; then
 +    if test -n "$GTK_CFLAGS"; then
 +        pkg_cv_GTK_CFLAGS="$GTK_CFLAGS"
 +    else
 +        if test -n "$PKG_CONFIG" && \
-+    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.12 gthread-2.0 \"") >&5
-+  ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.12 gthread-2.0 ") 2>&5
+     { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.13.4 gthread-2.0 \"") >&5
+   ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 ") 2>&5
    ac_status=$?
-   $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
-   (exit $ac_status); }; then
--  pkg_cv_GTK_CFLAGS=`$PKG_CONFIG --cflags " gtk+-2.0 >= 2.13.4 gthread-2.0 " 2>/dev/null`
-+  pkg_cv_GTK_CFLAGS=`$PKG_CONFIG --cflags " gtk+-2.0 >= 2.12 gthread-2.0 " 2>/dev/null`
+@@ -24024,13 +24063,15 @@ if test -n "$GTK_CFLAGS"; then
  else
    pkg_failed=yes
  fi
@@ -570,20 +565,15 @@ index d7b1f7f..fffa62c 100755
 -    pkg_cv_GTK_LIBS="$GTK_LIBS"
 - elif test -n "$PKG_CONFIG"; then
 -    if test -n "$PKG_CONFIG" && \
--    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.13.4 gthread-2.0 \"") >&5
--  ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 ") 2>&5
 +if test -n "$PKG_CONFIG"; then
 +    if test -n "$GTK_LIBS"; then
 +        pkg_cv_GTK_LIBS="$GTK_LIBS"
 +    else
 +        if test -n "$PKG_CONFIG" && \
-+    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.12 gthread-2.0 \"") >&5
-+  ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.12 gthread-2.0 ") 2>&5
+     { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \" gtk+-2.0 >= 2.13.4 gthread-2.0 \"") >&5
+   ($PKG_CONFIG --exists --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 ") 2>&5
    ac_status=$?
-   $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
-   (exit $ac_status); }; then
--  pkg_cv_GTK_LIBS=`$PKG_CONFIG --libs " gtk+-2.0 >= 2.13.4 gthread-2.0 " 2>/dev/null`
-+  pkg_cv_GTK_LIBS=`$PKG_CONFIG --libs " gtk+-2.0 >= 2.12 gthread-2.0 " 2>/dev/null`
+@@ -24040,8 +24081,9 @@ if test -n "$GTK_LIBS"; then
  else
    pkg_failed=yes
  fi
@@ -600,10 +590,10 @@ index d7b1f7f..fffa62c 100755
  fi
          if test $_pkg_short_errors_supported = yes; then
 -	        GTK_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 " 2>&1`
-+	        GTK_PKG_ERRORS=`$PKG_CONFIG --short-errors --errors-to-stdout --print-errors " gtk+-2.0 >= 2.12 gthread-2.0 "`
++	        GTK_PKG_ERRORS=`$PKG_CONFIG --short-errors --errors-to-stdout --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 "`
          else
 -	        GTK_PKG_ERRORS=`$PKG_CONFIG --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 " 2>&1`
-+	        GTK_PKG_ERRORS=`$PKG_CONFIG --errors-to-stdout --print-errors " gtk+-2.0 >= 2.12 gthread-2.0 "`
++	        GTK_PKG_ERRORS=`$PKG_CONFIG --errors-to-stdout --print-errors " gtk+-2.0 >= 2.13.4 gthread-2.0 "`
          fi
  	# Put the nasty error message in config.log where it belongs
  	echo "$GTK_PKG_ERRORS" >&5

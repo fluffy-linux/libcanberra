@@ -8,11 +8,6 @@ libcanberra (0.11-1) UNRELEASED; urgency=low
   * Add gnome-session-canberra to play log in/out events.
   * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d to load
     the GTK module.
-  * 0001-Remove-debug-warning-about-GtkSettings-from-2.13.4.patch,
-    debian/control,
-    debian/README:
-    + do not depends on GTK 2.13.4 yet
-    + remove debug message about that from canberra-gtk-module
   * Add tdb-dev dependency (for themed file lookup caching)
 
  -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Thu, 22 Jan 2009 02:25:59 +0200
