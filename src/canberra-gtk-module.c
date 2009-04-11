@@ -14,7 +14,7 @@
   Lesser General Public License for more details.
 
   You should have received a copy of the GNU Lesser General Public
-  License along with libcanberra. If not, If not, see
+  License along with libcanberra. If not, see
   <http://www.gnu.org/licenses/>.
 ***/
 
@@ -30,9 +30,9 @@
 
 typedef struct {
     guint signal_id;
+    gboolean arg1_is_set;
     GObject *object;
     GValue arg1;
-    gboolean arg1_is_set;
     GdkEvent *event;
 } SoundEventData;
 
@@ -73,6 +73,9 @@ typedef struct {
    expander-toggle-on
    expander-toggle-off
    scroll-xxx
+   window-switch
+   window-resize-xxx
+   window-move-xxx
 
 */
 
@@ -80,7 +83,7 @@ static gboolean disabled = FALSE;
 
 static GQueue sound_event_queue = G_QUEUE_INIT;
 
-static int idle_id = 0;
+static guint idle_id = 0;
 
 static guint
     signal_id_dialog_response,
@@ -621,8 +624,8 @@ static void dispatch_sound_event(SoundEventData *d) {
                                     NULL);
     }
 
-    if (ret != CA_SUCCESS)
-        g_warning("Failed to play event sound: %s", ca_strerror(ret));
+/*     if (ret != CA_SUCCESS) */
+/*         g_warning("Failed to play event sound: %s", ca_strerror(ret)); */
 }
 
 static gboolean idle_cb(void *userdata) {
@@ -693,12 +696,12 @@ static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_valu
     return TRUE;
 }
 
-static void install_hook(GType type, const char *signal, guint *sn) {
+static void install_hook(GType type, const char *sig, guint *sn) {
     GTypeClass *type_class;
 
     type_class = g_type_class_ref(type);
 
-    *sn = g_signal_lookup(signal, type);
+    *sn = g_signal_lookup(sig, type);
     g_signal_add_emission_hook(*sn, 0, emission_hook_cb, NULL, NULL);
 
     g_type_class_unref(type_class);
@@ -716,7 +719,7 @@ static void enable_input_feedback_sounds_changed(GtkSettings *s, GParamSpec *arg
     read_enable_input_feedback_sounds(s);
 }
 
-void gtk_module_init(gint *argc, gchar ***argv[]) {
+G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
     GtkSettings *s;
 
     /* This is the same quark libgnomeui uses! */
@@ -744,4 +747,12 @@ void gtk_module_init(gint *argc, gchar ***argv[]) {
     install_hook(GTK_TYPE_NOTEBOOK, "switch-page", &signal_id_notebook_switch_page);
     install_hook(GTK_TYPE_TREE_VIEW, "cursor-changed", &signal_id_tree_view_cursor_changed);
     install_hook(GTK_TYPE_ICON_VIEW, "selection-changed", &signal_id_icon_view_selection_changed);
+}
+
+
+G_MODULE_EXPORT gchar* g_module_check_init(GModule *module);
+
+G_MODULE_EXPORT gchar* g_module_check_init(GModule *module) {
+    g_module_make_resident(module);
+    return NULL;
 }

@@ -14,7 +14,7 @@
   Lesser General Public License for more details.
 
   You should have received a copy of the GNU Lesser General Public
-  License along with libcanberra. If not, If not, see
+  License along with libcanberra. If not, see
   <http://www.gnu.org/licenses/>.
 ***/
 
@@ -313,49 +313,6 @@ int ca_context_open(ca_context *c) {
     return ret;
 }
 
-int ca_proplist_merge_ap(ca_proplist *p, va_list ap) {
-    int ret;
-
-    ca_return_val_if_fail(p, CA_ERROR_INVALID);
-
-    for (;;) {
-        const char *key, *value;
-
-        if (!(key = va_arg(ap, const char*)))
-            break;
-
-        if (!(value = va_arg(ap, const char*)))
-            return CA_ERROR_INVALID;
-
-        if ((ret = ca_proplist_sets(p, key, value)) < 0)
-            return ret;
-    }
-
-    return CA_SUCCESS;
-}
-
-int ca_proplist_from_ap(ca_proplist **_p, va_list ap) {
-    int ret;
-    ca_proplist *p;
-
-    ca_return_val_if_fail(_p, CA_ERROR_INVALID);
-
-    if ((ret = ca_proplist_create(&p)) < 0)
-        return ret;
-
-    if ((ret = ca_proplist_merge_ap(p, ap)) < 0)
-        goto fail;
-
-    *_p = p;
-
-    return CA_SUCCESS;
-
-fail:
-    ca_assert_se(ca_proplist_destroy(p) == CA_SUCCESS);
-
-    return ret;
-}
-
 /**
  * ca_context_change_props:
  * @c: the context to set the properties on.
@@ -528,7 +485,9 @@ int ca_context_play_full(ca_context *c, uint32_t id, ca_proplist *p, ca_finish_c
     ca_mutex_lock(c->mutex);
 
     ca_return_val_if_fail_unlock(ca_proplist_contains(p, CA_PROP_EVENT_ID) ||
-                                 ca_proplist_contains(c->props, CA_PROP_EVENT_ID), CA_ERROR_INVALID, c->mutex);
+                                 ca_proplist_contains(c->props, CA_PROP_EVENT_ID) ||
+                                 ca_proplist_contains(p, CA_PROP_MEDIA_FILENAME) ||
+                                 ca_proplist_contains(c->props, CA_PROP_MEDIA_FILENAME), CA_ERROR_INVALID, c->mutex);
 
     ca_mutex_lock(c->props->mutex);
     if ((t = ca_proplist_gets_unlocked(c->props, CA_PROP_CANBERRA_ENABLE)))
@@ -664,9 +623,9 @@ finish:
 
 /**
  * ca_strerror:
- * @code: Numerical error code as returned by a canberra API function
+ * @code: Numerical error code as returned by a libcanberra API function
  *
- * Converts a numerical error code as returned by most canberra API functions into a human readable error string.
+ * Converts a numerical error code as returned by most libcanberra API functions into a human readable error string.
  *
  * Returns: a human readable error string.
  */
@@ -689,7 +648,7 @@ const char *ca_strerror(int code) {
         [-CA_ERROR_ACCESS] = "Access forbidden",
         [-CA_ERROR_IO] = "IO error",
         [-CA_ERROR_INTERNAL] = "Internal error",
-        [-CA_ERROR_DISABLED] = "Sounds disabled"
+        [-CA_ERROR_DISABLED] = "Sound disabled"
     };
 
     ca_return_val_if_fail(code <= 0, NULL);

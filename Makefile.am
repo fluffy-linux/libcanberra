@@ -13,14 +13,16 @@
 # Lesser General Public License for more details.
 #
 # You should have received a copy of the GNU Lesser General Public
-# License along with libcanberra. If not, If not, see
+# License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
-EXTRA_DIST = bootstrap.sh autogen.sh LGPL README
-SUBDIRS = src doc
+dist_doc_DATA = README
 
-MAINTAINERCLEANFILES =
-noinst_DATA =
+EXTRA_DIST = bootstrap.sh autogen.sh LGPL libcanberra.schemas
+SUBDIRS = libltdl src gtkdoc doc
+
+MAINTAINERCLEANFILES = README
+noinst_DATA = README
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = libcanberra.pc
@@ -29,4 +31,34 @@ if HAVE_GTK
 pkgconfig_DATA += libcanberra-gtk.pc
 endif
 
+schemasdir       = $(GCONF_SCHEMA_FILE_DIR)
+schemas_DATA     = libcanberra.schemas
+
+if GCONF_SCHEMAS_INSTALL
+install-data-local:
+                if test -z "$(DESTDIR)" ; then \
+                        for p in $(schemas_DATA) ; do \
+                                GCONF_CONFIG_SOURCE=$(GCONF_SCHEMA_CONFIG_SOURCE) $(GCONFTOOL) --makefile-install-rule $(top_builddir)/data/$$p ; \
+                        done \
+                fi
+else
+install-data-local:
+endif
+
 DISTCHECK_CONFIGURE_FLAGS=--enable-gtk-doc
+ACLOCAL_AMFLAGS = -I m4
+
+README:
+	rm -f README
+	$(MAKE) -C doc README
+	cd $(srcdir) && ln -s doc/README README
+
+homepage: all dist
+	test -d $$HOME/homepage/private
+	mkdir -p $$HOME/homepage/private/projects/libcanberra $$HOME/homepage/private/projects/libcanberra/gtkdoc
+	cp libcanberra-@PACKAGE_VERSION@.tar.gz $$HOME/homepage/private/projects/libcanberra
+	cp doc/README.html doc/style.css $$HOME/homepage/private/projects/libcanberra
+	cp -a gtkdoc/html/* $$HOME/homepage/private/projects/libcanberra/gtkdoc
+	ln -sf README.html $$HOME/homepage/private/projects/libcanberra/index.html
+
+.PHONY: homepage

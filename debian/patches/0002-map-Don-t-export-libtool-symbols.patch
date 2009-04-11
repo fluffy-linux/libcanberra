@@ -1,0 +1,24 @@
+From dc18554a61753b3790560f1b4fe83d8889a4af54 Mon Sep 17 00:00:00 2001
+From: =?utf-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@gmail.com>
+Date: Thu, 22 Jan 2009 02:06:52 +0200
+Subject: [PATCH 2/3] map: Don't export libtool symbols
+
+---
+ src/map-file |    3 +++
+ 1 files changed, 3 insertions(+), 0 deletions(-)
+
+diff --git a/src/map-file b/src/map-file
+index 2265ed0..902252a 100644
+--- a/src/map-file
++++ b/src/map-file
+@@ -7,4 +7,7 @@ driver_change_props;
+ driver_destroy;
+ driver_open;
+ driver_play;
++lt_*;
++dlopen_*;
++preopen_*;
+ };
+-- 
+1.6.1.224.gb56c
+

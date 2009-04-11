@@ -1,3 +1,27 @@
+libcanberra (0.11-1) unstable; urgency=low
+
+  [ Marc-Andre Lureau ]
+  * New Upstream Version
+  * libcanberra0.install:
+    + modules are now installed under /usr/lib/libcanberra-0.11
+  * Do not ship static libraries in *-dev anymore.
+  * Move "canberra-gtk-play" from libcanberra-gtk-dev to libcanberra-gtk0.
+  * Add gnome-session-canberra to play log in/out events.
+  * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d
+    to load the GTK module.
+  * Add tdb-dev dependency (for themed file lookup caching)
+
+  [ Sjoerd Simons ]
+  * build-depend on libltdl-dev | libltdl3-dev (>= 1.5.24) (Closes: #522964)
+  * Update copyright file
+  * Wrap build-depends
+  * Put dbg packages in the debug section
+  * Update standards to 3.8.1, no further changes
+  * Add ${misc:Depends}, ${shlibs:Depends} to gnome-session-canberra
+  * exclude /usr/lib/libcanberra-0.11 when making shlibs files
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sat, 11 Apr 2009 14:16:05 +0100
+
 libcanberra (0.4-1) unstable; urgency=low
 
   [ Marc-Andre Lureau ]

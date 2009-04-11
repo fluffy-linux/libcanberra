@@ -14,7 +14,7 @@
   Lesser General Public License for more details.
 
   You should have received a copy of the GNU Lesser General Public
-  License along with libcanberra. If not, If not, see
+  License along with libcanberra. If not, see
   <http://www.gnu.org/licenses/>.
 ***/
 
@@ -30,6 +30,7 @@
 #include "canberra-gtk.h"
 #include "common.h"
 #include "malloc.h"
+#include "proplist.h"
 
 /**
  * SECTION:canberra-gtk
@@ -49,7 +50,7 @@ static void read_sound_theme_name(ca_context *c, GtkSettings *s) {
     g_object_get(G_OBJECT(s), "gtk-sound-theme-name", &theme_name, NULL);
 
     if (theme_name) {
-        ca_assert_se(ca_context_change_props(c, CA_PROP_CANBERRA_XDG_THEME_NAME, theme_name, NULL) == 0);
+        ca_context_change_props(c, CA_PROP_CANBERRA_XDG_THEME_NAME, theme_name, NULL);
         g_free(theme_name);
     }
 }
@@ -59,7 +60,7 @@ static void read_enable_event_sounds(ca_context *c, GtkSettings *s) {
 
     g_object_get(G_OBJECT(s), "gtk-enable-event-sounds", &enable_event_sounds, NULL);
 
-    ca_assert_se(ca_context_change_props(c, CA_PROP_CANBERRA_ENABLE, enable_event_sounds ? "1" : "0", NULL) == 0);
+    ca_context_change_props(c, CA_PROP_CANBERRA_ENABLE, enable_event_sounds ? "1" : "0", NULL);
 }
 
 static void sound_theme_name_changed(GtkSettings *s, GParamSpec *arg1, ca_context *c) {
@@ -95,11 +96,13 @@ ca_context *ca_gtk_context_get(void) {
     ca_assert_se(ca_context_create(&c) == CA_SUCCESS);
 
     if ((name = g_get_application_name()))
-        ca_assert_se(ca_context_change_props(c, CA_PROP_APPLICATION_NAME, name, NULL) == 0);
+        ca_context_change_props(c, CA_PROP_APPLICATION_NAME, name, NULL);
 
     GDK_THREADS_ENTER();
 
     s = gtk_settings_get_default();
+
+    ca_return_val_if_fail(s, NULL);
 
     if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-sound-theme-name")) {
         g_signal_connect(G_OBJECT(s), "notify::gtk-sound-theme-name", G_CALLBACK(sound_theme_name_changed), c);

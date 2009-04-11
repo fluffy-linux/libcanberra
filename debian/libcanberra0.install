@@ -1,2 +1,2 @@
 debian/tmp/usr/lib/libcanberra.so.*
-debian/tmp/usr/lib/libcanberra/libcanberra-alsa.so
+debian/tmp/usr/lib/libcanberra-*/libcanberra-alsa.so
