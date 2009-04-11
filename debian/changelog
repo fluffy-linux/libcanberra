@@ -1,4 +1,4 @@
-libcanberra (0.11-1) UNRELEASED; urgency=low
+libcanberra (0.11-1) unstable; urgency=low
 
   [ Marc-Andre Lureau ]
   * New Upstream Version
@@ -20,7 +20,7 @@ libcanberra (0.11-1) UNRELEASED; urgency=low
   * Add ${misc:Depends}, ${shlibs:Depends} to gnome-session-canberra
   * exclude /usr/lib/libcanberra-0.11 when making shlibs files
 
- -- Sjoerd Simons <sjoerd@debian.org>  Sat, 11 Apr 2009 13:25:21 +0100
+ -- Sjoerd Simons <sjoerd@debian.org>  Sat, 11 Apr 2009 14:16:05 +0100
 
 libcanberra (0.4-1) unstable; urgency=low
 
