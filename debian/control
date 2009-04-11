@@ -110,7 +110,7 @@ Description: translates Gtk+ widgets signals to event sounds
 
 Package: gnome-session-canberra
 Architecture: all
-Depends: libcanberra-gtk0
+Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
  .
