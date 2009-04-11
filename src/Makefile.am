@@ -13,12 +13,16 @@
 # Lesser General Public License for more details.
 #
 # You should have received a copy of the GNU Lesser General Public
-# License along with libcanberra. If not, If not, see
+# License along with libcanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
 gtkmoduledir = @GTK_MODULES_DIR@
 
-plugindir = $(libdir)/libcanberra
+plugindir = $(libdir)/libcanberra-@PACKAGE_VERSION@
+
+gnomeshutdowndir = $(datadir)/gnome/shutdown
+
+gnomeautostartdir = $(datadir)/gnome/autostart
 
 AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 AM_CXXFLAGS = $(PTHREAD_CFLAGS)
@@ -56,8 +60,23 @@ libcanberra_la_LIBADD = \
 	$(VORBIS_LIBS)
 libcanberra_la_LDFLAGS = \
 	-export-dynamic \
-	-version-info $(LIBCANBERRA_VERSION_INFO) \
-	-Wl,-version-script=$(srcdir)/map-file
+	-version-info $(LIBCANBERRA_VERSION_INFO)
+
+if USE_VERSION_SCRIPT
+libcanberra_la_LDFLAGS += -Wl,-version-script=$(srcdir)/map-file
+endif
+
+if HAVE_CACHE
+
+libcanberra_la_SOURCES += \
+	cache.c cache.h
+libcanberra_la_CFLAGS += \
+	$(TDB_CLFAGS) \
+	-DCA_MACHINE_ID=\"$(localstatedir)/lib/dbus/machine-id\"
+libcanberra_la_LIBADD += \
+	$(TDB_LIBS)
+
+endif
 
 plugin_LTLIBRARIES =
 
@@ -160,6 +179,69 @@ libcanberra_alsa_la_LDFLAGS = \
 endif
 endif
 
+if HAVE_OSS
+if BUILTIN_OSS
+
+libcanberra_la_SOURCES += \
+	oss.c
+
+else
+
+plugin_LTLIBRARIES += \
+	libcanberra-oss.la
+
+libcanberra_oss_la_SOURCES = \
+	oss.c
+libcanberra_oss_la_CFLAGS = \
+	 -Ddriver_open=oss_driver_open \
+	 -Ddriver_destroy=oss_driver_destroy \
+	 -Ddriver_change_device=oss_driver_change_device \
+	 -Ddriver_change_props=oss_driver_change_props \
+	 -Ddriver_play=oss_driver_play \
+	 -Ddriver_cancel=oss_driver_cancel \
+	 -Ddriver_cache=oss_driver_cache
+libcanberra_oss_la_LIBADD = \
+	libcanberra.la
+libcanberra_oss_la_LDFLAGS = \
+	-avoid-version -module -export-dynamic
+endif
+endif
+
+if HAVE_GSTREAMER
+if BUILTIN_GSTREAMER
+
+libcanberra_la_SOURCES += \
+	gstreamer.c
+libcanberra_la_CFLAGS += \
+	$(GST_CFLAGS)
+libcanberra_la_LIBADD += \
+	 $(GST_LIBS)
+
+else
+
+plugin_LTLIBRARIES += \
+	libcanberra-gstreamer.la
+
+libcanberra_gstreamer_la_SOURCES = \
+	gstreamer.c
+libcanberra_gstreamer_la_CFLAGS = \
+	$(GST_CFLAGS) \
+	 -Ddriver_open=gstreamer_driver_open \
+	 -Ddriver_destroy=gstreamer_driver_destroy \
+	 -Ddriver_change_device=gstreamer_driver_change_device \
+	 -Ddriver_change_props=gstreamer_driver_change_props \
+	 -Ddriver_play=gstreamer_driver_play \
+	 -Ddriver_cancel=gstreamer_driver_cancel \
+	 -Ddriver_cache=gstreamer_driver_cache
+libcanberra_gstreamer_la_LIBADD = \
+	$(GST_LIBS) \
+	libcanberra.la
+libcanberra_gstreamer_la_LDFLAGS = \
+	-avoid-version -module -export-dynamic
+
+endif
+endif
+
 if HAVE_NULL
 if BUILTIN_NULL
 
@@ -232,6 +314,27 @@ canberra_gtk_play_LDADD = \
 	libcanberra-gtk.la
 canberra_gtk_play_CFLAGS = \
 	$(GTK_CFLAGS)
+
+EXTRA_DIST += \
+	libcanberra-login-sound.desktop.in \
+	libcanberra-logout-sound.sh.in
+
+gnomeautostart_DATA = \
+	libcanberra-login-sound.desktop
+
+gnomeshutdown_SCRIPTS = \
+	libcanberra-logout-sound.sh
+
+CLEANFILES = \
+	libcanberra-login-sound.desktop \
+	libcanberra-logout-sound.sh
+
+libcanberra-logout-sound.sh: libcanberra-logout-sound.sh.in Makefile
+	sed -e 's,@bindir\@,$(bindir),g' < $< > $@
+	chmod +x $@
+
+libcanberra-login-sound.desktop: libcanberra-login-sound.desktop.in Makefile
+	sed -e 's,@bindir\@,$(bindir),g' < $< > $@
 
 endif
 
