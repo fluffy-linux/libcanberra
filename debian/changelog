@@ -7,8 +7,8 @@ libcanberra (0.11-1) UNRELEASED; urgency=low
   * Do not ship static libraries in *-dev anymore.
   * Move "canberra-gtk-play" from libcanberra-gtk-dev to libcanberra-gtk0.
   * Add gnome-session-canberra to play log in/out events.
-  * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d to load
-    the GTK module.
+  * Add 52libcanberra-gtk-module_add-to-gtk-modules to /etc/X11/Xsession.d
+    to load the GTK module.
   * Add tdb-dev dependency (for themed file lookup caching)
 
   [ Sjoerd Simons ]
