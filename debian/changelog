@@ -15,8 +15,9 @@ libcanberra (0.11-1) UNRELEASED; urgency=low
   * build-depend on libltdl-dev | libltdl3-dev (>= 1.5.24) (Closes: #522964)
   * Update copyright file
   * Wrap build-depends
+  * Put dbg packages in the debug section
 
- -- Sjoerd Simons <sjoerd@debian.org>  Sat, 11 Apr 2009 12:42:52 +0100
+ -- Sjoerd Simons <sjoerd@debian.org>  Sat, 11 Apr 2009 12:48:32 +0100
 
 libcanberra (0.4-1) unstable; urgency=low
 
