@@ -13,6 +13,7 @@ Build-Depends: debhelper (>= 5),
                libgtk2.0-dev (>= 2.14),
                tdb-dev (> 1.1),
                gtk-doc-tools,
+               libpulse-dev (>= 0.9.11),
                quilt
 Standards-Version: 3.8.1
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
@@ -21,7 +22,7 @@ Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
 Package: libcanberra0
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Suggests: libcanberra-gtk0
+Suggests: libcanberra-gtk0, libcanberra-pulse
 Description: a simple abstract interface for playing event sounds
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -54,6 +55,19 @@ Description: a simple abstract interface for playing event sounds
  .
  This package contains headers and libraries for developing
  applications that play event sounds with libcanberra.
+
+Package: libcanberra-pulse
+Section: libdevel
+Architecture: any
+Depends: ${shlibs:Depends},
+  ${misc:Depends},
+  libcanberra0 (= ${binary:Version}),
+  pulseaudio
+Description: a simple abstract interface for playing event sounds
+ libcanberra defines a simple abstract interface for playing event
+ sounds.
+ .
+ This package contains the pulseaudio backend for libcanberra.
 
 Package: libcanberra-gtk0
 Architecture: any

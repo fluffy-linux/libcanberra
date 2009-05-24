@@ -18,7 +18,7 @@ update-patch-series:
 	git add $(CURDIR)/debian/patches
 
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
-	--disable-pulse 			\
+	--enable-pulse 			\
 	--enable-alsa 				\
 	--enable-gtk				\
 	--enable-gtk-doc 			\
