@@ -1,3 +1,14 @@
+libcanberra (0.12-1) unstable; urgency=low
+
+  * New Upstream Version
+  * debian/patches/0001-bootstrap-fix-required-automake-version.patch
+    + Dropped, fixed upstream
+  * debian/patches/0002-map-Don-t-export-libtool-symbols.patch
+    + Dropped, fixed upstream
+  * Packaged the pulseaudio backend
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sun, 24 May 2009 18:22:29 +0100
+
 libcanberra (0.11-1) unstable; urgency=low
 
   [ Marc-Andre Lureau ]
