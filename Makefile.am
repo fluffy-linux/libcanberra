@@ -29,7 +29,6 @@ pkgconfig_DATA = libcanberra.pc
 
 if HAVE_GTK
 pkgconfig_DATA += libcanberra-gtk.pc
-endif
 
 schemasdir       = $(GCONF_SCHEMA_FILE_DIR)
 schemas_DATA     = libcanberra.schemas
@@ -44,6 +43,9 @@ install-data-local:
 else
 install-data-local:
 endif
+else
+install-data-local:
+endif
 
 DISTCHECK_CONFIGURE_FLAGS=--enable-gtk-doc
 ACLOCAL_AMFLAGS = -I m4
@@ -53,7 +55,7 @@ README:
 	$(MAKE) -C doc README
 	ln -s doc/README README
 
-homepage: all dist
+homepage: dist
 	test -d $$HOME/homepage/private
 	mkdir -p $$HOME/homepage/private/projects/libcanberra $$HOME/homepage/private/projects/libcanberra/gtkdoc
 	cp libcanberra-@PACKAGE_VERSION@.tar.gz $$HOME/homepage/private/projects/libcanberra
