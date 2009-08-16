@@ -1,3 +1,21 @@
+libcanberra (0.12-1.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Fix FTBFS on GNU/kFreeBSD, based on a patch by Aurélien Jarno
+    (Closes: #528552):
+     - Tweak DEB_CONFIGURE_EXTRA_FLAGS so as to use --enable-alsa on Linux
+       only, and --disable-alsa elsewhere (using DEB_HOST_ARCH_OS).
+     - Use debian/libcanberra0.install.kfreebsd to install files on
+       kfreebsd-* (alsa is replaced by oss).
+  * Not bumping the versioned Build-Depends on debhelper to the first
+    version having introduced support for .install.$os for the following
+    reasons:
+     - It is only needed on kfreebsd-*, which only have unstable and
+       testing, and their chroots are uptodate.
+     - It might make it harder to backport the package for no reasons.
+
+ -- Cyril Brulebois <kibi@debian.org>  Mon, 17 Aug 2009 00:01:06 +0200
+
 libcanberra (0.12-1) unstable; urgency=low
 
   * New Upstream Version
