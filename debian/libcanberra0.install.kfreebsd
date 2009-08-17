@@ -1,0 +1,2 @@
+debian/tmp/usr/lib/libcanberra.so.*
+debian/tmp/usr/lib/libcanberra-*/libcanberra-oss.so

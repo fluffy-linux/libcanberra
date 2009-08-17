@@ -5,6 +5,8 @@ include /usr/share/cdbs/1/class/autotools.mk
 include /usr/share/cdbs/1/rules/utils.mk
 include /usr/share/cdbs/1/rules/patchsys-quilt.mk
 
+DEB_HOST_ARCH_OS ?= $(shell dpkg-architecture -qDEB_HOST_ARCH_OS)
+
 common-install-arch::
 	find $(DEB_DESTDIR) -name "*.la" | xargs rm -f
 
@@ -19,11 +21,18 @@ update-patch-series:
 
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--enable-pulse 			\
-	--enable-alsa 				\
 	--enable-gtk				\
 	--enable-gtk-doc 			\
 	--enable-tdb 				\
 	--with-builtin=dso
+
+# Linux-specific flags:
+ifeq ($(DEB_HOST_ARCH_OS), linux)
+DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa
+else
+DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa
+endif
+
 DEB_DH_MAKESHLIBS_ARGS_ALL = --exclude=usr/lib/gtk-2.0/modules
 DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=/usr/lib/libcanberra-0.12
 DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -V "libcanberra0 (>= 0.11)" -- -c4
