@@ -234,6 +234,9 @@ static int open_oss(ca_context *c, struct outstanding *out) {
     ca_return_val_if_fail(c, CA_ERROR_INVALID);
     ca_return_val_if_fail(c->private, CA_ERROR_STATE);
     ca_return_val_if_fail(out, CA_ERROR_INVALID);
+
+    /* In OSS we have no way to configure a channel mapping for
+     * multichannel streams. We cannot support those files hence */
     ca_return_val_if_fail(ca_sound_file_get_nchannels(out->file) <= 2, CA_ERROR_NOTSUPPORTED);
 
     p = PRIVATE(c);
@@ -422,6 +425,7 @@ int driver_play(ca_context *c, uint32_t id, ca_proplist *proplist, ca_finish_cal
     out->callback = cb;
     out->userdata = userdata;
     out->pipe_fd[0] = out->pipe_fd[1] = -1;
+    out->pcm = -1;
 
     if (pipe(out->pipe_fd) < 0) {
         ret = CA_ERROR_SYSTEM;
@@ -489,6 +493,35 @@ int driver_cancel(ca_context *c, uint32_t id) {
             close(out->pipe_fd[1]);
             out->pipe_fd[1] = -1;
         }
+    }
+
+    ca_mutex_unlock(p->outstanding_mutex);
+
+    return CA_SUCCESS;
+}
+
+int driver_playing(ca_context *c, uint32_t id, int *playing) {
+    struct private *p;
+    struct outstanding *out;
+
+    ca_return_val_if_fail(c, CA_ERROR_INVALID);
+    ca_return_val_if_fail(c->private, CA_ERROR_STATE);
+    ca_return_val_if_fail(playing, CA_ERROR_INVALID);
+
+    p = PRIVATE(c);
+
+    *playing = 0;
+
+    ca_mutex_lock(p->outstanding_mutex);
+
+    for (out = p->outstanding; out; out = out->next) {
+
+        if (out->dead ||
+            out->id != id)
+            continue;
+
+        *playing = 1;
+        break;
     }
 
     ca_mutex_unlock(p->outstanding_mutex);

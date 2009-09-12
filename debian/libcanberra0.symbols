@@ -14,6 +14,7 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_context_open@Base 0.2
  ca_context_play@Base 0.2
  ca_context_play_full@Base 0.2
+ ca_context_playing@Base 0.16
  ca_context_set_driver@Base 0.2
  ca_debug@Base 0.4
  ca_detect_fork@Base 0.12
@@ -42,6 +43,7 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_proplist_sets@Base 0.2
  ca_sound_file_close@Base 0.2
  ca_sound_file_frame_size@Base 0.2
+ ca_sound_file_get_channel_map@Base 0.13
  ca_sound_file_get_nchannels@Base 0.2
  ca_sound_file_get_rate@Base 0.2
  ca_sound_file_get_sample_type@Base 0.2
@@ -54,12 +56,14 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_strerror@Base 0.2
  ca_theme_data_free@Base 0.2
  ca_vorbis_close@Base 0.2
+ ca_vorbis_get_channel_map@Base 0.13
  ca_vorbis_get_nchannels@Base 0.2
  ca_vorbis_get_rate@Base 0.2
  ca_vorbis_get_size@Base 0.2
  ca_vorbis_open@Base 0.2
  ca_vorbis_read_s16ne@Base 0.2
  ca_wav_close@Base 0.2
+ ca_wav_get_channel_map@Base 0.13
  ca_wav_get_nchannels@Base 0.2
  ca_wav_get_rate@Base 0.2
  ca_wav_get_sample_type@Base 0.2
@@ -67,3 +71,4 @@ libcanberra.so.0 libcanberra0 #MINVER#
  ca_wav_open@Base 0.2
  ca_wav_read_s16le@Base 0.2
  ca_wav_read_u8@Base 0.2
+ driver_playing@Base 0.17

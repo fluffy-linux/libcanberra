@@ -14,6 +14,7 @@ Build-Depends: debhelper (>= 5),
                tdb-dev (> 1.1),
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
+	       libgstreamer0.10-dev (>= 0.10.15),
                quilt
 Standards-Version: 3.8.1
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
@@ -57,13 +58,49 @@ Description: a simple abstract interface for playing event sounds
  applications that play event sounds with libcanberra.
 
 Package: libcanberra-pulse
-Section: libdevel
 Architecture: any
 Depends: ${shlibs:Depends},
   ${misc:Depends},
   libcanberra0 (= ${binary:Version}),
   pulseaudio
-Description: a simple abstract interface for playing event sounds
+Description: PulseAudio backend for libcanberra
+ libcanberra defines a simple abstract interface for playing event
+ sounds.
+ .
+ This package contains the PulseAudio backend for libcanberra.
+
+Package: libcanberra-pulse-dbg
+Architecture: any
+Priority: extra
+Section: debug
+Depends: ${shlibs:Depends},
+  ${misc:Depends},
+  libcanberra-pulse (= ${binary:Version})
+Description: PulseAudio libcanberra backend detached debugging symbols
+ libcanberra defines a simple abstract interface for playing event
+ sounds.
+ .
+ This package contains the PulseAudio backend debugging symbols.
+
+Package: libcanberra-gstreamer
+Architecture: any
+Depends: ${shlibs:Depends},
+  ${misc:Depends},
+  libcanberra0 (= ${binary:Version})
+Description: GStreamer backend for libcanberra
+ libcanberra defines a simple abstract interface for playing event
+ sounds.
+ .
+ This package contains the GStreamer backend for libcanberra.
+
+Package: libcanberra-gstreamer-dbg
+Architecture: any
+Priority: extra
+Section: debug
+Depends: ${shlibs:Depends},
+  ${misc:Depends},
+  libcanberra-gstreamer (= ${binary:Version})
+Description: GStreamer libcanberra backend detached debugging symbols
  libcanberra defines a simple abstract interface for playing event
  sounds.
  .
