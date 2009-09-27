@@ -1,4 +1,4 @@
-libcanberra (0.18) UNRELEASED; urgency=low
+libcanberra (0.18) unstable; urgency=low
 
   * New Upstream Version
   * libcanberra0.symbols updated.
