@@ -1,3 +1,11 @@
+libcanberra (0.19-1) UNRELEASED; urgency=low
+
+  * New Upstream Version
+  * debian/control:
+    - updated libtool dependency to 2.2
+
+ -- Marc-André Lureau <marcandre.lureau@gmail.com>  Wed, 14 Oct 2009 21:45:03 +0200
+
 libcanberra (0.18) unstable; urgency=low
 
   * New Upstream Version
