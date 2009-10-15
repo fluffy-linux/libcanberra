@@ -3,8 +3,10 @@ libcanberra (0.20-1) UNRELEASED; urgency=low
   * New Upstream Version
   * debian/control:
     - updated libtool dependency to 2.2
+  * debian/patches:
+    - add 0001-gtk-Do-not-dereference-a-null-window.patch from upstream.
 
- -- Marc-André Lureau <marcandre.lureau@gmail.com>  Thu, 15 Oct 2009 10:10:43 +0200
+ -- Marc-André Lureau <marcandre.lureau@gmail.com>  Fri, 16 Oct 2009 00:33:59 +0200
 
 libcanberra (0.18) unstable; urgency=low
 
