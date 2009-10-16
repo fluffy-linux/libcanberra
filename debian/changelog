@@ -3,6 +3,8 @@ libcanberra (0.21-1) UNRELEASED; urgency=low
   * New Upstream Version
   * debian/control:
     - updated libtool dependency to 2.2
+  * debian/rules:
+    - comment patchsys-quilt usage to please lintian.
 
  -- Marc-André Lureau <marcandre.lureau@gmail.com>  Fri, 16 Oct 2009 11:43:57 +0200
 
