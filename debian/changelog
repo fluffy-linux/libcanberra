@@ -12,8 +12,9 @@ libcanberra (0.22-1) UNRELEASED; urgency=low
     matches both -oss and -alsa
   * Uses gdk_threads_add_idle_full instead of g_idle_full for thread-safety
     (Closes: #534161)
+  * Explicitely disable oss on linux and enable it on other platforms
 
- -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:38:47 +0000
+ -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:56:30 +0000
 
 libcanberra (0.18) unstable; urgency=low
 

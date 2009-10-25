@@ -29,9 +29,9 @@ DEB_CONFIGURE_EXTRA_FLAGS = 			\
 
 # Linux-specific flags:
 ifeq ($(DEB_HOST_ARCH_OS), linux)
-DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa
+DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa --disable-oss
 else
-DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa
+DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa --enable-oss
 endif
 
 DEB_DH_MAKESHLIBS_ARGS_ALL = --exclude=usr/lib/gtk-2.0/modules
