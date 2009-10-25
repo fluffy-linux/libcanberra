@@ -1,4 +1,4 @@
-libcanberra (0.22-1) UNRELEASED; urgency=low
+libcanberra (0.22-1) unstable; urgency=low
 
   [ Marc-André Lureau ]
   * New Upstream Version
@@ -14,7 +14,7 @@ libcanberra (0.22-1) UNRELEASED; urgency=low
     (Closes: #534161)
   * Explicitely disable oss on linux and enable it on other platforms
 
- -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:56:30 +0000
+ -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:57:25 +0000
 
 libcanberra (0.18) unstable; urgency=low
 
