@@ -233,6 +233,11 @@ static int open_alsa(ca_context *c, struct outstanding *out) {
     ca_return_val_if_fail(c->private, CA_ERROR_STATE);
     ca_return_val_if_fail(out, CA_ERROR_INVALID);
 
+    /* In ALSA we need to open different devices for doing
+     * multichannel audio. This cnnot be done in a backend-independant
+     * wa, hence we limit ourselves to mono/stereo only. */
+    ca_return_val_if_fail(ca_sound_file_get_nchannels(out->file) <= 2, CA_ERROR_NOTSUPPORTED);
+
     p = PRIVATE(c);
 
     if ((ret = snd_pcm_open(&out->pcm, c->device ? c->device : "default", SND_PCM_STREAM_PLAYBACK, 0)) < 0)
@@ -510,6 +515,35 @@ int driver_cancel(ca_context *c, uint32_t id) {
             close(out->pipe_fd[1]);
             out->pipe_fd[1] = -1;
         }
+    }
+
+    ca_mutex_unlock(p->outstanding_mutex);
+
+    return CA_SUCCESS;
+}
+
+int driver_playing(ca_context *c, uint32_t id, int *playing) {
+    struct private *p;
+    struct outstanding *out;
+
+    ca_return_val_if_fail(c, CA_ERROR_INVALID);
+    ca_return_val_if_fail(c->private, CA_ERROR_STATE);
+    ca_return_val_if_fail(playing, CA_ERROR_INVALID);
+
+    p = PRIVATE(c);
+
+    *playing = 0;
+
+    ca_mutex_lock(p->outstanding_mutex);
+
+    for (out = p->outstanding; out; out = out->next) {
+
+        if (out->dead ||
+            out->id != id)
+            continue;
+
+        *playing = 1;
+        break;
     }
 
     ca_mutex_unlock(p->outstanding_mutex);

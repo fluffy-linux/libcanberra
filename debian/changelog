@@ -1,3 +1,31 @@
+libcanberra (0.22-1) unstable; urgency=low
+
+  [ Marc-André Lureau ]
+  * New Upstream Version
+  * debian/control:
+    - updated libtool dependency to 2.2
+  * debian/rules:
+    - comment patchsys-quilt usage to please lintian.
+
+  [ Sjoerd Simons ]
+  * debian/libcanberra0.install: Tweak the default module wildcard so it
+    matches both -oss and -alsa
+  * Uses gdk_threads_add_idle_full instead of g_idle_full for thread-safety
+    (Closes: #534161)
+  * Explicitely disable oss on linux and enable it on other platforms
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:57:25 +0000
+
+libcanberra (0.18) unstable; urgency=low
+
+  * New Upstream Version
+  * libcanberra0.symbols updated.
+  * Packaged the gstreamer backend. Closes: #536535
+  * Fix the libcanberra-pulse section. Closes: #545759
+  * Added some *-dbg packages.
+
+ -- Marc-André Lureau <marcandre.lureau@gmail.com>  Sat, 12 Sep 2009 01:24:03 +0200
+
 libcanberra (0.12-1.1) unstable; urgency=low
 
   * Non-maintainer upload.
