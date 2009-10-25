@@ -10,6 +10,8 @@ libcanberra (0.22-1) UNRELEASED; urgency=low
   [ Sjoerd Simons ]
   * debian/libcanberra0.install: Tweak the default module wildcard so it
     matches both -oss and -alsa
+  * Uses gdk_threads_add_idle_full instead of g_idle_full for thread-safety
+    (Closes: #534161)
 
  -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:38:47 +0000
 
