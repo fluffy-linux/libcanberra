@@ -1,12 +1,17 @@
 libcanberra (0.22-1) UNRELEASED; urgency=low
 
+  [ Marc-André Lureau ]
   * New Upstream Version
   * debian/control:
     - updated libtool dependency to 2.2
   * debian/rules:
     - comment patchsys-quilt usage to please lintian.
 
- -- Marc-André Lureau <marcandre.lureau@gmail.com>  Tue, 20 Oct 2009 10:14:17 +0200
+  [ Sjoerd Simons ]
+  * debian/libcanberra0.install: Tweak the default module wildcard so it
+    matches both -oss and -alsa
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sun, 25 Oct 2009 15:38:47 +0000
 
 libcanberra (0.18) unstable; urgency=low
 

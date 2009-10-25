@@ -1,2 +1,3 @@
 debian/tmp/usr/lib/libcanberra.so.*
-debian/tmp/usr/lib/libcanberra-*/libcanberra-alsa.so
+# install alsa or oss modules
+debian/tmp/usr/lib/libcanberra-*/libcanberra-[ao][ls][s]*.so
