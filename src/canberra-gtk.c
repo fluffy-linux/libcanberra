@@ -25,6 +25,7 @@
 #include <gtk/gtk.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkx.h>
+#include <X11/Xatom.h>
 
 #include "canberra.h"
 #include "canberra-gtk.h"
@@ -61,7 +62,8 @@ static void read_sound_theme_name(ca_context *c, GtkSettings *s) {
 static void read_enable_event_sounds(ca_context *c, GtkSettings *s) {
     gboolean enable_event_sounds = TRUE;
 
-    g_object_get(G_OBJECT(s), "gtk-enable-event-sounds", &enable_event_sounds, NULL);
+    if (!g_getenv("CANBERRA_FORCE_EVENT_SOUNDS"))
+        g_object_get(G_OBJECT(s), "gtk-enable-event-sounds", &enable_event_sounds, NULL);
 
     ca_context_change_props(c, CA_PROP_CANBERRA_ENABLE, enable_event_sounds ? "1" : "0", NULL);
 }
@@ -135,21 +137,20 @@ ca_context *ca_gtk_context_get_for_screen(GdkScreen *screen) {
     ca_context_change_props_full(c, p);
     ca_proplist_destroy(p);
 
-    s = gtk_settings_get_for_screen(screen);
+    if ((s = gtk_settings_get_for_screen(screen))) {
 
-    ca_return_val_if_fail(s, NULL);
+        if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-sound-theme-name")) {
+            g_signal_connect(G_OBJECT(s), "notify::gtk-sound-theme-name", G_CALLBACK(sound_theme_name_changed), c);
+            read_sound_theme_name(c, s);
+        } else
+            g_debug("This Gtk+ version doesn't have the GtkSettings::gtk-sound-theme-name property.");
 
-    if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-sound-theme-name")) {
-        g_signal_connect(G_OBJECT(s), "notify::gtk-sound-theme-name", G_CALLBACK(sound_theme_name_changed), c);
-        read_sound_theme_name(c, s);
-    } else
-        g_debug("This Gtk+ version doesn't have the GtkSettings::gtk-sound-theme-name property.");
-
-    if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-enable-event-sounds")) {
-        g_signal_connect(G_OBJECT(s), "notify::gtk-enable-event-sounds", G_CALLBACK(enable_event_sounds_changed), c);
-        read_enable_event_sounds(c, s);
-    } else
-        g_debug("This Gtk+ version doesn't have the GtkSettings::gtk-enable-event-sounds property.");
+        if (g_object_class_find_property(G_OBJECT_GET_CLASS(s), "gtk-enable-event-sounds")) {
+            g_signal_connect(G_OBJECT(s), "notify::gtk-enable-event-sounds", G_CALLBACK(enable_event_sounds_changed), c);
+            read_enable_event_sounds(c, s);
+        } else
+            g_debug("This Gtk+ version doesn't have the GtkSettings::gtk-enable-event-sounds property.");
+    }
 
     g_object_set_data_full(G_OBJECT(screen), "canberra::gtk::context", c, (GDestroyNotify) ca_context_destroy);
 
@@ -164,6 +165,34 @@ static GtkWindow* get_toplevel(GtkWidget *w) {
         return NULL;
 
     return GTK_WINDOW(w);
+}
+
+static gint window_get_desktop(GdkDisplay *d, GdkWindow *w) {
+    Atom type_return;
+    gint format_return;
+    gulong nitems_return;
+    gulong bytes_after_return;
+    guchar *data = NULL;
+    gint ret = -1;
+
+    if (XGetWindowProperty(GDK_DISPLAY_XDISPLAY(d), GDK_WINDOW_XID(w),
+                           gdk_x11_get_xatom_by_name_for_display(d, "_NET_WM_DESKTOP"),
+                           0, G_MAXLONG, False, XA_CARDINAL, &type_return,
+                           &format_return, &nitems_return, &bytes_after_return,
+                           &data) != Success)
+        return -1;
+
+    if (type_return == XA_CARDINAL && format_return == 32 && data) {
+        guint32 desktop = *(guint32*) data;
+
+        if (desktop != 0xFFFFFFFF)
+            ret = (gint) desktop;
+    }
+
+    if (type_return != None && data != NULL)
+        XFree(data);
+
+    return ret;
 }
 
 /**
@@ -182,8 +211,6 @@ int ca_gtk_proplist_set_for_widget(ca_proplist *p, GtkWidget *widget) {
     GtkWindow *w;
     int ret;
     const char *t, *role;
-    GdkWindow *dw;
-    GdkScreen *screen;
 
     ca_return_val_if_fail(p, CA_ERROR_INVALID);
     ca_return_val_if_fail(widget, CA_ERROR_INVALID);
@@ -215,22 +242,85 @@ int ca_gtk_proplist_set_for_widget(ca_proplist *p, GtkWidget *widget) {
         if ((ret = ca_proplist_sets(p, CA_PROP_WINDOW_ICON_NAME, t)) < 0)
             return ret;
 
-    if ((dw = GTK_WIDGET(w)->window))
-        if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_XID, "%lu", (unsigned long) GDK_WINDOW_XID(dw))) < 0)
-            return ret;
+    if (GTK_WIDGET_REALIZED(GTK_WIDGET(w))) {
+        GdkWindow *dw = NULL;
+        GdkScreen *screen = NULL;
+        GdkDisplay *display = NULL;
+        gint x = -1, y = -1, width = -1, height = -1, screen_width = -1, screen_height = -1;
 
-    if ((screen = gtk_widget_get_screen(widget))) {
-
-        if ((t = gdk_display_get_name(gdk_screen_get_display(screen))))
-            if ((ret = ca_proplist_sets(p, CA_PROP_WINDOW_X11_DISPLAY, t)) < 0)
+        if ((dw = gtk_widget_get_window(GTK_WIDGET(w))))
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_XID, "%lu", (unsigned long) GDK_WINDOW_XID(dw))) < 0)
                 return ret;
 
-        if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_SCREEN, "%i", gdk_screen_get_number(screen))) < 0)
-            return ret;
+        if ((display = gtk_widget_get_display(GTK_WIDGET(w)))) {
+            if ((t = gdk_display_get_name(display)))
+                if ((ret = ca_proplist_sets(p, CA_PROP_WINDOW_X11_DISPLAY, t)) < 0)
+                    return ret;
 
-        if (dw)
-            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_MONITOR, "%i", gdk_screen_get_monitor_at_window(screen, dw))) < 0)
+            if (dw)  {
+                gint desktop = window_get_desktop(display, dw);
+
+                if (desktop >= 0)
+                    if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_DESKTOP, "%i", desktop)) < 0)
+                        return ret;
+            }
+        }
+
+        if ((screen = gtk_widget_get_screen(GTK_WIDGET(w)))) {
+
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_SCREEN, "%i", gdk_screen_get_number(screen))) < 0)
                 return ret;
+
+            if (dw)
+                if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_MONITOR, "%i", gdk_screen_get_monitor_at_window(screen, dw))) < 0)
+                    return ret;
+        }
+
+        /* FIXME, this might cause a round trip */
+
+        if (dw) {
+            gdk_window_get_origin(dw, &x, &y);
+
+            if (x >= 0)
+                if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X, "%i", x)) < 0)
+                    return ret;
+            if (y >= 0)
+                if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_Y, "%i", y)) < 0)
+                    return ret;
+        }
+
+        gtk_window_get_size(w, &width, &height);
+
+        if (width > 0)
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_WIDTH, "%i", width)) < 0)
+                return ret;
+        if (height > 0)
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_HEIGHT, "%i", height)) < 0)
+                return ret;
+
+        if (x >= 0 && width > 0) {
+            screen_width = gdk_screen_get_width(gtk_widget_get_screen(GTK_WIDGET(w)));
+
+            x += width/2;
+            x = CA_CLAMP(x, 0, screen_width-1);
+
+            /* We use these strange format strings here to avoid that libc
+             * applies locale information on the formatting of floating
+             * numbers. */
+
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_HPOS, "%i.%03i", (int) (x/(screen_width-1)), (int) (1000.0*x/(screen_width-1)) % 1000)) < 0)
+                return ret;
+        }
+
+        if (y >= 0 && height > 0) {
+            screen_height = gdk_screen_get_height(gtk_widget_get_screen(GTK_WIDGET(w)));
+
+            y += height/2;
+            y = CA_CLAMP(y, 0, screen_height-1);
+
+            if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_VPOS, "%i.%03i", (int) (y/(screen_height-1)), (int) (1000.0*y/(screen_height-1)) % 1000)) < 0)
+                return ret;
+        }
     }
 
     return CA_SUCCESS;
@@ -286,10 +376,10 @@ int ca_gtk_proplist_set_for_event(ca_proplist *p, GdkEvent *e) {
              * libc applies locale information on the formatting of
              * floating numbers. */
 
-            if ((ret = ca_proplist_setf(p, CA_PROP_EVENT_MOUSE_HPOS, "%i.%03i", (int) (x/width), (int) (1000.0*x/width) % 1000)) < 0)
+            if ((ret = ca_proplist_setf(p, CA_PROP_EVENT_MOUSE_HPOS, "%i.%03i", (int) (x/(width-1)), (int) (1000.0*x/(width-1)) % 1000)) < 0)
                 return ret;
 
-            if ((ret = ca_proplist_setf(p, CA_PROP_EVENT_MOUSE_VPOS, "%i.%03i", (int) (y/height), (int) (1000.0*y/height) % 1000)) < 0)
+            if ((ret = ca_proplist_setf(p, CA_PROP_EVENT_MOUSE_VPOS, "%i.%03i", (int) (y/(height-1)), (int) (1000.0*y/(height-1)) % 1000)) < 0)
                 return ret;
         }
     }
@@ -400,7 +490,11 @@ int ca_gtk_play_for_event(GdkEvent *e, uint32_t id, ...) {
     if (ret < 0)
         goto fail;
 
-    s = gdk_drawable_get_screen(GDK_DRAWABLE(e->any.window));
+    if (e->any.window)
+        s = gdk_drawable_get_screen(GDK_DRAWABLE(e->any.window));
+    else
+        s = gdk_screen_get_default();
+
     ret = ca_context_play_full(ca_gtk_context_get_for_screen(s), id, p, NULL, NULL);
 
 fail:
