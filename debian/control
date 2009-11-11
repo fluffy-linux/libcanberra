@@ -1,7 +1,8 @@
 Source: libcanberra
 Section: libs
 Priority: optional
-Maintainer: Marc-Andre Lureau <marcandre.lureau@gmail.com>
+Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: Marc-Andre Lureau <marcandre.lureau@gmail.com>
 Uploaders: Sjoerd Simons <sjoerd@debian.org>, Sebastian Dröge <slomo@debian.org>
 Build-Depends: debhelper (>= 5),
                cdbs,
@@ -19,6 +20,7 @@ Build-Depends: debhelper (>= 5),
 Standards-Version: 3.8.1
 Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
 Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
+Vcs-Bzr: http://launchpad.net/~ubuntu-desktop/libcanberra/ubuntu
 
 Package: libcanberra0
 Architecture: any
@@ -110,6 +112,8 @@ Package: libcanberra-gtk0
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk-module
+Conflicts: libcanberra-gnome (<< 0.10-1)
+Replaces: libcanberra-gnome (<< 0.10-1)
 Description: Gtk+ helper for playing widget event sounds with libcanberra
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from Gtk+.
@@ -123,6 +127,8 @@ Architecture: any
 Priority: extra
 Section: debug
 Depends: ${misc:Depends}, libcanberra-gtk0 (= ${binary:Version})
+Conflicts: libcanberra-gnome-dbg (<< 0.10-1)
+Replaces: libcanberra-gnome-dbg (<< 0.10-1)
 Description: libcanberra-gtk libraries detached debugging symbols
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from Gtk+.
@@ -162,6 +168,9 @@ Description: translates Gtk+ widgets signals to event sounds
 Package: gnome-session-canberra
 Architecture: all
 Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
+Recommends: libcanberra-pulse
+Conflicts: libcanberra-gnome (<< 0.10-1)
+Replaces: libcanberra-gnome (<< 0.10-1)
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
  .

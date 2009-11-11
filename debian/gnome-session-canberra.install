@@ -1,2 +1,3 @@
 debian/tmp/usr/share/gnome/autostart/libcanberra-login-sound.desktop
 debian/tmp/usr/share/gnome/shutdown/libcanberra-logout-sound.sh
+debian/tmp/usr/share/gdm/autostart/LoginWindow/libcanberra-ready-sound.desktop

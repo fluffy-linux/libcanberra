@@ -19,6 +19,9 @@ update-patch-series:
 		xargs -n 1 basename > $(CURDIR)/debian/patches/series
 	git add $(CURDIR)/debian/patches
 
+binary-fixup/gnome-session-canberra::
+	dh_gconf --priority=16
+
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--enable-pulse				\
 	--enable-gstreamer			\

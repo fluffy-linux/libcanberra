@@ -32,8 +32,8 @@
 #include "llist.h"
 #include "cache.h"
 
-#define DEFAULT_THEME "freedesktop"
-#define FALLBACK_THEME "freedesktop"
+#define DEFAULT_THEME "ubuntu"
+#define FALLBACK_THEME "ubuntu"
 #define DEFAULT_OUTPUT_PROFILE "stereo"
 #define N_THEME_DIR_MAX 8
 
