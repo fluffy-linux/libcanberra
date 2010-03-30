@@ -1,0 +1,62 @@
+Index: libcanberra-0.22/src/gstreamer.c
+===================================================================
+--- libcanberra-0.22.orig/src/gstreamer.c	2010-01-15 23:34:44.000000000 -0500
++++ libcanberra-0.22/src/gstreamer.c	2010-01-15 23:34:57.000000000 -0500
+@@ -277,12 +277,15 @@
+     if ((fd = open(fn, O_RDONLY)) == -1)
+         return errno == ENOENT ? CA_ERROR_NOTFOUND : CA_ERROR_SYSTEM;
+ 
+-    if (!(f = ca_new0(ca_sound_file, 1)))
++    if (!(f = ca_new0(ca_sound_file, 1))) {
++        close(fd);
+         return CA_ERROR_OOM;
++    }
+ 
+     if (!(f->fdsrc = gst_element_factory_make("fdsrc", NULL))) {
++        close(fd);
+         ca_free(f);
+-        return CA_ERROR_OOM;
++	return CA_ERROR_OOM;
+     }
+ 
+     g_object_set(GST_OBJECT(f->fdsrc), "fd", fd, NULL);
+Index: libcanberra-0.22/src/read-vorbis.c
+===================================================================
+--- libcanberra-0.22.orig/src/read-vorbis.c	2010-01-15 23:34:44.000000000 -0500
++++ libcanberra-0.22/src/read-vorbis.c	2010-01-15 23:34:57.000000000 -0500
+@@ -35,7 +35,7 @@
+ struct ca_vorbis {
+     OggVorbis_File ovf;
+     off_t size;
+-    ca_channel_position_t channel_map[6];
++    ca_channel_position_t channel_map[8];
+ };
+ 
+ static int convert_error(int or) {
+@@ -136,6 +136,26 @@
+     /* See http://www.xiph.org/vorbis/doc/Vorbis_I_spec.html#x1-800004.3.9 */
+ 
+     switch (ca_vorbis_get_nchannels(v)) {
++        case 8:
++            v->channel_map[0] = CA_CHANNEL_FRONT_LEFT;
++            v->channel_map[1] = CA_CHANNEL_FRONT_CENTER;
++            v->channel_map[2] = CA_CHANNEL_FRONT_RIGHT;
++            v->channel_map[3] = CA_CHANNEL_SIDE_LEFT;
++            v->channel_map[4] = CA_CHANNEL_SIDE_RIGHT;
++            v->channel_map[5] = CA_CHANNEL_REAR_LEFT;
++            v->channel_map[6] = CA_CHANNEL_REAR_RIGHT;
++            v->channel_map[7] = CA_CHANNEL_LFE;
++            return v->channel_map;
++
++        case 7:
++            v->channel_map[0] = CA_CHANNEL_FRONT_LEFT;
++            v->channel_map[1] = CA_CHANNEL_FRONT_CENTER;
++            v->channel_map[2] = CA_CHANNEL_FRONT_RIGHT;
++            v->channel_map[3] = CA_CHANNEL_SIDE_LEFT;
++            v->channel_map[4] = CA_CHANNEL_SIDE_RIGHT;
++            v->channel_map[5] = CA_CHANNEL_REAR_CENTER;
++            v->channel_map[6] = CA_CHANNEL_LFE;
++            return v->channel_map;
+ 
+         case 6:
+             v->channel_map[5] = CA_CHANNEL_LFE;

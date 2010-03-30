@@ -18,8 +18,8 @@ Build-Depends: debhelper (>= 5),
 	       libgstreamer0.10-dev (>= 0.10.15),
                quilt
 Standards-Version: 3.8.1
-Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
-Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
+XS-Debian-Vcs-Git: git://git.debian.org/git/collab-maint/libcanberra.git
+XS-Debian-Vcs-Browser: http://git.debian.org/?p=collab-maint/libcanberra.git
 Vcs-Bzr: http://launchpad.net/~ubuntu-desktop/libcanberra/ubuntu
 
 Package: libcanberra0
