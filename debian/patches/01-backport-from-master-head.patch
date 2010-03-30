@@ -1,7 +1,7 @@
 Index: libcanberra-0.22/src/gstreamer.c
 ===================================================================
---- libcanberra-0.22.orig/src/gstreamer.c	2010-01-15 23:34:44.000000000 -0500
-+++ libcanberra-0.22/src/gstreamer.c	2010-01-15 23:34:57.000000000 -0500
+--- libcanberra-0.22.orig/src/gstreamer.c	2010-03-30 13:04:00.000000000 -0400
++++ libcanberra-0.22/src/gstreamer.c	2010-03-30 13:04:02.000000000 -0400
 @@ -277,12 +277,15 @@
      if ((fd = open(fn, O_RDONLY)) == -1)
          return errno == ENOENT ? CA_ERROR_NOTFOUND : CA_ERROR_SYSTEM;
@@ -22,8 +22,8 @@ Index: libcanberra-0.22/src/gstreamer.c
      g_object_set(GST_OBJECT(f->fdsrc), "fd", fd, NULL);
 Index: libcanberra-0.22/src/read-vorbis.c
 ===================================================================
---- libcanberra-0.22.orig/src/read-vorbis.c	2010-01-15 23:34:44.000000000 -0500
-+++ libcanberra-0.22/src/read-vorbis.c	2010-01-15 23:34:57.000000000 -0500
+--- libcanberra-0.22.orig/src/read-vorbis.c	2010-03-30 13:04:00.000000000 -0400
++++ libcanberra-0.22/src/read-vorbis.c	2010-03-30 13:04:02.000000000 -0400
 @@ -35,7 +35,7 @@
  struct ca_vorbis {
      OggVorbis_File ovf;
@@ -60,3 +60,156 @@ Index: libcanberra-0.22/src/read-vorbis.c
  
          case 6:
              v->channel_map[5] = CA_CHANNEL_LFE;
+Index: libcanberra-0.22/src/pulse.c
+===================================================================
+--- libcanberra-0.22.orig/src/pulse.c	2010-03-30 13:04:00.000000000 -0400
++++ libcanberra-0.22/src/pulse.c	2010-03-30 13:06:52.000000000 -0400
+@@ -57,6 +57,7 @@
+     uint32_t id;
+     uint32_t sink_input;
+     pa_stream *stream;
++    pa_operation *drain_operation;
+     ca_finish_callback_t callback;
+     void *userdata;
+     ca_sound_file *file;
+@@ -85,6 +86,12 @@
+     ca_assert(o);
+ 
+     if (o->stream) {
++        if (o->drain_operation) {
++            pa_operation_cancel(o->drain_operation);
++            pa_operation_unref(o->drain_operation);
++            o->drain_operation = NULL;
++        }
++
+         pa_stream_set_write_callback(o->stream, NULL, NULL);
+         pa_stream_set_state_callback(o->stream, NULL, NULL);
+         pa_stream_disconnect(o->stream);
+@@ -323,7 +330,7 @@
+     for (out = p->outstanding; out; out = n) {
+         n = out->next;
+ 
+-        if (!out->clean_up ||out->type != OUTSTANDING_SAMPLE || out->sink_input != idx)
++                if (!out->clean_up || out->type != OUTSTANDING_SAMPLE || out->sink_input != idx)
+             continue;
+ 
+         outstanding_disconnect(out);
+@@ -643,6 +650,11 @@
+         pa_stream_disconnect(s);
+         out->error = err;
+         out->finished = TRUE;
++
++                if (out->drain_operation) {
++                        pa_operation_unref(out->drain_operation);
++                        out->drain_operation = NULL;
++                }
+     }
+ 
+     pa_threaded_mainloop_signal(p->mainloop, FALSE);
+@@ -704,15 +716,17 @@
+             pa_threaded_mainloop_signal(p->mainloop, FALSE);
+ 
+         } else {
+-            pa_operation *o;
+             ca_assert(out->type == OUTSTANDING_STREAM);
+ 
+-            if (!(o = pa_stream_drain(s, stream_drain_cb, out))) {
++            if (out->drain_operation) {
++                pa_operation_cancel(out->drain_operation);
++                pa_operation_unref(out->drain_operation);
++            }
++
++            if (!(out->drain_operation = pa_stream_drain(s, stream_drain_cb, out))) {
+                 ret = translate_error(pa_context_errno(p->context));
+                 goto finish;
+             }
+-
+-            pa_operation_unref(o);
+         }
+ 
+         pa_stream_set_write_callback(s, NULL, NULL);
+@@ -927,6 +941,11 @@
+ 
+             pa_operation_unref(o);
+ 
++                        if (!canceled && p->context && out->error == CA_SUCCESS) {
++                                ret = CA_SUCCESS;
++                                goto finish_locked;
++                        }
++
+             pa_threaded_mainloop_unlock(p->mainloop);
+ 
+             /* The operation might have been canceled due to connection termination */
+@@ -935,7 +954,7 @@
+                 goto finish_unlocked;
+             }
+ 
+-            /* Did we manage to play the sample or did some other error occur? */
++                        /* Did some other error occur? */
+             if (out->error != CA_ERROR_NOTFOUND) {
+                 ret = out->error;
+                 goto finish_unlocked;
+@@ -1154,7 +1173,6 @@
+     struct private *p;
+     pa_proplist *l = NULL;
+     const char *n, *ct;
+-    char *name = NULL;
+     pa_sample_spec ss;
+     pa_channel_map cm;
+     ca_bool_t cm_good;
+@@ -1188,11 +1206,6 @@
+         goto finish_unlocked;
+     }
+ 
+-    if (!(name = ca_strdup(n))) {
+-        ret = CA_ERROR_OOM;
+-        goto finish_unlocked;
+-    }
+-
+     if ((ct = pa_proplist_gets(l, CA_PROP_CANBERRA_CACHE_CONTROL)))
+         if ((ret = ca_parse_cache_control(&cache_control, ct)) < 0) {
+             ret = CA_ERROR_INVALID;
+@@ -1237,7 +1250,7 @@
+         goto finish_locked;
+     }
+ 
+-    if (!(out->stream = pa_stream_new_with_proplist(p->context, name, &ss, cm_good ? &cm : NULL, l))) {
++        if (!(out->stream = pa_stream_new_with_proplist(p->context, NULL, &ss, cm_good ? &cm : NULL, l))) {
+         ret = translate_error(pa_context_errno(p->context));
+         goto finish_locked;
+     }
+@@ -1289,8 +1302,6 @@
+     if (l)
+         pa_proplist_free(l);
+ 
+-    ca_free(name);
+-
+     return ret;
+ }
+ 
+Index: libcanberra-0.22/src/fork-detect.c
+===================================================================
+--- libcanberra-0.22.orig/src/fork-detect.c	2010-03-30 13:05:59.000000000 -0400
++++ libcanberra-0.22/src/fork-detect.c	2010-03-30 13:06:52.000000000 -0400
+@@ -29,7 +29,7 @@
+ 
+ int ca_detect_fork(void) {
+     static volatile pid_t pid = (pid_t) -1;
+-    pid_t v;
++        pid_t v, we;
+ 
+     /* Some really stupid applications (Hey, vim, that means you!)
+      * love to fork after initializing gtk/libcanberra. This is really
+@@ -41,9 +41,10 @@
+      * and this is not exactly crucial, so we don't care */
+ 
+     v = pid;
++        we = getpid();
+ 
+-    if (v == getpid() || v == (pid_t) -1) {
+-        pid = getpid();
++        if (v == we || v == (pid_t) -1) {
++                pid = we;
+         return 0;
+     }
+ 

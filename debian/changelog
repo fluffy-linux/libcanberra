@@ -1,3 +1,18 @@
+libcanberra (0.22-1ubuntu3) UNRELEASED; urgency=low
+
+  * debian/patches/01-backport-from-master-head.patch:
+    + Backport fixes a558bb, acf6d4, 733f72, 04a2c7
+
+ -- Daniel T Chen <crimsun@ubuntu.com>  Tue, 30 Mar 2010 12:58:02 -0400
+
+libcanberra (0.22-1ubuntu2) lucid; urgency=low
+
+  * debian/patches/01-backport-from-master-head.patch:
+    + Backport ec3c68 and b3262f from master HEAD
+  * debian/rules: Fix 0.22 path to DEB_DH_MAKESHLIBS_ARGS_ALL
+
+ -- Daniel T Chen <crimsun@ubuntu.com>  Fri, 15 Jan 2010 23:29:17 -0500
+
 libcanberra (0.22-1ubuntu1) lucid; urgency=low
 
   * Merge from debian testing, remaining changes:
