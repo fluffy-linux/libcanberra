@@ -1,4 +1,4 @@
-libcanberra (0.24-1ubuntu1) UNRELEASED; urgency=low
+libcanberra (0.24-1ubuntu1) maverick; urgency=low
 
   * Merge from debian unstable.  Remaining changes:
     - Let libcanberra-gtk0(-dbg) conflicts/replaces libcanberra-gnome(-dbg)
@@ -6,7 +6,7 @@ libcanberra (0.24-1ubuntu1) UNRELEASED; urgency=low
     - gnome-session-canberra recommends libcanberra-pulse
     - Add the login ready sound desktop file to gnome-session-canberra
 
- -- Luke Yelavich <themuso@ubuntu.com>  Fri, 28 May 2010 10:37:26 +1000
+ -- Luke Yelavich <themuso@ubuntu.com>  Fri, 28 May 2010 11:06:28 +1000
 
 libcanberra (0.24-1) unstable; urgency=low
 
