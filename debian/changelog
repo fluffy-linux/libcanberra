@@ -1,9 +1,27 @@
-libcanberra (0.22-1ubuntu3) UNRELEASED; urgency=low
+libcanberra (0.24-1ubuntu1) UNRELEASED; urgency=low
 
-  * debian/patches/01-backport-from-master-head.patch:
-    + Backport fixes a558bb, acf6d4, 733f72, 04a2c7
+  * Merge from debian unstable.  Remaining changes:
+    - Let libcanberra-gtk0(-dbg) conflicts/replaces libcanberra-gnome(-dbg)
+    - Use the Ubuntu sound theme as the default and fallback theme
+    - gnome-session-canberra recommends libcanberra-pulse
+    - Add the login ready sound desktop file to gnome-session-canberra
 
- -- Daniel T Chen <crimsun@ubuntu.com>  Tue, 30 Mar 2010 12:58:02 -0400
+ -- Luke Yelavich <themuso@ubuntu.com>  Fri, 28 May 2010 10:37:26 +1000
+
+libcanberra (0.24-1) unstable; urgency=low
+
+  * New upstream version:
+    + debian/control:
+      - Update GTK build dependency to >= 2.20.
+  * debian/control:
+    + Update Standards-Version to 3.8.4.
+  * debian/rules:
+    + Fix shlibs file by excluding the alsa module (Closes: #560120).
+  * debian/libcanberra-dev.install,
+    debian/libcanberra-gtk-dev.install:
+    + Ship Vala bindings with the -dev packages (Closes: #556249).
+
+ -- Sebastian Dröge <slomo@debian.org>  Thu, 06 May 2010 19:52:17 +0200
 
 libcanberra (0.22-1ubuntu2) lucid; urgency=low
 
