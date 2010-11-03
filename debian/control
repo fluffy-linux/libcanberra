@@ -192,6 +192,7 @@ Depends: ${shlibs:Depends},
         ${misc:Depends},
         libcanberra-gtk3-0 (= ${binary:Version}),
         libcanberra-dev (= ${binary:Version}),
+        libcanberra-gtk-dev (= ${binary:Version}),
         libgtk3.0-dev (>= 2.91.0)
 Description: a simple abstract interface for playing event sounds
  libcanberra-gtk provides a few functions that simplify
