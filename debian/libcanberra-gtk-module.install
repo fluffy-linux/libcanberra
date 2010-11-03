@@ -1,2 +1,0 @@
-debian/tmp/usr/lib/gtk-2.0/modules/libcanberra-gtk-module.so
-debian/52libcanberra-gtk-module_add-to-gtk-modules /etc/X11/Xsession.d
