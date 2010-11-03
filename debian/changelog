@@ -1,3 +1,26 @@
+libcanberra (0.26-0ubuntu2~maverick~ppa1) maverick; urgency=low
+
+  * debian/control:
+    - Depend on libgtk3.0-dev also, to build GTK3 module
+    - Increment Standards-version
+    - Add GTK3 packages
+  * debian/libcanberra-gtk3*.install:
+    - Add GTK3 module packages
+  * debian/patches/01-build-with-gtk3.patch:
+    - Add patch to make it build with GTK3
+
+ -- Rodrigo Moya <rodrigo.moya@canonical.com>  Wed, 03 Nov 2010 12:07:03 +0100
+
+libcanberra (0.26-0ubuntu1) natty; urgency=low
+
+  * New upstream release
+  * debian/control:
+    - Remove the Debian Vcs links - they confuse debcheckout
+  * debian/watch:
+    - Update download location
+
+ -- Robert Ancell <robert.ancell@canonical.com>  Tue, 02 Nov 2010 16:25:24 +1100
+
 libcanberra (0.25-0ubuntu1) maverick; urgency=low
 
   * New upstream release
