@@ -1,5 +1,7 @@
-libcanberra (0.26-0ubuntu2~maverick~ppa1) maverick; urgency=low
+libcanberra (0.26-0ubuntu2~ppa1) natty; urgency=low
 
+  [ Rodrigo Moya ]
+  * New upstream release
   * debian/control:
     - Depend on libgtk3.0-dev also, to build GTK3 module
     - Increment Standards-version
@@ -9,7 +11,11 @@ libcanberra (0.26-0ubuntu2~maverick~ppa1) maverick; urgency=low
   * debian/rules:
     - Remove versioning directives from DEB_DH_MAKESHLIBS_ARGS*
 
- -- Rodrigo Moya <rodrigo.moya@canonical.com>  Wed, 03 Nov 2010 12:07:03 +0100
+  [ Rico Tzschichholz ]
+  * debian/patches
+    - add 90-patch-theme-for-ubuntu.patch
+
+ -- Rico Tzschichholz <ricotz@t-online.de>  Thu, 04 Nov 2010 07:56:34 +0100
 
 libcanberra (0.26-0ubuntu1) natty; urgency=low
 
