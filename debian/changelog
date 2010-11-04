@@ -15,7 +15,7 @@ libcanberra (0.26-0ubuntu2~ppa1) natty; urgency=low
   * debian/patches
     - add 90-patch-theme-for-ubuntu.patch
 
- -- Rico Tzschichholz <ricotz@t-online.de>  Thu, 04 Nov 2010 07:56:34 +0100
+ -- Rodrigo Moya <rodrigo.moya@canonical.com>  Thu, 04 Nov 2010 07:56:34 +0100
 
 libcanberra (0.26-0ubuntu1) natty; urgency=low
 
