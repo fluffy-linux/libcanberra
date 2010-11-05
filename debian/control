@@ -12,12 +12,14 @@ Build-Depends: debhelper (>= 5),
                libasound2-dev [!kfreebsd-i386 !kfreebsd-amd64 !hurd-i386],
                libvorbis-dev,
                libgtk2.0-dev (>= 2.20),
-               tdb-dev (> 1.1),
+               libgtk3.0-dev (>= 2.91.0),
+               tdb-dev (>> 1.1),
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
                libgstreamer0.10-dev (>= 0.10.15),
+               libgconf2-dev,
                quilt
-Standards-Version: 3.8.4
+Standards-Version: 3.9.1
 Vcs-Bzr: http://launchpad.net/~ubuntu-desktop/libcanberra/ubuntu
 
 Package: libcanberra0
@@ -156,23 +158,59 @@ Description: a simple abstract interface for playing event sounds
  This package contains headers and libraries for developing
  applications that play event sounds with libcanberra-gtk.
 
+Package: libcanberra-gtk3-0
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: libcanberra-gtk3-module
+Description: Gtk+ 3.0 helper for playing widget event sounds with libcanberra
+ libcanberra-gtk provides a few functions that simplify libcanberra
+ usage from Gtk+ 3.0.
+ .
+ Contextual informations are needed to play event sound. This library
+ can help to compile directly event sounds property lists based on
+ active GtkWidget objects or GdkEvent events.
+
+Package: libcanberra-gtk3-0-dbg
+Architecture: any
+Priority: extra
+Section: debug
+Depends: ${misc:Depends}, libcanberra-gtk3-0 (= ${binary:Version})
+Description: libcanberra-gtk libraries detached debugging symbols
+ libcanberra-gtk provides a few functions that simplify libcanberra
+ usage from Gtk+ 3.0.
+ .
+ Contextual informations are needed to play event sound. This library
+ can help to compile directly event sounds property lists based on
+ active GtkWidget objects or GdkEvent events.
+ .
+ This package contains detached debugging symbols for it.
+
+Package: libcanberra-gtk3-dev
+Section: libdevel
+Architecture: any
+Depends: ${shlibs:Depends},
+        ${misc:Depends},
+        libcanberra-gtk3-0 (= ${binary:Version}),
+        libcanberra-dev (= ${binary:Version}),
+        libcanberra-gtk-dev (= ${binary:Version}),
+        libgtk3.0-dev (>= 2.91.0)
+Description: a simple abstract interface for playing event sounds
+ libcanberra-gtk provides a few functions that simplify
+ libcanberra usage from Gtk+ 3.0.
+ .
+ Contextual informations are needed to play event sound. This library
+ can help to compile directly event sounds property lists based on
+ active GtkWidget objects or GdkEvent events.
+ .
+ This package contains headers and libraries for developing
+ applications that play event sounds with libcanberra-gtk.
+
 Package: libcanberra-gtk-module
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: translates Gtk+ widgets signals to event sounds
  A GtkModule which will automatically hook into all kinds of events
  inside a Gtk+ program and generate sound events from them.
-
-Package: gnome-session-canberra
-Architecture: all
-Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
-Recommends: libcanberra-pulse
-Conflicts: libcanberra-gnome (<< 0.10-1)
-Replaces: libcanberra-gnome (<< 0.10-1)
-Description: GNOME session log in and log out sound events
- Produce sound events on GNOME session log in and log out.
- .
- This package is using canberra-gtk-play from libcanberra.
 
 Package: libcanberra-gtk-module-dbg
 Architecture: any
@@ -184,6 +222,39 @@ Description: libcanberra GtkModule detached debugging symbols
  inside a Gtk+ program and generate sound events from them.
  .
  This package contains detached debugging symbols for it.
+
+Package: libcanberra-gtk3-module
+Architecture: any
+Priority: extra
+Section: debug
+Depends: ${shlibs:Depends}, ${misc:Depends}, libcanberra-gtk-module (= ${binary:Version})
+Description: libcanberra GtkModule detached debugging symbols
+ A GtkModule which will automatically hook into all kinds of events
+ inside a Gtk+ 3.0 program and generate sound events from them.
+  .
+ This package contains detached debugging symbols for it.
+
+Package: libcanberra-gtk3-module-dbg
+Architecture: any
+Priority: extra
+Section: debug
+Depends: ${misc:Depends}, libcanberra-gtk-module (= ${binary:Version})
+Description: libcanberra GtkModule detached debugging symbols
+ A GtkModule which will automatically hook into all kinds of events
+ inside a Gtk+ 3.0 program and generate sound events from them.
+ .
+ This package contains detached debugging symbols for it.
+
+Package: gnome-session-canberra
+Architecture: all
+Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
+Recommends: libcanberra-pulse
+Conflicts: libcanberra-gnome (<< 0.10-1)
+Replaces: libcanberra-gnome (<< 0.10-1)
+Description: GNOME session log in and log out sound events
+ Produce sound events on GNOME session log in and log out.
+ .
+ This package is using canberra-gtk-play from libcanberra.
 
 Package: libcanberra-doc
 Section: doc
