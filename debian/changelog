@@ -1,3 +1,9 @@
+libcanberra (0.26-0ubuntu2) natty; urgency=low
+
+  * Upload to natty
+
+ -- Michael Terry <mterry@ubuntu.com>  Tue, 09 Nov 2010 13:27:17 -0500
+
 libcanberra (0.26-0ubuntu2~maverick~ppa2) maverick; urgency=low
 
   [ Rodrigo Moya ]
