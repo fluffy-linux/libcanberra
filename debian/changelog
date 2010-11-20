@@ -1,3 +1,16 @@
+libcanberra (0.26-1) experimental; urgency=low
+
+  * New upstream release
+  * debian/control
+    - Add gtk3.0 support
+  * Split header and vapi used for both gtk2 and gtk3 into
+    libcanberra-gtk-common-dev
+  * Various cleanups and updates based on the Ubuntu packaging
+  * debian/control: Update standards version, 3.9.1
+  * Remove the quilt build-dep, we're not applying any patches
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sat, 20 Nov 2010 11:39:25 +0100
+
 libcanberra (0.24-1) unstable; urgency=low
 
   * New upstream version:
