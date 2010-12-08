@@ -1,3 +1,33 @@
+libcanberra (0.26-1ubuntu1) natty; urgency=low
+
+  * Merge from debian experimental.  Remaining changes:
+    - Use the Ubuntu sound theme as the default and fallback theme
+    - gnome-session-canberra recommends libcanberra-pulse
+  * debian/control:
+    - Dropped conflicts/replace for libcanberra-gnome(-dbg) because it's
+      been fixed since jaunty and natty needn't care about direct upgrades
+      from hardy or intrepid.
+    - Added breaks/replace for libcanberra-gtk-dev to new package
+      libcanberra-gtk-common-dev that took some of its files
+  * debian/gnome-session-canberra.install:
+    - Drop Ubuntu change to install ready-sound.desktop because Debian
+      does it too now.
+
+ -- Michael Terry <mterry@ubuntu.com>  Wed, 08 Dec 2010 11:28:26 -0500
+
+libcanberra (0.26-1) experimental; urgency=low
+
+  * New upstream release
+  * debian/control
+    - Add gtk3.0 support
+  * Split header and vapi used for both gtk2 and gtk3 into
+    libcanberra-gtk-common-dev
+  * Various cleanups and updates based on the Ubuntu packaging
+  * debian/control: Update standards version, 3.9.1
+  * Remove the quilt build-dep, we're not applying any patches
+
+ -- Sjoerd Simons <sjoerd@debian.org>  Sat, 20 Nov 2010 11:39:25 +0100
+
 libcanberra (0.26-0ubuntu2) natty; urgency=low
 
   * Upload to natty

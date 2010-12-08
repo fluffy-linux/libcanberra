@@ -1,4 +1,2 @@
-#debian/tmp/usr/include/canberra-gtk.h
 debian/tmp/usr/lib/libcanberra-gtk3.so
 debian/tmp/usr/lib/pkgconfig/libcanberra-gtk3.pc
-#debian/tmp/usr/share/vala/vapi/libcanberra-gtk.vapi
