@@ -1,3 +1,12 @@
+libcanberra (0.26-1ubuntu2) natty; urgency=low
+
+  * debian/libcanberra-gtk3-module.install,
+    debian/libcanberra-gtk3-module.preinst:
+    - Correct installation of Xsession.d file to not be in a directory.
+      LP: #654578
+
+ -- Michael Terry <mterry@ubuntu.com>  Thu, 09 Dec 2010 10:06:27 -0500
+
 libcanberra (0.26-1ubuntu1) natty; urgency=low
 
   * Merge from debian experimental.  Remaining changes:
