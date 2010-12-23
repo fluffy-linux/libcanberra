@@ -1,3 +1,9 @@
+libcanberra (0.26-1ubuntu4) natty; urgency=low
+
+  * Rebuild again, as armel build got behind
+
+ -- Robert Ancell <robert.ancell@canonical.com>  Thu, 23 Dec 2010 13:29:12 +1100
+
 libcanberra (0.26-1ubuntu3) natty; urgency=low
 
   * Rebuild against the latest GTK3
