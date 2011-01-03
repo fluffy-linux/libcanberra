@@ -193,6 +193,8 @@ Package: libcanberra-gtk3-0
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk3-module
+Replaces: libcanberra-gtk0 (<< 0.26-1ubuntu5)
+Breaks: libcanberra-gtk0 (<< 0.26-1ubuntu5)
 Description: Gtk+ 3.0 helper for playing widget event sounds with libcanberra
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from Gtk+ 3.0.
@@ -245,7 +247,7 @@ Description: translates Gtk3 widgets signals to event sounds
 
 Package: gnome-session-canberra
 Architecture: all
-Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
+Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk3-0 (>= 0.26-1ubuntu5)
 Recommends: libcanberra-pulse
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.

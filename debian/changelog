@@ -1,3 +1,10 @@
+libcanberra (0.26-1ubuntu5) natty; urgency=low
+
+  * Now that canberra-gtk-play links against gtk3 by default, move it from
+    libcanberra-gtk0 to libcanberra-gtk3-0 and adjust dependencies to match.
+
+ -- Michael Terry <mterry@ubuntu.com>  Mon, 03 Jan 2011 13:33:50 -0500
+
 libcanberra (0.26-1ubuntu4) natty; urgency=low
 
   * Rebuild again, as armel build got behind
