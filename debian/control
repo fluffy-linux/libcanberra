@@ -247,7 +247,7 @@ Description: translates Gtk3 widgets signals to event sounds
 
 Package: gnome-session-canberra
 Architecture: all
-Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk3-0 (>= 0.26-1ubuntu5)
+Depends: ${misc:Depends}, ${shlibs:Depends}, libcanberra-gtk0
 Recommends: libcanberra-pulse
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
