@@ -1,0 +1,57 @@
+--- libcanberra-0.26.orig/src/Makefile.am
++++ libcanberra-0.26/src/Makefile.am
+@@ -62,7 +62,7 @@
+ 	$(AM_CFLAGS) \
+ 	$(VORBIS_CFLAGS)
+ libcanberra_la_LIBADD = \
+-	$(VORBIS_LIBS)
++	$(VORBIS_LIBS) -lX11
+ libcanberra_la_LDFLAGS = \
+ 	-export-dynamic \
+ 	-version-info $(LIBCANBERRA_VERSION_INFO)
+@@ -297,8 +297,8 @@
+ libcanberra_gtk3_la_CFLAGS = \
+ 	$(GTK3_CFLAGS)
+ libcanberra_gtk3_la_LIBADD = \
+-	$(GTK3_LIBS) \
+-	libcanberra.la
++	libcanberra.la \
++	$(GTK3_LIBS) -lX11
+ libcanberra_gtk3_la_LDFLAGS = \
+ 	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
+ 
+@@ -307,9 +307,9 @@
+ libcanberra_gtk3_module_la_CFLAGS = \
+ 	$(GTK3_CFLAGS)
+ libcanberra_gtk3_module_la_LIBADD = \
+-	$(GTK3_LIBS) \
+ 	libcanberra.la \
+-	libcanberra-gtk3.la
++	libcanberra-gtk3.la \
++	$(GTK3_LIBS) -lX11
+ libcanberra_gtk3_module_la_LDFLAGS = \
+ 	-avoid-version -module -export-dynamic
+ 
+@@ -335,8 +335,8 @@
+ libcanberra_gtk_la_CFLAGS = \
+ 	$(GTK_CFLAGS)
+ libcanberra_gtk_la_LIBADD = \
+-	$(GTK_LIBS) \
+-	libcanberra.la
++	libcanberra.la \
++	$(GTK_LIBS) -lX11
+ libcanberra_gtk_la_LDFLAGS = \
+ 	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
+ 
+@@ -345,9 +345,9 @@
+ libcanberra_gtk_module_la_CFLAGS = \
+ 	$(GTK_CFLAGS)
+ libcanberra_gtk_module_la_LIBADD = \
+-	$(GTK_LIBS) \
+ 	libcanberra.la \
+-	libcanberra-gtk.la
++	libcanberra-gtk.la \
++	$(GTK_LIBS) -lX11
+ libcanberra_gtk_module_la_LDFLAGS = \
+ 	-avoid-version -module -export-dynamic
+ 

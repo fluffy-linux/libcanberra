@@ -1,9 +1,15 @@
-libcanberra (0.26-1ubuntu7) natty; urgency=low
+libcanberra (0.26-1ubuntu8) natty; urgency=low
 
   * debian/patches/01-dont-use-gtk-quit-add.patch:
     - Add patch to remove usage of deprecated gtk_quit_add function
 
  -- Rodrigo Moya <rodrigo.moya@canonical.com>  Mon, 17 Jan 2011 11:46:50 +0100
+
+libcanberra (0.26-1ubuntu7) natty; urgency=low
+
+  * Resolve unresolved symbols in shared libraries.
+
+ -- Matthias Klose <doko@ubuntu.com>  Wed, 12 Jan 2011 20:08:55 +0100
 
 libcanberra (0.26-1ubuntu6) natty; urgency=low
 
