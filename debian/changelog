@@ -1,9 +1,15 @@
 libcanberra (0.26-1ubuntu8) natty; urgency=low
 
+  * debian/control:
+    - Build-depend on dh_autoreconf, libgconf2-dev
+  * debian/patches/99-autogen.patch:
+    - Drop, use autoreconf instead
+
+  [ Rodrigo Moya ]
   * debian/patches/01-dont-use-gtk-quit-add.patch:
     - Add patch to remove usage of deprecated gtk_quit_add function
 
- -- Rodrigo Moya <rodrigo.moya@canonical.com>  Mon, 17 Jan 2011 11:46:50 +0100
+ -- Robert Ancell <robert.ancell@canonical.com>  Wed, 19 Jan 2011 12:10:17 +1100
 
 libcanberra (0.26-1ubuntu7) natty; urgency=low
 
