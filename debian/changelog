@@ -1,3 +1,10 @@
+libcanberra (0.26-1ubuntu10) natty; urgency=low
+
+  * debian/control:
+    - Use new libgtk-3-dev depends
+
+ -- Robert Ancell <robert.ancell@canonical.com>  Tue, 22 Feb 2011 16:24:56 +1100
+
 libcanberra (0.26-1ubuntu9) natty; urgency=low
 
   * debian/patches/01-dont-use-gtk-quit-add.patch:

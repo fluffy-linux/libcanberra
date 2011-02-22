@@ -12,7 +12,7 @@ Build-Depends: debhelper (>= 5),
                dpkg-dev (>= 1.14.13),
                libasound2-dev [!kfreebsd-i386 !kfreebsd-amd64 !hurd-i386],
                libvorbis-dev,
-               libgtk3.0-dev (>= 2.91.0),
+               libgtk-3-dev (>= 2.91.0),
                libgtk2.0-dev (>= 2.22),
                libgconf2-dev,
                tdb-dev (>> 1.1),
@@ -228,7 +228,7 @@ Depends: ${shlibs:Depends},
  libcanberra-gtk3-0 (= ${binary:Version}),
  libcanberra-dev (= ${binary:Version}),
  libcanberra-gtk-common-dev,
- libgtk3.0-dev
+ libgtk-3-dev
 Description: a simple abstract interface for playing event sounds
  libcanberra-gtk3 provides a few functions that simplify
  libcanberra usage from Gtk 3.0.
