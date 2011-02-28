@@ -1,3 +1,12 @@
+From 97c592864a9b3f6214fc2c7263ad3d7087d9c055 Mon Sep 17 00:00:00 2001
+From: Rodrigo Moya <rodrigo@gnome-db.org>
+Date: Mon, 28 Feb 2011 18:32:32 +0100
+Subject: [PATCH] Explicitly require x11 for GTK linking
+
+---
+ configure.ac |    4 ++--
+ 1 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/configure.ac b/configure.ac
 index 184a561..bf2062e 100644
 --- a/configure.ac
@@ -20,3 +29,6 @@ index 184a561..bf2062e 100644
          [
              HAVE_GTK3=1
              AC_DEFINE([HAVE_GTK3], 1, [Have GTK3?])
+-- 
+1.7.2.3
+
