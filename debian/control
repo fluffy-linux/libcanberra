@@ -113,6 +113,8 @@ Package: libcanberra-gtk0
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk-module
+Replaces: libcanberra-gtk3-0 (<< 0.28-0ubuntu1)
+Breaks: libcanberra-gtk3-0 (<< 0.28-0ubuntu1)
 Description: Gtk+ helper for playing widget event sounds with libcanberra
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from Gtk+.
@@ -195,8 +197,6 @@ Package: libcanberra-gtk3-0
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk3-module
-Replaces: libcanberra-gtk0 (<< 0.26-1ubuntu5)
-Breaks: libcanberra-gtk0 (<< 0.26-1ubuntu5)
 Description: Gtk+ 3.0 helper for playing widget event sounds with libcanberra
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from Gtk+ 3.0.
