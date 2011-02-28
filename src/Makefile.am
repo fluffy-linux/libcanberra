@@ -25,7 +25,9 @@ gnomeshutdowndir = $(datadir)/gnome/shutdown
 
 gnomeautostartdir = $(datadir)/gnome/autostart
 
-gdmautostartdir = $(datadir)/gdm/autostart/LoginWindow/
+gdmautostartdir = $(datadir)/gdm/autostart/LoginWindow
+
+gsdgtkmodulesdir = $(libdir)/gnome-settings-daemon-3.0/gtk-modules
 
 AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"$(plugindir)\"
 #AM_CFLAGS = $(PTHREAD_CFLAGS) -DCA_PLUGIN_PATH=\"/home/lennart/projects/libcanberra/src/.libs\"
@@ -273,9 +275,50 @@ libcanberra_null_la_LDFLAGS = \
 endif
 endif
 
+bin_PROGRAMS =
+CLEANFILES =
+
+if HAVE_UDEV
+if HAVE_ALSA
+
+bin_PROGRAMS += \
+	canberra-boot
+
+canberra_boot_SOURCES = \
+	canberra-boot.c
+
+canberra_boot_LDADD = \
+	$(UDEV_LIBS) \
+	libcanberra.la
+
+canberra_boot_CFLAGS = \
+	$(UDEV_CFLAGS)
+
+if HAVE_SYSTEMD
+
+systemdsystemunit_DATA = \
+	canberra-system-bootup.service \
+	canberra-system-shutdown.service \
+	canberra-system-shutdown-reboot.service
+
+EXTRA_DIST += \
+	canberra-system-bootup.service.in \
+	canberra-system-shutdown.service.in \
+	canberra-system-shutdown-reboot.service.in
+
+%.service: %.service.in
+	$(AM_V_GEN)sed -e 's,@bindir\@,$(bindir),g' $< > $@
+
+CLEANFILES += \
+	$(systemdsystemunit_DATA)
+
+endif
+endif
+endif
+
 if HAVE_GTK_ANY
 
-bin_PROGRAMS = \
+bin_PROGRAMS += \
 	canberra-gtk-play
 
 include_HEADERS += \
@@ -377,6 +420,9 @@ endif
 
 if HAVE_GTK_ANY
 
+dist_gsdgtkmodules_DATA = \
+	canberra-gtk-module.desktop
+
 canberra_gtk_play_SOURCES = \
 	canberra-gtk-play.c
 
@@ -394,7 +440,7 @@ gdmautostart_DATA = \
 gnomeshutdown_SCRIPTS = \
 	libcanberra-logout-sound.sh
 
-CLEANFILES = \
+CLEANFILES += \
 	libcanberra-login-sound.desktop \
 	libcanberra-ready-sound.desktop \
 	libcanberra-logout-sound.sh
