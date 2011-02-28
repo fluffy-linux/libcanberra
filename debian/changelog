@@ -1,3 +1,19 @@
+libcanberra (0.28-0ubuntu1) UNRELEASED; urgency=low
+
+  * New upstream release.
+  * debian/patches/91-resolve-symbols.patch:
+    - Upstreamed (https://bugs.freedesktop.org/show_bug.cgi?id=31454) and
+      updated patch
+  * debian/patches/01-dont-use-gtk-quit-add.patch:
+    - Removed upstream patch
+  * debian/patches/01_link_canberra_play_with_gtk2.patch:
+    - For now, compile always canberra-gtk-play with GTK2
+  * debian/libcanberra-gtk3-0.install:
+  * debian/libcanberra-gtk0.install:
+    - Move canberra-gtk-play back to libcanberra-gtk0 (LP: #718805)
+
+ -- Rodrigo Moya <rodrigo.moya@canonical.com>  Mon, 28 Feb 2011 18:40:52 +0100
+
 libcanberra (0.26-1ubuntu10) natty; urgency=low
 
   * debian/control:

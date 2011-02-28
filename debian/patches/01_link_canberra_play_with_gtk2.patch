@@ -1,0 +1,29 @@
+diff --git a/src/Makefile.am b/src/Makefile.am
+index 1036b7a..5c3b5dd 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -396,16 +396,6 @@ libcanberra_gtk_module_la_LDFLAGS = \
+ 
+ endif
+ 
+-if HAVE_GTK3
+-
+-canberra_gtk_play_LDADD = \
+-	$(GTK3_LIBS) \
+-	libcanberra.la \
+-	libcanberra-gtk3.la
+-canberra_gtk_play_CFLAGS = \
+-	$(GTK3_CFLAGS)
+-
+-else
+ if HAVE_GTK
+ 
+ canberra_gtk_play_LDADD = \
+@@ -416,7 +406,6 @@ canberra_gtk_play_CFLAGS = \
+ 	$(GTK_CFLAGS)
+ 
+ endif
+-endif
+ 
+ if HAVE_GTK_ANY
+ 
