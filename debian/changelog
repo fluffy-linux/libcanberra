@@ -1,4 +1,4 @@
-libcanberra (0.28-0ubuntu1) UNRELEASED; urgency=low
+libcanberra (0.28-0ubuntu1) natty; urgency=low
 
   [ Rodrigo Moya ]
   * New upstream release.
@@ -16,7 +16,7 @@ libcanberra (0.28-0ubuntu1) UNRELEASED; urgency=low
   [ Martin Pitt ]
   * Adjust Replaces:/Breaks: for the moving of canberra-gtk-play.
 
- -- Rodrigo Moya <rodrigo.moya@canonical.com>  Mon, 28 Feb 2011 18:40:52 +0100
+ -- Rodrigo Moya <rodrigo.moya@canonical.com>  Thu, 03 Mar 2011 17:38:19 +0100
 
 libcanberra (0.26-1ubuntu10) natty; urgency=low
 
