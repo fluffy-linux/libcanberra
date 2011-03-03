@@ -1,3 +1,3 @@
 01_link_canberra_play_with_gtk2.patch
-90-patch-theme-for-ubuntu.patch
 91-resolve-symbols.patch
+92_revert_gsettings_use.patch

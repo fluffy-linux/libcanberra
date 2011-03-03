@@ -1,3 +1,15 @@
+libcanberra (0.28-0ubuntu2) natty; urgency=low
+
+  * debian/patches/90-patch-theme-for-ubuntu.patch:
+    - dropped, that's wrong and the theme is set in the gconf-defaults
+  * debian/patches/92_revert_gsettings_use.patch: 
+    - don't use the gsettings configurations key since the version of GNOME
+      in Ubuntu still writes to gconf for those
+  * debian/series:
+    - updated
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Thu, 03 Mar 2011 18:09:50 +0100
+
 libcanberra (0.28-0ubuntu1) natty; urgency=low
 
   [ Rodrigo Moya ]
