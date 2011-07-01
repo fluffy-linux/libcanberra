@@ -1,3 +1,10 @@
+libcanberra (0.28-0ubuntu7) oneiric; urgency=low
+
+  * debian/patches/92_revert_gsettings_use.patch:
+    - Removed as oneiric's GNOME writes to gsettings
+
+ -- Michael Terry <mterry@ubuntu.com>  Fri, 01 Jul 2011 15:21:54 +0100
+
 libcanberra (0.28-0ubuntu6) oneiric; urgency=low
 
   * debian/patches/02_nodisplay_autostart.patch:

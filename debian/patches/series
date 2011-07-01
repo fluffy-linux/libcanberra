@@ -2,4 +2,3 @@
 02_nodisplay_autostart.patch
 03_onlyshowin_unity.patch
 91-resolve-symbols.patch
-92_revert_gsettings_use.patch
