@@ -1,8 +1,31 @@
+libcanberra (0.28-0ubuntu5) oneiric; urgency=low
+
+  * Actually libcanberra0 needs to depend on sound-theme-freedesktop
+    LP: #790608
+
+ -- Harald Sitter <apachelogger@ubuntu.com>  Sun, 05 Jun 2011 11:46:02 +0200
+
+libcanberra (0.28-0ubuntu4) oneiric; urgency=low
+
+  * Add sound-theme-freedesktop to comply with the sound theme spec draft
+    on freedesktop.org. Essentially the fd theme is the hicolor of sound
+    themes. Every application can install their sounds their + rely on the
+    presence of sounds in the default theme. LP: #790608
+
+ -- Harald Sitter <apachelogger@ubuntu.com>  Wed, 01 Jun 2011 15:54:07 +0200
+
+libcanberra (0.28-0ubuntu3) natty; urgency=low
+
+  * debian/control: (Re-)add libtdb-dev to Build-Depends which got removed in
+    last upload (fixes FTBFS; lp: #729535).
+
+ -- Michael Bienia <geser@ubuntu.com>  Sat, 05 Mar 2011 09:37:42 +0100
+
 libcanberra (0.28-0ubuntu2) natty; urgency=low
 
   * debian/patches/90-patch-theme-for-ubuntu.patch:
     - dropped, that's wrong and the theme is set in the gconf-defaults
-  * debian/patches/92_revert_gsettings_use.patch: 
+  * debian/patches/92_revert_gsettings_use.patch:
     - don't use the gsettings configurations key since the version of GNOME
       in Ubuntu still writes to gconf for those
   * debian/series:
@@ -415,7 +438,7 @@ libcanberra (0.11-1ubuntu2) jaunty; urgency=low
   * debian/control:
     - Let libcanberra-gtk0 conflicts/replaces libcanberra-gnome
       (<< 0.10-1) to allow a clean upgrade from Intrepid.
-      This was unintentionally dropped at the last merge. 
+      This was unintentionally dropped at the last merge.
       (LP: #302251)
 
  -- Chris Coulson <chrisccoulson@googlemail.com>  Sun, 22 Feb 2009 17:06:32 +0000

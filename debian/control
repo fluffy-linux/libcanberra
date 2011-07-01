@@ -15,6 +15,7 @@ Build-Depends: debhelper (>= 5),
                libgtk-3-dev (>= 2.91.0),
                libgtk2.0-dev (>= 2.22),
                libgconf2-dev,
+               libtdb-dev,
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
                libgstreamer0.10-dev (>= 0.10.15),
@@ -24,7 +25,7 @@ Vcs-Bzr: http://launchpad.net/~ubuntu-desktop/libcanberra/ubuntu
 
 Package: libcanberra0
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, sound-theme-freedesktop
 Suggests: libcanberra-gtk0, libcanberra-pulse
 Description: a simple abstract interface for playing event sounds
  libcanberra defines a simple abstract interface for playing event
