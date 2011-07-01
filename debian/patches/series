@@ -1,3 +1,5 @@
 01_link_canberra_play_with_gtk2.patch
+02_nodisplay_autostart.patch
+03_onlyshowin_unity.patch
 91-resolve-symbols.patch
 92_revert_gsettings_use.patch

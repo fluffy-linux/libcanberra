@@ -1,3 +1,12 @@
+libcanberra (0.28-0ubuntu6) oneiric; urgency=low
+
+  * debian/patches/02_nodisplay_autostart.patch:
+    - Don't show in "Startup Applications" (LP: #803917)
+  * debian/patches/03_onlyshowin_unity.patch:
+    - Add Unity to OnlyShowIn (LP: #803519)
+
+ -- Michael Terry <mterry@ubuntu.com>  Fri, 01 Jul 2011 15:03:38 +0100
+
 libcanberra (0.28-0ubuntu5) oneiric; urgency=low
 
   * Actually libcanberra0 needs to depend on sound-theme-freedesktop
