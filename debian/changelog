@@ -1,3 +1,10 @@
+libcanberra (0.28-0ubuntu8) UNRELEASED; urgency=low
+
+  * Move default theme setting from gconf to gsettings, as gsettings is now
+    used in oneiric
+
+ -- Luke Yelavich <themuso@ubuntu.com>  Thu, 08 Sep 2011 12:52:09 +1000
+
 libcanberra (0.28-0ubuntu7) oneiric; urgency=low
 
   * debian/patches/92_revert_gsettings_use.patch:
