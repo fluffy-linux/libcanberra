@@ -1,3 +1,16 @@
+libcanberra (0.28-0ubuntu9) UNRELEASED; urgency=low
+
+  * Use 3.0 (quilt)
+  * debian/rules: Move autoreconf before debhelper
+  * debian/patches/02_nodisplay_autostart.patch:
+    - Dropped, we shouldn't hide turning the login sound on or off
+      from users
+  * debian/patches/02_disable_login_sound.patch:
+    - Disable login sound by default since it's more disruptive than
+      helpful
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 03 Oct 2011 14:25:44 -0400
+
 libcanberra (0.28-0ubuntu8) oneiric; urgency=low
 
   * Move default theme setting from gconf to gsettings, as gsettings is now
