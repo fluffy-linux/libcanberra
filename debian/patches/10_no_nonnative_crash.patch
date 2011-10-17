@@ -1,0 +1,28 @@
+Index: libcanberra-0.28/src/canberra-gtk-module.c
+===================================================================
+--- libcanberra-0.28.orig/src/canberra-gtk-module.c	2011-02-23 02:51:00.000000000 +0100
++++ libcanberra-0.28/src/canberra-gtk-module.c	2011-09-29 21:47:25.339489051 +0200
+@@ -370,6 +370,8 @@
+ 
+         xembed = gdk_x11_get_xatom_by_name_for_display(d, "_XEMBED_INFO");
+ 
++        /* be robust against not existing XIDs (LP: #834403) */
++        gdk_error_trap_push();
+         if (XGetWindowProperty(GDK_DISPLAY_XDISPLAY(d), GDK_WINDOW_XID(w),
+                                xembed,
+                                0, 2, False, xembed, &type_return,
+@@ -378,6 +380,13 @@
+                 return FALSE;
+         }
+ 
++
++#if GTK_CHECK_VERSION(3,0,0)
++        gdk_error_trap_pop_ignored();
++#else
++        gdk_error_trap_pop();
++#endif
++
+         if (type_return == xembed && format_return == 32 && data)
+                 ret = TRUE;
+ 
+

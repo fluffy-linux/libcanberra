@@ -1,4 +1,4 @@
-libcanberra (0.28-0ubuntu9) UNRELEASED; urgency=low
+libcanberra (0.28-0ubuntu11) UNRELEASED; urgency=low
 
   * Use 3.0 (quilt)
   * debian/rules: Move autoreconf before debhelper
@@ -6,7 +6,25 @@ libcanberra (0.28-0ubuntu9) UNRELEASED; urgency=low
     - Dropped, we shouldn't hide turning the login sound on or off
       from users (LP: #840858)
 
- -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 10 Oct 2011 13:25:44 -0400
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 17 Oct 2011 12:46:34 -0400
+
+libcanberra (0.28-0ubuntu10) oneiric; urgency=low
+
+  * debian/patches/10_no_nonnative_crash.patch:
+    Make sure the patch does not make libcanberra crash when
+    linked against gtk2 (LP: #862553)
+
+ -- David Henningsson <david.henningsson@canonical.com>  Thu, 29 Sep 2011 21:49:49 +0200
+
+libcanberra (0.28-0ubuntu9) oneiric; urgency=low
+
+  * debian/patches/10_no_nonnative_crash.patch:
+    - trap BadWindow (and similar) X errors when calling
+      XGetWindowProperty() (LP: #834403). This got forwarded to
+      upstream and is commited to git already (thanks to
+      Lennart Poettering for the super quick review/merge)
+
+ -- Michael Vogt <michael.vogt@ubuntu.com>  Thu, 29 Sep 2011 14:32:31 +0200
 
 libcanberra (0.28-0ubuntu8) oneiric; urgency=low
 
