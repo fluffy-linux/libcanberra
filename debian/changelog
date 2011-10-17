@@ -1,4 +1,4 @@
-libcanberra (0.28-0ubuntu11) UNRELEASED; urgency=low
+libcanberra (0.28-0ubuntu11) oneiric-proposed; urgency=low
 
   * Use 3.0 (quilt)
   * debian/rules: Move autoreconf before debhelper
@@ -6,7 +6,7 @@ libcanberra (0.28-0ubuntu11) UNRELEASED; urgency=low
     - Dropped, we shouldn't hide turning the login sound on or off
       from users (LP: #840858)
 
- -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 17 Oct 2011 12:46:34 -0400
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 17 Oct 2011 12:49:05 -0400
 
 libcanberra (0.28-0ubuntu10) oneiric; urgency=low
 
