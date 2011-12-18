@@ -2,7 +2,7 @@
 
 include /usr/share/cdbs/1/rules/autoreconf.mk
 include /usr/share/cdbs/1/rules/debhelper.mk
-include /usr/share/cdbs/1/class/autotools.mk
+include /usr/share/cdbs/1/class/gnome.mk
 include /usr/share/cdbs/1/rules/utils.mk
 
 DEB_HOST_ARCH_OS ?= $(shell dpkg-architecture -qDEB_HOST_ARCH_OS)
@@ -36,7 +36,12 @@ endif
 
 DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/gtk-2.0/modules
 DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/gtk-3.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/libcanberra-0.26
+DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/libcanberra-0.28
 DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk3-0 += -- -c4
+
+install/libcanberra-gtk3-module::
+	cp -a src/canberra-gtk-module.desktop \
+	      debian/tmp/usr/lib/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk3-module.desktop
+	cp -a libcanberra.schemas debian/tmp/etc/gconf/schemas/libcanberra3.schemas
