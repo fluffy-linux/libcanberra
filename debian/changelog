@@ -4,6 +4,9 @@ libcanberra (0.28-3ubuntu2) UNRELEASED; urgency=low
   * libcanberra-gtk-module and libcanberra-gtk3-module need hard-coded
     versioned dependencies on the minimum versions of gtk2/gtk3 that support
     lookups in the multiarch path.
+  * Move canberra-gtk-play from libcanberra-gtk0 to gnome-session-canberra,
+    since the latter is the only package which uses it; and make
+    gnome-session-canberra Architecture: any.
 
  -- Steve Langasek <steve.langasek@ubuntu.com>  Thu, 29 Dec 2011 22:55:52 -0800
 
