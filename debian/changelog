@@ -1,3 +1,12 @@
+libcanberra (0.28-3ubuntu2) UNRELEASED; urgency=low
+
+  * Build for multiarch.
+  * libcanberra-gtk-module and libcanberra-gtk3-module need hard-coded
+    versioned dependencies on the minimum versions of gtk2/gtk3 that support
+    lookups in the multiarch path.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Thu, 29 Dec 2011 22:55:52 -0800
+
 libcanberra (0.28-3ubuntu1) precise; urgency=low
 
   * Sync with Debian. Remaining changes:

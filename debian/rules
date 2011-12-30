@@ -20,6 +20,7 @@ update-patch-series:
 	git add $(CURDIR)/debian/patches
 
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
+	--libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) \
 	--enable-pulse				\
 	--enable-gstreamer			\
 	--enable-gtk				\
@@ -34,14 +35,14 @@ else
 DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa --enable-oss
 endif
 
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/gtk-2.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/gtk-3.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/libcanberra-0.28
+DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-2.0/modules
+DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules
+DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.28
 DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk3-0 += -- -c4
 
 install/libcanberra-gtk3-module::
 	cp -a src/canberra-gtk-module.desktop \
-	      debian/tmp/usr/lib/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk3-module.desktop
+	      debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk3-module.desktop
 	cp -a libcanberra.schemas debian/tmp/etc/gconf/schemas/libcanberra3.schemas

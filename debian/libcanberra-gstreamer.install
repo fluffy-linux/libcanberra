@@ -1,1 +1,1 @@
-debian/tmp/usr/lib/libcanberra-*/libcanberra-gstreamer.so
+debian/tmp/usr/lib/*/libcanberra-*/libcanberra-gstreamer.so
