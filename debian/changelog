@@ -1,4 +1,4 @@
-libcanberra (0.28-3ubuntu2) UNRELEASED; urgency=low
+libcanberra (0.28-3ubuntu2) precise; urgency=low
 
   * Build for multiarch.
   * libcanberra-gtk-module and libcanberra-gtk3-module need hard-coded
@@ -8,7 +8,7 @@ libcanberra (0.28-3ubuntu2) UNRELEASED; urgency=low
     since the latter is the only package which uses it; and make
     gnome-session-canberra Architecture: any.
 
- -- Steve Langasek <steve.langasek@ubuntu.com>  Thu, 29 Dec 2011 22:55:52 -0800
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Fri, 30 Dec 2011 07:48:08 +0000
 
 libcanberra (0.28-3ubuntu1) precise; urgency=low
 
