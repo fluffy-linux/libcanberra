@@ -1,3 +1,10 @@
+libcanberra (0.28-3ubuntu3) UNRELEASED; urgency=low
+
+  * debian/patches/11_link-against-x11.patch:
+    Link against libx11-dev, needed to build gnome-games from trunk
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Sun, 01 Feb 2012 05:50:49 -0500
+
 libcanberra (0.28-3ubuntu2) precise; urgency=low
 
   * Build for multiarch.
