@@ -1,0 +1,15 @@
+Description: Fix FTBFS with binutils-gold
+Author: Bart Martens <bartm@debian.org>
+Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
+
+--- ../orig/libcanberra-0.28/src/Makefile.in	2011-06-07 05:02:18.000000000 +0200
++++ ./src/Makefile.in	2011-10-09 09:30:09.000000000 +0200
+@@ -510,7 +510,7 @@
+ GST_CFLAGS = @GST_CFLAGS@
+ GST_LIBS = @GST_LIBS@
+ GTK3_CFLAGS = @GTK3_CFLAGS@
+-GTK3_LIBS = @GTK3_LIBS@
++GTK3_LIBS = @GTK3_LIBS@ -lX11
+ GTK3_MODULES_DIR = @GTK3_MODULES_DIR@
+ GTKDOC_CHECK = @GTKDOC_CHECK@
+ GTKDOC_MKPDF = @GTKDOC_MKPDF@
