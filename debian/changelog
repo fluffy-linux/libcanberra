@@ -1,6 +1,6 @@
-libcanberra (0.28-4) UNRELEASED; urgency=low
+libcanberra (0.28-4) unstable; urgency=low
 
-  * Build for multiarch.
+  * Build for multiarch. Thanks to Steve Langasek (Closes: #653678)
   * libcanberra-gtk-module and libcanberra-gtk3-module need hard-coded
     versioned dependencies on the minimum versions of gtk2/gtk3 that support
     lookups in the multiarch path.
@@ -10,7 +10,7 @@ libcanberra (0.28-4) UNRELEASED; urgency=low
   * Put under the GNOME team maintenance with Marc-Andre approval
   * debian/control.in: Bump Standards-Version to 3.9.3 (no further changes)
 
- -- Laurent Bigonville <bigon@debian.org>  Tue, 03 Apr 2012 17:46:44 +0200
+ -- Laurent Bigonville <bigon@debian.org>  Tue, 03 Apr 2012 18:08:26 +0200
 
 libcanberra (0.28-3) unstable; urgency=low
 
