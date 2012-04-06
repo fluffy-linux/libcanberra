@@ -1,7 +1,8 @@
 libcanberra (0.28-3ubuntu3) UNRELEASED; urgency=low
 
-  * debian/patches/11_link-against-x11.patch:
-    Link against libx11-dev, needed to build gnome-games from trunk
+  * debian/patches/04_nodisplay_autostart.patch:
+    - Re-add Oneiric patch to hide from "Startup Applications" now
+      that the login sound is disabled by default anyway (LP: #803917)
 
  -- Jeremy Bicha <jbicha@ubuntu.com>  Sun, 01 Feb 2012 05:50:49 -0500
 

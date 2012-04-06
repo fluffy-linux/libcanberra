@@ -1,5 +1,6 @@
 undefined_reference.diff
 02_disable_login_sound.patch
 03_onlyshowin_unity.patch
+04_nodisplay_autostart.patch
 10_no_nonnative_crash.patch
 11_link-against-x11.patch
