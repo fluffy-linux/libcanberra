@@ -1,6 +1,8 @@
---- ../orig/libcanberra-0.28/src/Makefile.in	2011-06-07 05:02:18.000000000 +0200
-+++ ./src/Makefile.in	2011-10-09 09:30:09.000000000 +0200
-@@ -510,7 +510,7 @@
+Index: libcanberra-0.29/src/Makefile.in
+===================================================================
+--- libcanberra-0.29.orig/src/Makefile.in	2012-05-15 22:38:54.000000000 +1200
++++ libcanberra-0.29/src/Makefile.in	2012-05-24 16:13:46.856460268 +1200
+@@ -514,7 +514,7 @@
  GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTK3_CFLAGS = @GTK3_CFLAGS@
@@ -8,4 +10,4 @@
 +GTK3_LIBS = @GTK3_LIBS@ -lX11
  GTK3_MODULES_DIR = @GTK3_MODULES_DIR@
  GTKDOC_CHECK = @GTKDOC_CHECK@
- GTKDOC_MKPDF = @GTKDOC_MKPDF@
+ GTKDOC_DEPS_CFLAGS = @GTKDOC_DEPS_CFLAGS@

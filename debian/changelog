@@ -1,3 +1,18 @@
+libcanberra (0.29-0ubuntu1) quantal; urgency=low
+
+  * New upstream release.
+  * debian/control:
+    - Use standards version 3.9.3
+    - Drop build-depends on libgconf2-dev
+  * debian/libcanberra-gtk-module.install:
+  * debian/libcanberra-gtk3-module.install:
+  * debian/rules:
+    - No longer install GConf schemas
+  * debian/watch:
+    - Releases are now in .xz format
+
+ -- Robert Ancell <robert.ancell@canonical.com>  Thu, 24 May 2012 16:15:52 +1200
+
 libcanberra (0.28-3ubuntu3) precise; urgency=low
 
   * debian/patches/04_nodisplay_autostart.patch:
