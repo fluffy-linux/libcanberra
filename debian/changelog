@@ -1,3 +1,10 @@
+libcanberra (0.29-0ubuntu2) quantal; urgency=low
+
+  * debian/gnome-session-canberra.gsettings-override:
+    - Dropped, override moved to ubuntu-default-settings
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Tue, 11 Sep 2012 21:16:21 -0400
+
 libcanberra (0.29-0ubuntu1) quantal; urgency=low
 
   * New upstream release.
@@ -18,6 +25,9 @@ libcanberra (0.28-3ubuntu3) precise; urgency=low
   * debian/patches/04_nodisplay_autostart.patch:
     - Re-add Oneiric patch to hide from "Startup Applications" now
       that the login sound is disabled by default anyway (LP: #803917)
+  * debian/patches/11_link-against-x11.patch:
+    - Add missing link for libx11 (needed to build gnome-games
+      from trunk)
 
  -- Jeremy Bicha <jbicha@ubuntu.com>  Thu, 05 Apr 2012 21:47:41 -0400
 
