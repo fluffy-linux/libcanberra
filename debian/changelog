@@ -1,4 +1,4 @@
-libcanberra (0.28-5) UNRELEASED; urgency=low
+libcanberra (0.28-5) unstable; urgency=low
 
   * debian/watch: Switch to .xz tarballs
   * Move canberra-gtk-play manpage from libcanberra-gtk0 to
@@ -11,7 +11,7 @@ libcanberra (0.28-5) UNRELEASED; urgency=low
   * debian/patches/undefined_reference.diff: Also link the GTK2 flavour
     against libX11 and the modules against libgmodule-2.0
 
- -- Laurent Bigonville <bigon@debian.org>  Sun, 23 Sep 2012 01:34:30 +0200
+ -- Laurent Bigonville <bigon@debian.org>  Sun, 23 Sep 2012 01:38:26 +0200
 
 libcanberra (0.28-4) unstable; urgency=low
 
