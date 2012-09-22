@@ -8,10 +8,10 @@ libcanberra (0.28-5) UNRELEASED; urgency=low
     was maintained in git.
   * Call dh_autoreconf during build to update m4/libtool.m4 and prevent
     hurd-i386 to be built with rpath (Closes: #677343)
-  * debian/patches/undefined_reference.diff: Also link the GTK3 flavour
-    against libX11 too
+  * debian/patches/undefined_reference.diff: Also link the GTK2 flavour
+    against libX11 and the modules against libgmodule-2.0
 
- -- Laurent Bigonville <bigon@debian.org>  Sun, 23 Sep 2012 00:52:58 +0200
+ -- Laurent Bigonville <bigon@debian.org>  Sun, 23 Sep 2012 01:34:30 +0200
 
 libcanberra (0.28-4) unstable; urgency=low
 
