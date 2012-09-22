@@ -12,7 +12,16 @@ Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
  	libcanberra.la
  libcanberra_gtk3_la_LDFLAGS = \
  	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
-@@ -379,6 +380,7 @@ libcanberra_gtk_la_CFLAGS = \
+@@ -351,6 +352,8 @@ libcanberra_gtk3_module_la_CFLAGS = \
+ 	$(GTK3_CFLAGS)
+ libcanberra_gtk3_module_la_LIBADD = \
+ 	$(GTK3_LIBS) \
++	-lX11 \
++	-lgmodule-2.0 \
+ 	libcanberra.la \
+ 	libcanberra-gtk3.la
+ libcanberra_gtk3_module_la_LDFLAGS = \
+@@ -379,6 +382,7 @@ libcanberra_gtk_la_CFLAGS = \
  	$(GTK_CFLAGS)
  libcanberra_gtk_la_LIBADD = \
  	$(GTK_LIBS) \
@@ -20,3 +29,12 @@ Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
  	libcanberra.la
  libcanberra_gtk_la_LDFLAGS = \
  	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
+@@ -389,6 +393,8 @@ libcanberra_gtk_module_la_CFLAGS = \
+ 	$(GTK_CFLAGS)
+ libcanberra_gtk_module_la_LIBADD = \
+ 	$(GTK_LIBS) \
++	-lX11 \
++	-lgmodule-2.0 \
+ 	libcanberra.la \
+ 	libcanberra-gtk.la
+ libcanberra_gtk_module_la_LDFLAGS = \
