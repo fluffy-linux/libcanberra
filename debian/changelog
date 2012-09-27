@@ -1,3 +1,15 @@
+libcanberra (0.30-0ubuntu1) UNRELEASED; urgency=low
+
+  * New upstream release (LP: #1057285)
+  * debian/control:
+    - Add build-depends on libglib2.0-dev, libx11-dev
+    - Replace build-depends on libgstreamer0.10-dev with libgstreamer1.0-dev
+    - GTK+ -dev packages depend on libx11-dev
+  * debian/patches/11_link-against-x11.patch:
+    - Applied upstream
+
+ -- Robert Ancell <robert.ancell@canonical.com>  Thu, 27 Sep 2012 16:40:04 +1200
+
 libcanberra (0.29-0ubuntu2) quantal; urgency=low
 
   * debian/gnome-session-canberra.gsettings-override:

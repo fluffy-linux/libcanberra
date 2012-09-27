@@ -1,8 +1,8 @@
-Index: libcanberra-0.29/src/Makefile.in
+Index: libcanberra-0.30/src/Makefile.in
 ===================================================================
---- libcanberra-0.29.orig/src/Makefile.in	2012-05-15 22:38:54.000000000 +1200
-+++ libcanberra-0.29/src/Makefile.in	2012-05-24 16:13:46.856460268 +1200
-@@ -514,7 +514,7 @@
+--- libcanberra-0.30.orig/src/Makefile.in	2012-09-25 12:27:23.000000000 +1200
++++ libcanberra-0.30/src/Makefile.in	2012-09-27 16:34:46.877801368 +1200
+@@ -545,7 +545,7 @@
  GST_CFLAGS = @GST_CFLAGS@
  GST_LIBS = @GST_LIBS@
  GTK3_CFLAGS = @GTK3_CFLAGS@
