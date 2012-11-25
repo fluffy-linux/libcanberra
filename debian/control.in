@@ -153,6 +153,8 @@ Section: libdevel
 Architecture: all
 Multi-Arch: foreign
 Depends: ${shlibs:Depends}, ${misc:Depends}
+Breaks: libcanberra-gtk-dev (<< 0.26)
+Replaces: libcanberra-gtk-dev (<< 0.26)
 Description: simple abstract interface for playing event sounds
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from GTK+.
