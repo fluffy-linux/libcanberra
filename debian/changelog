@@ -1,9 +1,9 @@
-libcanberra (0.28-6) UNRELEASED; urgency=low
+libcanberra (0.28-6) unstable; urgency=low
 
   * libcanberra-gtk-common-dev breaks/replaces libcanberra-gtk-dev << 
     0.26. Closes: #694283.
 
- -- Josselin Mouette <joss@debian.org>  Sun, 25 Nov 2012 22:36:08 +0100
+ -- Josselin Mouette <joss@debian.org>  Mon, 26 Nov 2012 16:07:47 +0100
 
 libcanberra (0.28-5) unstable; urgency=low
 
