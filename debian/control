@@ -19,8 +19,7 @@ Build-Depends: debhelper (>= 8.1.3~),
                libtdb-dev (>> 1.1),
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
-               libgstreamer1.0-dev (>= 0.10.15),
-               quilt
+               libgstreamer1.0-dev,
 Standards-Version: 3.9.3
 Vcs-Bzr: http://launchpad.net/~ubuntu-desktop/libcanberra/ubuntu
 Homepage: http://0pointer.de/lennart/projects/libcanberra/
