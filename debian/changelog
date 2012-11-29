@@ -1,4 +1,4 @@
-libcanberra (0.30-0ubuntu1) UNRELEASED; urgency=low
+libcanberra (0.30-0ubuntu1) raring; urgency=low
 
   [ Robert Ancell ]
   * New upstream release (LP: #1057285)
@@ -13,7 +13,7 @@ libcanberra (0.30-0ubuntu1) UNRELEASED; urgency=low
   * Remove unnecessary BD on quilt
   * Remove old 0.10 versioned restriction on gstreamer BD
 
- -- Iain Lane <iain.lane@canonical.com>  Tue, 13 Nov 2012 12:35:58 +0000
+ -- Iain Lane <iain.lane@canonical.com>  Thu, 29 Nov 2012 15:47:12 +0000
 
 libcanberra (0.29-0ubuntu2) quantal; urgency=low
 
