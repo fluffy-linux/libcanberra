@@ -1,3 +1,10 @@
+libcanberra (0.30-0ubuntu2) raring; urgency=low
+
+  * debian/patches/10_no_nonnative_crash.patch:
+    - applied upstream since version 0.29 (LP: #1075928)
+
+ -- Andrey Bondarenko <abondarenko@users.sourceforge.net>  Tue, 26 Mar 2013 07:27:38 +0600
+
 libcanberra (0.30-0ubuntu1) raring; urgency=low
 
   [ Robert Ancell ]
