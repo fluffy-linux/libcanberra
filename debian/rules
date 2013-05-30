@@ -31,7 +31,7 @@ endif
 
 DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-2.0/modules
 DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.28
+DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30
 DEB_DH_MAKESHLIBS_ARGS_libcanberra0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk0 += -- -c4
 DEB_DH_MAKESHLIBS_ARGS_libcanberra-gtk3-0 += -- -c4
