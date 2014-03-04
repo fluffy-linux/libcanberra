@@ -1,3 +1,10 @@
+libcanberra (0.30-0ubuntu3) trusty; urgency=medium
+
+  * Ship canberra-gtk-module.desktop in a location that unity-settings-daemon
+    can use as well.
+
+ -- Luke Yelavich <themuso@ubuntu.com>  Tue, 04 Mar 2014 13:42:18 +1100
+
 libcanberra (0.30-0ubuntu2) raring; urgency=low
 
   * debian/patches/10_no_nonnative_crash.patch:
