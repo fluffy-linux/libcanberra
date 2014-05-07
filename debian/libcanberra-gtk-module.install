@@ -1,3 +1,2 @@
 debian/tmp/usr/lib/*/gtk-2.0/modules/libcanberra-gtk-module.so
 debian/tmp/usr/lib/*/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk-module.desktop usr/lib/gnome-settings-daemon-3.0/gtk-modules
-debian/tmp/usr/lib/*/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk-module.desktop usr/lib/unity-settings-daemon-1.0/gtk-modules
