@@ -1,4 +1,4 @@
-libcanberra (0.30-2ubuntu1) UNRELEASED; urgency=low
+libcanberra (0.30-2ubuntu1) utopic; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:
     - Add Vcs-Bzr field
@@ -12,7 +12,7 @@ libcanberra (0.30-2ubuntu1) UNRELEASED; urgency=low
     - Hide from startup applications
     - gnome-session-canberra recommends libcanberra-pulse
 
- -- Luke Yelavich <themuso@ubuntu.com>  Wed, 07 May 2014 13:12:32 +1000
+ -- Luke Yelavich <themuso@ubuntu.com>  Wed, 07 May 2014 14:51:25 +1000
 
 libcanberra (0.30-2) unstable; urgency=low
 
