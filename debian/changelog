@@ -1,3 +1,12 @@
+libcanberra (0.30-3) UNRELEASED; urgency=medium
+
+  * debian/libcanberra0.symbols,
+    debian/libcanberra0.symbols.hurd-i386:
+    + Drop hurd-i386 symbols file, instead use arch tags to mark a couple of
+      symbols as not available on hurd.
+
+ -- Emilio Pozuelo Monfort <pochu@debian.org>  Sat, 06 Sep 2014 14:47:40 +0200
+
 libcanberra (0.30-2.1) unstable; urgency=medium
 
   [ Samuel Thibault ]
