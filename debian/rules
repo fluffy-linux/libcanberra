@@ -13,13 +13,17 @@ common-install-arch::
 
 common-binary-post-install-arch:: list-missing
 
+ifneq ($(DEB_HOST_ARCH_OS), hurd)
+ENABLE_TDB=--enable-tdb
+endif
+
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) \
 	--enable-pulse				\
 	--enable-gstreamer			\
 	--enable-gtk				\
 	--enable-gtk-doc 			\
-	--enable-tdb 				\
+	$(ENABLE_TDB) 				\
 	--with-builtin=dso
 
 # Linux-specific flags:
