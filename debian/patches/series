@@ -2,3 +2,4 @@ undefined_reference.diff
 02_disable_login_sound.patch
 03_onlyshowin_unity.patch
 04_nodisplay_autostart.patch
+05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch

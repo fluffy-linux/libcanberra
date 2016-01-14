@@ -1,3 +1,40 @@
+libcanberra (0.30-2.1ubuntu1) xenial; urgency=low
+
+  * Merge from Debian unstable.  Remaining changes:
+    - Add Vcs-Bzr field
+    - libcanberra0 depends on sound-theme-freedesktop
+    - Build-depend on libx11-dev, and add libx11-dev to depends for
+      libcanberra-gtk-dev and libcanberra-gtk3-dev
+    - Build depend on libglib2.0-dev
+    - Add support for unity-settings-daemon
+    - Disable login sound by default
+    - Show in Unity as well as GNOME
+    - Hide from startup applications
+    - gnome-session-canberra recommends libcanberra-pulse
+    - debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
+      Import patch from upstream, to fix crashes on non X11 Gdk backends
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Wed, 13 Jan 2016 18:16:59 -0800
+
+libcanberra (0.30-2.1) unstable; urgency=medium
+
+  [ Samuel Thibault ]
+  * Non-maintainer upload.
+
+  [ Jelmer Vernooij ]
+  * Remove build-dependency on libtdb-dev on the Hurd, as tdb depends on
+    byte range locking which is not available on the Hurd. Closes: #190367.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 31 Aug 2014 22:17:15 +0200
+
+libcanberra (0.30-2ubuntu2) vivid; urgency=medium
+
+  * debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
+    - Import patch from upstream, to fix crashes on non X11 Gdk backends
+     (lp: #1401622)
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 11 Dec 2014 18:53:30 +0100
+
 libcanberra (0.30-2ubuntu1) utopic; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:
