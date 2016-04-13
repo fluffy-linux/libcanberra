@@ -8,7 +8,7 @@ libcanberra (0.30-3) UNRELEASED; urgency=medium
 
   [ Laurent Bigonville ]
   * debian/patches/gtk_dont_assume_x11.patch: Don't assume all GdkDisplays are
-    GdkX11Displays, this patch should fix crashes when running wayland.
+    GdkX11Displays, fixing crashes when running Wayland. (Closes: #820944)
   * debian/control, debian/compat: Bump debhelper compatibility to 9
   * debian/control: Bump Standards-Version to 3.9.7 (no furter changes)
   * Drop -dbg package and rely on automatically built -dbgsym ones
