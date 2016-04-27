@@ -1,3 +1,43 @@
+libcanberra (0.30-3ubuntu1) yakkety; urgency=low
+
+  * Merge from Debian unstable.  Remaining changes:
+    - Add Vcs-Bzr field
+    - libcanberra0 depends on sound-theme-freedesktop
+    - Build-depend on libx11-dev, and add libx11-dev to depends for
+      libcanberra-gtk-dev and libcanberra-gtk3-dev
+    - Build depend on libglib2.0-dev
+    - Add support for unity-settings-daemon
+    - Disable login sound by default
+    - Show in Unity as well as GNOME
+    - Hide from startup applications
+    - gnome-session-canberra recommends libcanberra-pulse
+  * Dropped changes, included in Debian:
+    - debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
+      Import patch from upstream, to fix crashes on non X11 Gdk backends
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 26 Apr 2016 19:12:15 -0700
+
+libcanberra (0.30-3) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Emilio Pozuelo Monfort ]
+  * debian/libcanberra0.symbols,
+    debian/libcanberra0.symbols.hurd-i386:
+    + Drop hurd-i386 symbols file, instead use arch tags to mark a couple of
+      symbols as not available on hurd.
+
+  [ Laurent Bigonville ]
+  * debian/patches/gtk_dont_assume_x11.patch: Don't assume all GdkDisplays are
+    GdkX11Displays, fixing crashes when running Wayland. (Closes: #820944)
+  * debian/control, debian/compat: Bump debhelper compatibility to 9
+  * debian/control: Bump Standards-Version to 3.9.7 (no furter changes)
+  * Drop -dbg package and rely on automatically built -dbgsym ones
+  * debian/rules: Pass --as-needed to the linked and to dh_autoreconf to
+    reduce the number of runtime dependencies
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 13 Apr 2016 22:36:46 +0100
+
 libcanberra (0.30-2.1ubuntu1) xenial; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:
