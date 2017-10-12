@@ -1,3 +1,11 @@
+libcanberra (0.30-4) UNRELEASED; urgency=medium
+
+  [ Jeremy Bicha ]
+  * d/watch: Use format version 4
+  * d/watch: Use @PACKAGE@ and @ANY_VERSION@ tokens
+
+ -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2017 01:04:41 +0100
+
 libcanberra (0.30-3) unstable; urgency=medium
 
   * Team upload.
