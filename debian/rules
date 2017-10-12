@@ -24,6 +24,8 @@ ifneq ($(DEB_HOST_ARCH_OS), hurd)
 ENABLE_TDB=--enable-tdb
 endif
 
+DEB_DH_AUTORECONF_ARGS = debian/autogen.sh
+
 DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) \
 	--enable-pulse				\
