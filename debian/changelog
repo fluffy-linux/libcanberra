@@ -6,6 +6,7 @@ libcanberra (0.30-4) UNRELEASED; urgency=medium
 
   [ Simon McVittie ]
   * Run gtkdocize to update build system (Closes: #876596)
+  * Set Rules-Requires-Root: no
 
  -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2017 01:04:41 +0100
 
