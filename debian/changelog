@@ -1,4 +1,6 @@
-libcanberra (0.30-4) UNRELEASED; urgency=medium
+libcanberra (0.30-4) unstable; urgency=medium
+
+  * Team upload
 
   [ Jeremy Bicha ]
   * d/watch: Use format version 4
@@ -14,7 +16,7 @@ libcanberra (0.30-4) UNRELEASED; urgency=medium
   * Give all packages distinct short descriptions
   * Enable PIE hardening
 
- -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2017 01:04:41 +0100
+ -- Simon McVittie <smcv@debian.org>  Mon, 30 Oct 2017 09:44:55 +0000
 
 libcanberra (0.30-3) unstable; urgency=medium
 
