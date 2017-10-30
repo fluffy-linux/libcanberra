@@ -44,7 +44,7 @@ Multi-Arch: same
 Depends: ${shlibs:Depends},
 	 ${misc:Depends},
 	 libcanberra0 (= ${binary:Version})
-Description: simple abstract interface for playing event sounds
+Description: simple interface for playing event sounds (development files)
  libcanberra defines a simple abstract interface for playing event
  sounds.
  .
@@ -97,7 +97,7 @@ Multi-Arch: foreign
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Breaks: libcanberra-gtk-dev (<< 0.26)
 Replaces: libcanberra-gtk-dev (<< 0.26)
-Description: simple abstract interface for playing event sounds
+Description: simple interface for playing event sounds (GTK+ shared development files)
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from GTK+.
  .
@@ -118,7 +118,7 @@ Depends: ${shlibs:Depends},
    libcanberra-dev (= ${binary:Version}),
    libgtk2.0-dev (>= 2.20),
    libcanberra-gtk-common-dev
-Description: simple abstract interface for playing event sounds
+Description: simple interface for playing event sounds (GTK+ 2 development files)
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from GTK+.
  .
@@ -161,7 +161,7 @@ Depends: ${shlibs:Depends},
  libcanberra-dev (= ${binary:Version}),
  libcanberra-gtk-common-dev,
  libgtk-3-dev
-Description: simple abstract interface for playing event sounds
+Description: simple interface for playing event sounds (GTK+ 3 development files)
  libcanberra-gtk3 provides a few functions that simplify
  libcanberra usage from GTK+ 3.0.
  .

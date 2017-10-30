@@ -11,6 +11,7 @@ libcanberra (0.30-4) UNRELEASED; urgency=medium
   * Move to debhelper compat level 10
     - Don't use dh-autoreconf explicitly, it is now the default
   * Standards-Version: 4.1.1 (no further changes required)
+  * Give all packages distinct short descriptions
 
  -- Simon McVittie <smcv@debian.org>  Thu, 12 Oct 2017 01:04:41 +0100
 
