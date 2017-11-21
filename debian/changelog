@@ -1,3 +1,41 @@
+libcanberra (0.30-4ubuntu1) bionic; urgency=low
+
+  * Merge from Debian unstable.  Remaining changes:
+    - Add Vcs-Bzr field
+    - libcanberra0 depends on sound-theme-freedesktop
+    - Build depend on libglib2.0-dev
+    - Add support for unity-settings-daemon
+    - Disable login sound by default
+    - Show in Unity as well as GNOME
+    - Hide from startup applications
+    - gnome-session-canberra recommends libcanberra-pulse
+  * Dropped changes, no longer needed:
+    - Build-depend on libx11-dev, and add libx11-dev to depends for
+      libcanberra-gtk-dev and libcanberra-gtk3-dev: libx11-dev is
+      consistently pulled in via gtk.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 21 Nov 2017 09:30:01 -0800
+
+libcanberra (0.30-4) unstable; urgency=medium
+
+  * Team upload
+
+  [ Jeremy Bicha ]
+  * d/watch: Use format version 4
+  * d/watch: Use @PACKAGE@ and @ANY_VERSION@ tokens
+
+  [ Simon McVittie ]
+  * Run gtkdocize to update build system (Closes: #876596)
+  * Set Rules-Requires-Root: no
+  * Switch from cdbs to dh
+  * Move to debhelper compat level 10
+    - Don't use dh-autoreconf explicitly, it is now the default
+  * Standards-Version: 4.1.1 (no further changes required)
+  * Give all packages distinct short descriptions
+  * Enable PIE hardening
+
+ -- Simon McVittie <smcv@debian.org>  Mon, 30 Oct 2017 09:44:55 +0000
+
 libcanberra (0.30-3ubuntu1) yakkety; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:
