@@ -1,3 +1,10 @@
+libcanberra (0.30-5) UNRELEASED; urgency=medium
+
+  * gnome-session-canberra: Drop wrong manual dependency on libcanbera-gtk0
+    It already depends on the correct libcanberra-gtk3-0
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sat, 02 Dec 2017 01:13:21 -0500
+
 libcanberra (0.30-4) unstable; urgency=medium
 
   * Team upload
