@@ -1,20 +1,30 @@
-libcanberra (0.30-4ubuntu1) bionic; urgency=low
+libcanberra (0.30-5ubuntu1) UNRELEASED; urgency=medium
 
-  * Merge from Debian unstable.  Remaining changes:
+  * Sync with Debian. Remaining changes:
     - Add Vcs-Bzr field
-    - libcanberra0 depends on sound-theme-freedesktop
-    - Build depend on libglib2.0-dev
-    - Add support for unity-settings-daemon
     - Disable login sound by default
-    - Show in Unity as well as GNOME
-    - Hide from startup applications
+    - Hide login sound from startup applications
+  * Dropped changes:
     - gnome-session-canberra recommends libcanberra-pulse
-  * Dropped changes, no longer needed:
-    - Build-depend on libx11-dev, and add libx11-dev to depends for
-      libcanberra-gtk-dev and libcanberra-gtk3-dev: libx11-dev is
-      consistently pulled in via gtk.
+      (gnome-session-canberra seems to work without it and libcanberra-pulse
+      is already pulled in by by other dependencies for most users)
+    - Build depend on libglib2.0-dev (already pulled in implicitly)
 
- -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 21 Nov 2017 09:30:01 -0800
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Sun, 03 Dec 2017 17:35:44 -0500
+
+libcanberra (0.30-5) unstable; urgency=medium
+
+  * gnome-session-canberra: Drop wrong manual dependency on libcanbera-gtk0
+    It already depends on the correct libcanberra-gtk3-0
+  * debian/control.in:
+    - Drop obsolete Build-Depends on dpkg-dev >= 1.14.13 satisfied in Wheezy
+    - Also drop obsolete Pre-Depends added for multiarch support
+    - Have libcanberra0 depend on sound-theme-freedesktop since it is required
+      by the freedesktop.org draft Sound Theme specification (LP: #790608)
+  * Install GTK+ 3 module for unity-settings-daemon too
+  * Add 03_onlyshowin_unity.patch: Play login sound in Unity too (if enabled)
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sun, 03 Dec 2017 16:50:26 -0500
 
 libcanberra (0.30-4) unstable; urgency=medium
 
@@ -35,25 +45,6 @@ libcanberra (0.30-4) unstable; urgency=medium
   * Enable PIE hardening
 
  -- Simon McVittie <smcv@debian.org>  Mon, 30 Oct 2017 09:44:55 +0000
-
-libcanberra (0.30-3ubuntu1) yakkety; urgency=low
-
-  * Merge from Debian unstable.  Remaining changes:
-    - Add Vcs-Bzr field
-    - libcanberra0 depends on sound-theme-freedesktop
-    - Build-depend on libx11-dev, and add libx11-dev to depends for
-      libcanberra-gtk-dev and libcanberra-gtk3-dev
-    - Build depend on libglib2.0-dev
-    - Add support for unity-settings-daemon
-    - Disable login sound by default
-    - Show in Unity as well as GNOME
-    - Hide from startup applications
-    - gnome-session-canberra recommends libcanberra-pulse
-  * Dropped changes, included in Debian:
-    - debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
-      Import patch from upstream, to fix crashes on non X11 Gdk backends
-
- -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 26 Apr 2016 19:12:15 -0700
 
 libcanberra (0.30-3) unstable; urgency=medium
 
@@ -76,24 +67,6 @@ libcanberra (0.30-3) unstable; urgency=medium
 
  -- Simon McVittie <smcv@debian.org>  Wed, 13 Apr 2016 22:36:46 +0100
 
-libcanberra (0.30-2.1ubuntu1) xenial; urgency=low
-
-  * Merge from Debian unstable.  Remaining changes:
-    - Add Vcs-Bzr field
-    - libcanberra0 depends on sound-theme-freedesktop
-    - Build-depend on libx11-dev, and add libx11-dev to depends for
-      libcanberra-gtk-dev and libcanberra-gtk3-dev
-    - Build depend on libglib2.0-dev
-    - Add support for unity-settings-daemon
-    - Disable login sound by default
-    - Show in Unity as well as GNOME
-    - Hide from startup applications
-    - gnome-session-canberra recommends libcanberra-pulse
-    - debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
-      Import patch from upstream, to fix crashes on non X11 Gdk backends
-
- -- Steve Langasek <steve.langasek@ubuntu.com>  Wed, 13 Jan 2016 18:16:59 -0800
-
 libcanberra (0.30-2.1) unstable; urgency=medium
 
   [ Samuel Thibault ]
@@ -104,30 +77,6 @@ libcanberra (0.30-2.1) unstable; urgency=medium
     byte range locking which is not available on the Hurd. Closes: #190367.
 
  -- Samuel Thibault <sthibault@debian.org>  Sun, 31 Aug 2014 22:17:15 +0200
-
-libcanberra (0.30-2ubuntu2) vivid; urgency=medium
-
-  * debian/patches/05_gtk_dont_assume_all_gdkdisplays_are_gdkx11displays.patch:
-    - Import patch from upstream, to fix crashes on non X11 Gdk backends
-     (lp: #1401622)
-
- -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 11 Dec 2014 18:53:30 +0100
-
-libcanberra (0.30-2ubuntu1) utopic; urgency=low
-
-  * Merge from Debian unstable.  Remaining changes:
-    - Add Vcs-Bzr field
-    - libcanberra0 depends on sound-theme-freedesktop
-    - Build-depend on libx11-dev, and add libx11-dev to depends for
-      libcanberra-gtk-dev and libcanberra-gtk3-dev
-    - Build depend on libglib2.0-dev
-    - Add support for unity-settings-daemon
-    - Disable login sound by default
-    - Show in Unity as well as GNOME
-    - Hide from startup applications
-    - gnome-session-canberra recommends libcanberra-pulse
-
- -- Luke Yelavich <themuso@ubuntu.com>  Wed, 07 May 2014 14:51:25 +1000
 
 libcanberra (0.30-2) unstable; urgency=low
 
@@ -147,62 +96,9 @@ libcanberra (0.30-1) experimental; urgency=low
 
  -- Sjoerd Simons <sjoerd@debian.org>  Sun, 24 Mar 2013 10:35:17 +0100
 
-libcanberra (0.30-0ubuntu3) trusty; urgency=medium
-
-  * Ship canberra-gtk-module.desktop in a location that unity-settings-daemon
-    can use as well.
-
- -- Luke Yelavich <themuso@ubuntu.com>  Tue, 04 Mar 2014 13:42:18 +1100
-
-libcanberra (0.30-0ubuntu2) raring; urgency=low
-
-  * debian/patches/10_no_nonnative_crash.patch:
-    - applied upstream since version 0.29 (LP: #1075928)
-
- -- Andrey Bondarenko <abondarenko@users.sourceforge.net>  Tue, 26 Mar 2013 07:27:38 +0600
-
-libcanberra (0.30-0ubuntu1) raring; urgency=low
-
-  [ Robert Ancell ]
-  * New upstream release (LP: #1057285)
-  * debian/control:
-    - Add build-depends on libglib2.0-dev, libx11-dev
-    - Replace build-depends on libgstreamer0.10-dev with libgstreamer1.0-dev
-    - GTK+ -dev packages depend on libx11-dev
-  * debian/patches/11_link-against-x11.patch:
-    - Applied upstream
-
-  [ Iain Lane ]
-  * Remove unnecessary BD on quilt
-  * Remove old 0.10 versioned restriction on gstreamer BD
-
- -- Iain Lane <iain.lane@canonical.com>  Thu, 29 Nov 2012 15:47:12 +0000
-
-libcanberra (0.29-0ubuntu2) quantal; urgency=low
-
-  * debian/gnome-session-canberra.gsettings-override:
-    - Dropped, override moved to ubuntu-default-settings
-
- -- Jeremy Bicha <jbicha@ubuntu.com>  Tue, 11 Sep 2012 21:16:21 -0400
-
-libcanberra (0.29-0ubuntu1) quantal; urgency=low
-
-  * New upstream release.
-  * debian/control:
-    - Use standards version 3.9.3
-    - Drop build-depends on libgconf2-dev
-  * debian/libcanberra-gtk-module.install:
-  * debian/libcanberra-gtk3-module.install:
-  * debian/rules:
-    - No longer install GConf schemas
-  * debian/watch:
-    - Releases are now in .xz format
-
- -- Robert Ancell <robert.ancell@canonical.com>  Thu, 24 May 2012 16:15:52 +1200
-
 libcanberra (0.28-6) unstable; urgency=low
 
-  * libcanberra-gtk-common-dev breaks/replaces libcanberra-gtk-dev << 
+  * libcanberra-gtk-common-dev breaks/replaces libcanberra-gtk-dev <<
     0.26. Closes: #694283.
 
  -- Josselin Mouette <joss@debian.org>  Mon, 26 Nov 2012 16:07:47 +0100
@@ -235,51 +131,6 @@ libcanberra (0.28-4) unstable; urgency=low
   * debian/control.in: Bump Standards-Version to 3.9.3 (no further changes)
 
  -- Laurent Bigonville <bigon@debian.org>  Tue, 03 Apr 2012 18:08:26 +0200
-
-libcanberra (0.28-3ubuntu3) precise; urgency=low
-
-  * debian/patches/04_nodisplay_autostart.patch:
-    - Re-add Oneiric patch to hide from "Startup Applications" now
-      that the login sound is disabled by default anyway (LP: #803917)
-  * debian/patches/11_link-against-x11.patch:
-    - Add missing link for libx11 (needed to build gnome-games
-      from trunk)
-
- -- Jeremy Bicha <jbicha@ubuntu.com>  Thu, 05 Apr 2012 21:47:41 -0400
-
-libcanberra (0.28-3ubuntu2) precise; urgency=low
-
-  * Build for multiarch.
-  * libcanberra-gtk-module and libcanberra-gtk3-module need hard-coded
-    versioned dependencies on the minimum versions of gtk2/gtk3 that support
-    lookups in the multiarch path.
-  * Move canberra-gtk-play from libcanberra-gtk0 to gnome-session-canberra,
-    since the latter is the only package which uses it; and make
-    gnome-session-canberra Architecture: any.
-
- -- Steve Langasek <steve.langasek@ubuntu.com>  Fri, 30 Dec 2011 07:48:08 +0000
-
-libcanberra (0.28-3ubuntu1) precise; urgency=low
-
-  * Sync with Debian. Remaining changes:
-  * Set Ubuntu as default sound theme
-  * debian/control:
-    - Added breaks/replace for libcanberra-gtk-dev to new package
-      libcanberra-gtk-common-dev that took some of its files
-    - Have libcanberra0 depend on sound-theme-freedesktop
-    - Have gnome-session-canberra recommend libcanberra-pulse
-  * 01_link_canberra_play_with_gtk2.patch:
-    - Dropped
-  * 02_disable_login_sound.patch:
-    - Disable the login sound by default, since it seems to be more
-      disruptive than helpful especially with faster boots
-  * 03_onlyshowin_unity.patch:
-    - Add Unity to OnlyShowIn
-  * 10_no_nonnative_crash.patch:
-    - trap BadWindow (and similar) X errors when calling  XGetWindowProperty()
-  * 91-resolve-symbols.patch: Dropped, use Debian's patch instead
-
- -- Jeremy Bicha <jbicha@ubuntu.com>  Sun, 18 Dec 2011 00:46:54 -0500
 
 libcanberra (0.28-3) unstable; urgency=low
 
@@ -464,4 +315,3 @@ libcanberra (0.3-1) unstable; urgency=low
   * New Upstream Version
 
  -- Marc-Andre Lureau <marcandre.lureau@gmail.com>  Sun, 15 Jun 2008 21:33:00 +0300
-

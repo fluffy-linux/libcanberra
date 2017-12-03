@@ -1,4 +1,5 @@
-Description: Show in Unity as well as GNOME
+Description: Play login sound in Unity too
+ if it's enabled (it's disabled by default in Ubuntu)
 Author: Michael Terry <michael.terry@canonical.com>
 Bug-Ubuntu: https://launchpad.net/bugs/803519
 Bug: https://bugs.freedesktop.org/show_bug.cgi?id=38883
