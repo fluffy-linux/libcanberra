@@ -1,4 +1,4 @@
-libcanberra (0.30-5) UNRELEASED; urgency=medium
+libcanberra (0.30-5) unstable; urgency=medium
 
   * gnome-session-canberra: Drop wrong manual dependency on libcanbera-gtk0
     It already depends on the correct libcanberra-gtk3-0
@@ -10,7 +10,7 @@ libcanberra (0.30-5) UNRELEASED; urgency=medium
   * Install GTK+ 3 module for unity-settings-daemon too
   * Add 03_onlyshowin_unity.patch: Play login sound in Unity too (if enabled)
 
- -- Jeremy Bicha <jbicha@debian.org>  Sat, 02 Dec 2017 01:13:21 -0500
+ -- Jeremy Bicha <jbicha@debian.org>  Sun, 03 Dec 2017 16:50:26 -0500
 
 libcanberra (0.30-4) unstable; urgency=medium
 
@@ -84,7 +84,7 @@ libcanberra (0.30-1) experimental; urgency=low
 
 libcanberra (0.28-6) unstable; urgency=low
 
-  * libcanberra-gtk-common-dev breaks/replaces libcanberra-gtk-dev << 
+  * libcanberra-gtk-common-dev breaks/replaces libcanberra-gtk-dev <<
     0.26. Closes: #694283.
 
  -- Josselin Mouette <joss@debian.org>  Mon, 26 Nov 2012 16:07:47 +0100
