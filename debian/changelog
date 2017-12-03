@@ -2,8 +2,11 @@ libcanberra (0.30-5) UNRELEASED; urgency=medium
 
   * gnome-session-canberra: Drop wrong manual dependency on libcanbera-gtk0
     It already depends on the correct libcanberra-gtk3-0
-  * Have libcanberra0 depend on sound-theme-freedesktop since it is required
-    by the freedesktop.org draft Sound Theme specification (LP: #790608)
+  * debian/control.in:
+    - Drop obsolete Build-Depends on dpkg-dev >= 1.14.13 satisfied in Wheezy
+    - Also drop obsolete Pre-Depends added for multiarch support
+    - Have libcanberra0 depend on sound-theme-freedesktop since it is required
+      by the freedesktop.org draft Sound Theme specification (LP: #790608)
   * Install GTK+ 3 module for unity-settings-daemon too
   * Add 03_onlyshowin_unity.patch: Play login sound in Unity too (if enabled)
 

@@ -7,7 +7,6 @@ Build-Depends: debhelper (>= 10~),
                gnome-pkg-tools,
                m4,
                libltdl-dev | libltdl7-dev (>= 2.2.6),
-               dpkg-dev (>= 1.14.13),
                libasound2-dev [linux-any],
                libvorbis-dev,
                libgtk-3-dev (>= 3.0.0),
@@ -25,7 +24,6 @@ Rules-Requires-Root: no
 Package: libcanberra0
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}, sound-theme-freedesktop
 Suggests: libcanberra-gtk0, libcanberra-pulse
 Description: simple abstract interface for playing event sounds
@@ -79,7 +77,6 @@ Description: GStreamer backend for libcanberra
 Package: libcanberra-gtk0
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk-module
 Description: GTK+ helper for playing widget event sounds with libcanberra
@@ -140,7 +137,6 @@ Description: translates GTK+ widgets signals to event sounds
 Package: libcanberra-gtk3-0
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk3-module
 Description: GTK+ 3.0 helper for playing widget event sounds with libcanberra
