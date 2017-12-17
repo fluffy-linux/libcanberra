@@ -1,3 +1,11 @@
+libcanberra (0.30-6) UNRELEASED; urgency=medium
+
+  * Update Vcs fields for conversion to git
+  * Add debian/gbp.conf
+  * Bump Standards-Version to 4.1.2
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sun, 17 Dec 2017 17:46:03 -0500
+
 libcanberra (0.30-5) unstable; urgency=medium
 
   * gnome-session-canberra: Drop wrong manual dependency on libcanbera-gtk0
