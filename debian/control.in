@@ -189,6 +189,7 @@ Description: GNOME session log in and log out sound events
 Package: libcanberra-doc
 Section: doc
 Architecture: all
+Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: simple abstract interface for playing event sounds - doc
  libcanberra defines a simple abstract interface for playing event
