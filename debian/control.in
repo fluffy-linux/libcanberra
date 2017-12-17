@@ -3,9 +3,8 @@ Section: libs
 Priority: optional
 Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
 Uploaders: @GNOME_TEAM@
-Build-Depends: debhelper (>= 10~),
+Build-Depends: debhelper (>= 11),
                gnome-pkg-tools,
-               m4,
                libltdl-dev | libltdl7-dev (>= 2.2.6),
                libasound2-dev [linux-any],
                libvorbis-dev,
