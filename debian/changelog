@@ -1,4 +1,4 @@
-libcanberra (0.30-6) UNRELEASED; urgency=medium
+libcanberra (0.30-6) unstable; urgency=medium
 
   * Update Vcs fields for conversion to git
   * Add debian/gbp.conf
@@ -6,7 +6,7 @@ libcanberra (0.30-6) UNRELEASED; urgency=medium
   * Bump debhelper compat to 11
   * Mark libcanberra-doc as Multi-Arch: foreign
 
- -- Jeremy Bicha <jbicha@debian.org>  Sun, 17 Dec 2017 17:46:03 -0500
+ -- Jeremy Bicha <jbicha@debian.org>  Sun, 17 Dec 2017 17:51:51 -0500
 
 libcanberra (0.30-5) unstable; urgency=medium
 
