@@ -1,3 +1,9 @@
+libcanberra (0.30-7) UNRELEASED; urgency=medium
+
+  * Update Vcs fields for migration to https://salsa.debian.org/
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sat, 20 Jan 2018 15:54:22 -0500
+
 libcanberra (0.30-6) unstable; urgency=medium
 
   * Update Vcs fields for conversion to git
