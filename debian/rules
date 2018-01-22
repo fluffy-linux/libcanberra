@@ -35,15 +35,11 @@ endif
 override_dh_auto_configure:
 	dh_auto_configure -- $(DEB_CONFIGURE_EXTRA_FLAGS)
 
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-2.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules
-DEB_DH_MAKESHLIBS_ARGS_ALL += --exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30
-
 override_dh_makeshlibs:
-	dh_makeshlibs -plibcanberra0 $(DEB_DH_MAKESHLIBS_ARGS_ALL) -- -c4
-	dh_makeshlibs -plibcanberra-gtk0 $(DEB_DH_MAKESHLIBS_ARGS_ALL) -- -c4
-	dh_makeshlibs -plibcanberra-gtk3-0 $(DEB_DH_MAKESHLIBS_ARGS_ALL) -- -c4
-	dh_makeshlibs --remaining-packages $(DEB_DH_MAKESHLIBS_ARGS_ALL)
+	dh_makeshlibs \
+		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-2.0/modules \
+		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules \
+		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30 -- -c4
 
 override_dh_strip:
 	dh_strip -plibcanberra0 --dbgsym-migration='libcanberra0-dbg (<< 0.30-3~)'
