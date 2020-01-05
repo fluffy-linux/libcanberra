@@ -39,13 +39,13 @@ override_dh_makeshlibs:
 		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30 -- -c4
 
 override_dh_strip:
-	dh_strip -plibcanberra0 --dbgsym-migration='libcanberra0-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-pulse --dbgsym-migration='libcanberra-pulse-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-gstreamer --dbgsym-migration='libcanberra-gstreamer-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-gtk0 --dbgsym-migration='libcanberra-gtk0-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-gtk-module --dbgsym-migration='libcanberra-gtk-module-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-gtk3-0 --dbgsym-migration='libcanberra-gtk3-0-dbg (<< 0.30-3~)'
-	dh_strip -plibcanberra-gtk3-module --dbgsym-migration='libcanberra-gtk3-module-dbg (<< 0.30-3~)'
+	dh_strip -plibcanberra0
+	dh_strip -plibcanberra-pulse
+	dh_strip -plibcanberra-gstreamer
+	dh_strip -plibcanberra-gtk0
+	dh_strip -plibcanberra-gtk-module
+	dh_strip -plibcanberra-gtk3-0
+	dh_strip -plibcanberra-gtk3-module
 	dh_strip --remaining-packages
 
 override_dh_install:

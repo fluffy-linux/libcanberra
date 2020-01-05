@@ -3,6 +3,7 @@ libcanberra (0.30-8) UNRELEASED; urgency=medium
   * Bump debhelper from old 11 to 12.
   * Set debhelper-compat version in Build-Depends.
   * Set upstream metadata fields: Name (from ./configure).
+  * Drop transition for old debug package migration.
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 13:10:39 +0000
 
