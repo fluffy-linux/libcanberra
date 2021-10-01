@@ -38,16 +38,6 @@ override_dh_makeshlibs:
 		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules \
 		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30 -- -c4
 
-override_dh_strip:
-	dh_strip -plibcanberra0
-	dh_strip -plibcanberra-pulse
-	dh_strip -plibcanberra-gstreamer
-	dh_strip -plibcanberra-gtk0
-	dh_strip -plibcanberra-gtk-module
-	dh_strip -plibcanberra-gtk3-0
-	dh_strip -plibcanberra-gtk3-module
-	dh_strip --remaining-packages
-
 override_dh_install:
 	cp -a src/canberra-gtk-module.desktop \
 	      debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk3-module.desktop
