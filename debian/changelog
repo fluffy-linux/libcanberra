@@ -1,12 +1,21 @@
-libcanberra (0.30-8) UNRELEASED; urgency=medium
+libcanberra (0.30-8) unstable; urgency=medium
 
+  [ Debian Janitor ]
   * Bump debhelper from old 11 to 12.
   * Set debhelper-compat version in Build-Depends.
   * Set upstream metadata fields: Name (from ./configure).
   * Drop transition for old debug package migration.
   * Update standards version to 4.4.1, no changes needed.
 
- -- Debian Janitor <janitor@jelmer.uk>  Sun, 05 Jan 2020 13:10:39 +0000
+  [ Michael Biebl ]
+  * Update libcanberra-pulse and add pipewire-pulse as alternative dependency
+    to pulseaudio
+    (Closes: #993389)
+  * Bump debhelper-compat to 13
+  * Bump Standards-Version to 4.6.0
+  * Drop unnecessary dh_strip override
+
+ -- Michael Biebl <biebl@debian.org>  Fri, 01 Oct 2021 22:39:41 +0200
 
 libcanberra (0.30-7) unstable; urgency=medium
 
