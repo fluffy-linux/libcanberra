@@ -1,3 +1,23 @@
+libcanberra (0.30-7ubuntu3) impish; urgency=medium
+
+  * No-change rebuild to build packages with zstd compression.
+
+ -- Matthias Klose <doko@ubuntu.com>  Thu, 07 Oct 2021 12:14:23 +0200
+
+libcanberra (0.30-7ubuntu2) groovy; urgency=medium
+
+  * No change rebuild to gain CET protection
+
+ -- Dimitri John Ledkov <xnox@ubuntu.com>  Tue, 16 Jun 2020 13:57:01 +0100
+
+libcanberra (0.30-7ubuntu1) eoan; urgency=medium
+
+  * Resynchronize with Debian, the remainign changes are
+    - Disable login sound by default and hide sound from startup applications
+    - Install the gtk plugin in the unity-settings-daemon dir
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Fri, 21 Jun 2019 12:02:01 +0200
+
 libcanberra (0.30-7) unstable; urgency=medium
 
   * Update Vcs fields for migration to https://salsa.debian.org/
