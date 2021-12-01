@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
 XSBC-Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
 Uploaders: @GNOME_TEAM@
-Build-Depends: debhelper (>= 11),
+Build-Depends: debhelper-compat (= 13),
                gnome-pkg-tools,
                libltdl-dev | libltdl7-dev (>= 2.2.6),
                libasound2-dev [linux-any],
@@ -15,7 +15,7 @@ Build-Depends: debhelper (>= 11),
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
                libgstreamer1.0-dev
-Standards-Version: 4.3.0
+Standards-Version: 4.6.0
 Vcs-Browser: https://salsa.debian.org/gnome-team/libcanberra
 Vcs-Git: https://salsa.debian.org/gnome-team/libcanberra.git
 Homepage: http://0pointer.de/lennart/projects/libcanberra/
@@ -55,7 +55,7 @@ Multi-Arch: same
 Depends: ${shlibs:Depends},
   ${misc:Depends},
   libcanberra0 (= ${binary:Version}),
-  pulseaudio
+  pulseaudio | pipewire-pulse
 Description: PulseAudio backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
  sounds.
