@@ -1,5 +1,5 @@
 From: Bart Martens <bartm@debian.org>
-Date: Fri, 8 Apr 2022 21:11:02 +0200
+Date: Sun, 9 Oct 2011 13:38:25 +0200
 Subject: Fix FTBFS with binutils-gold
 
 Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
