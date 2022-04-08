@@ -1,3 +1,9 @@
+libcanberra (0.30-10) unstable; urgency=medium
+
+  * debian/patches/gtk_dont_assume_x11.patch: Avoid more X11-only codepaths
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Fri, 08 Apr 2022 22:10:09 +0200
+
 libcanberra (0.30-9) unstable; urgency=medium
 
   * debian/patches: Refresh
