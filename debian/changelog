@@ -1,4 +1,4 @@
-libcanberra (0.30-10ubuntu1) UNRELEASED; urgency=medium
+libcanberra (0.30-10ubuntu1) jammy; urgency=medium
 
   * Merge with debian, remaining changes:
     - Disable login sound by default and hide sound from startup applications
@@ -9,7 +9,7 @@ libcanberra (0.30-10ubuntu1) UNRELEASED; urgency=medium
   * debian/changelog: Fix Heather's email address
   * debian/patches: Refresh
 
- -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Sat, 09 Apr 2022 01:28:18 +0200
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Sat, 09 Apr 2022 01:34:34 +0200
 
 libcanberra (0.30-10) unstable; urgency=medium
 
