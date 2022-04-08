@@ -23,7 +23,7 @@ libcanberra (0.30-8ubuntu1) jammy; urgency=medium
     - Disable login sound by default and hide sound from startup applications
     - Install the gtk plugin in the unity-settings-daemon dir
 
- -- Heather Ellsworth <heather.ellsworth@canonical>  Wed, 01 Dec 2021 05:03:49 +0000
+ -- Heather Ellsworth <heather.ellsworth@canonical.com>  Wed, 01 Dec 2021 05:03:49 +0000
 
 libcanberra (0.30-8) unstable; urgency=medium
 
