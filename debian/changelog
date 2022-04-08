@@ -1,3 +1,16 @@
+libcanberra (0.30-10ubuntu1) UNRELEASED; urgency=medium
+
+  * Merge with debian, remaining changes:
+    - Disable login sound by default and hide sound from startup applications
+    - Install the gtk plugin in the unity-settings-daemon dir
+  * debian/gbp.conf: Update with ubuntu settings
+  * debian/control: Update reference to ubuntu branches
+  * debian/changelog: Add missing entries lost during merges
+  * debian/changelog: Fix Heather's email address
+  * debian/patches: Refresh
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Sat, 09 Apr 2022 01:28:18 +0200
+
 libcanberra (0.30-10) unstable; urgency=medium
 
   * debian/patches/gtk_dont_assume_x11.patch: Avoid more X11-only codepaths
