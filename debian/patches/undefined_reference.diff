@@ -1,10 +1,17 @@
-Description: Fix FTBFS with binutils-gold
-Author: Bart Martens <bartm@debian.org>
-Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
+From: Bart Martens <bartm@debian.org>
+Date: Fri, 8 Apr 2022 21:11:02 +0200
+Subject: Fix FTBFS with binutils-gold
 
+Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
+---
+ src/Makefile.am | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+index 56ed96d..dc3602f 100644
 --- a/src/Makefile.am
 +++ b/src/Makefile.am
-@@ -341,6 +341,7 @@ libcanberra_gtk3_la_CFLAGS = \
+@@ -342,6 +342,7 @@ libcanberra_gtk3_la_CFLAGS = \
  	$(GTK3_CFLAGS)
  libcanberra_gtk3_la_LIBADD = \
  	$(GTK3_LIBS) \
@@ -12,7 +19,7 @@ Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
  	libcanberra.la
  libcanberra_gtk3_la_LDFLAGS = \
  	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
-@@ -351,6 +352,8 @@ libcanberra_gtk3_module_la_CFLAGS = \
+@@ -352,6 +353,8 @@ libcanberra_gtk3_module_la_CFLAGS = \
  	$(GTK3_CFLAGS)
  libcanberra_gtk3_module_la_LIBADD = \
  	$(GTK3_LIBS) \
@@ -21,7 +28,7 @@ Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
  	libcanberra.la \
  	libcanberra-gtk3.la
  libcanberra_gtk3_module_la_LDFLAGS = \
-@@ -379,6 +382,7 @@ libcanberra_gtk_la_CFLAGS = \
+@@ -380,6 +383,7 @@ libcanberra_gtk_la_CFLAGS = \
  	$(GTK_CFLAGS)
  libcanberra_gtk_la_LIBADD = \
  	$(GTK_LIBS) \
@@ -29,7 +36,7 @@ Bug-Debian: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=555081
  	libcanberra.la
  libcanberra_gtk_la_LDFLAGS = \
  	-export-dynamic -version-info $(LIBCANBERRA_GTK_VERSION_INFO)
-@@ -389,6 +393,8 @@ libcanberra_gtk_module_la_CFLAGS = \
+@@ -390,6 +394,8 @@ libcanberra_gtk_module_la_CFLAGS = \
  	$(GTK_CFLAGS)
  libcanberra_gtk_module_la_LIBADD = \
  	$(GTK_LIBS) \
