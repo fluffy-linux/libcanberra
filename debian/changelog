@@ -1,6 +1,7 @@
 libcanberra (0.30-11) UNRELEASED; urgency=medium
 
   * Use secure URI in Homepage field.
+  * Update standards version to 4.6.1, no changes needed.
 
  -- Debian Janitor <janitor@jelmer.uk>  Thu, 17 Nov 2022 17:53:15 -0000
 
