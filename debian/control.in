@@ -17,7 +17,7 @@ Build-Depends: debhelper-compat (= 13),
 Standards-Version: 4.6.0
 Vcs-Browser: https://salsa.debian.org/gnome-team/libcanberra
 Vcs-Git: https://salsa.debian.org/gnome-team/libcanberra.git
-Homepage: http://0pointer.de/lennart/projects/libcanberra/
+Homepage: https://0pointer.de/lennart/projects/libcanberra/
 Rules-Requires-Root: no
 
 Package: libcanberra0
