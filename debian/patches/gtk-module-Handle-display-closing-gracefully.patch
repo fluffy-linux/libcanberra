@@ -110,11 +110,11 @@ the queue earlier.
 
 Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/gnome-shell/+bug/1949200
 ---
- src/canberra-gtk-module.c | 49 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 44 insertions(+), 5 deletions(-)
+ src/canberra-gtk-module.c | 57 ++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 52 insertions(+), 5 deletions(-)
 
 diff --git a/src/canberra-gtk-module.c b/src/canberra-gtk-module.c
-index c1532ab..58b0a06 100644
+index c1532ab..dbeca5e 100644
 --- a/src/canberra-gtk-module.c
 +++ b/src/canberra-gtk-module.c
 @@ -114,6 +114,8 @@ static GQuark
@@ -134,12 +134,12 @@ index c1532ab..58b0a06 100644
 -        g_object_unref(d->object);
 +        if (d->object) {
 +                g_object_weak_unref(d->object, on_object_disposed, d);
-+                g_object_unref(d->object);
++                g_clear_object(&d->object);
 +        }
  
          if (d->arg1_is_set)
                  g_value_unset(&d->arg1);
-@@ -851,6 +855,26 @@ static gboolean idle_cb(void *userdata) {
+@@ -851,6 +855,34 @@ static gboolean idle_cb(void *userdata) {
  
  static void connect_settings(void);
  
@@ -153,7 +153,15 @@ index c1532ab..58b0a06 100644
 +         */
 +        SoundEventData *d = data;
 +
-+        d->object = NULL;
++        /* If the object is set here, it means that we're running this as per
++         * the object being disposed when the reference count has not dropped to
++         * 0 yet, as per a manual call of g_object_run_dispose (or
++         * gtk_widget_destroy), so it means that we can safely release the extra
++         * reference that had been added in emission_hook_cb()
++         */
++        g_assert(d->object == NULL || d->object->ref_count > 1);
++        g_clear_object(&d->object);
++
 +        g_queue_remove(&sound_event_queue, d);
 +        free_sound_event(d);
 +
@@ -166,7 +174,7 @@ index c1532ab..58b0a06 100644
  static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_values, const GValue *param_values, gpointer data) {
          static SoundEventData *d = NULL;
          GdkEvent *e;
-@@ -889,6 +913,7 @@ static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_valu
+@@ -889,6 +921,7 @@ static gboolean emission_hook_cb(GSignalInvocationHint *hint, guint n_param_valu
          d = g_slice_new0(SoundEventData);
  
          d->object = g_object_ref(object);
@@ -174,7 +182,7 @@ index c1532ab..58b0a06 100644
  
          d->signal_id = hint->signal_id;
  
-@@ -956,8 +981,21 @@ static void connect_settings(void) {
+@@ -956,8 +989,21 @@ static void connect_settings(void) {
          connected = TRUE;
  }
  
@@ -198,7 +206,7 @@ index c1532ab..58b0a06 100644
  #else
  static gboolean quit_handler(gpointer data) {
          dispatch_queue();
-@@ -966,7 +1004,6 @@ static gboolean quit_handler(gpointer data) {
+@@ -966,7 +1012,6 @@ static gboolean quit_handler(gpointer data) {
  #endif
  
  G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
@@ -206,7 +214,7 @@ index c1532ab..58b0a06 100644
          /* This is the same quark libgnomeui uses! */
          disable_sound_quark = g_quark_from_string("gnome_disable_sound_events");
          was_iconized_quark = g_quark_from_string("canberra_was_iconized");
-@@ -994,6 +1031,8 @@ G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
+@@ -994,6 +1039,8 @@ G_MODULE_EXPORT void gtk_module_init(gint *argc, gchar ***argv[]) {
  
  #if !GTK_CHECK_VERSION(3,0,0)
          gtk_quit_add(1, quit_handler, NULL);
