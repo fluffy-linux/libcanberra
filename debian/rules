@@ -17,7 +17,7 @@ DEB_CONFIGURE_EXTRA_FLAGS = 			\
 	--libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) \
 	--enable-pulse				\
 	--enable-gstreamer			\
-	--enable-gtk				\
+	--disable-gtk				\
 	--enable-gtk-doc 			\
 	$(ENABLE_TDB) 				\
 	--with-builtin=dso
@@ -34,7 +34,6 @@ override_dh_auto_configure:
 
 override_dh_makeshlibs:
 	dh_makeshlibs \
-		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-2.0/modules \
 		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/gtk-3.0/modules \
 		--exclude=usr/lib/$(DEB_HOST_MULTIARCH)/libcanberra-0.30 -- -c4
 
