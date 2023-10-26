@@ -1,11 +1,30 @@
-libcanberra (0.30-11) UNRELEASED; urgency=medium
+libcanberra (0.30-11) unstable; urgency=medium
 
-  * Use secure URI in Homepage field.
-  * Update standards version to 4.6.1, no changes needed.
-  * Avoid explicitly specifying -Wl,--as-needed linker flag.
-  * Update standards version to 4.6.2, no changes needed.
+  [ Bastian Germann ]
+  * Drop GTK2 support (Closes: #967569)
 
- -- Debian Janitor <janitor@jelmer.uk>  Thu, 17 Nov 2022 17:53:15 -0000
+  [ Jeremy Bícha ]
+  * Build-Depend on dh-sequence-gnome instead of gnome-pkg-tools
+  * debian/libcanberra-gtk3-0.symbols: Set Build-Depends-Package
+
+  [ Luke Yelavich ]
+  * Ship canberra-gtk-module.desktop for unity-settings-daemon also
+
+  [ Marco Trevisan (Treviño) ]
+  * d/p/gtk-module-Handle-display-closing-gracefully: Do not leak objects on
+    destruction.
+    As per previous fix for lp:1949200 we were leaking Gtk Widgets when they
+    were manually destroyed, because we never released the reference that we
+    added previously.
+    Thanks to Alberts Muktupāvels for providing the test case and some analysis.
+    (Closes: #1043126) (LP: #1983794)
+
+  [ Debian Janitor ]
+  * Use secure URI in Homepage field
+  * Avoid explicitly specifying -Wl,--as-needed linker flag
+  * Update standards version to 4.6.2, no changes needed
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Thu, 26 Oct 2023 08:41:49 -0400
 
 libcanberra (0.30-10) unstable; urgency=medium
 
