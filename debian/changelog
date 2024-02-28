@@ -1,3 +1,10 @@
+libcanberra (0.30-12) unstable; urgency=medium
+
+  * Stop using debian/control.in and dh-sequence-gnome
+  * Release to unstable (Closes: #1062242)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Wed, 28 Feb 2024 15:08:28 -0500
+
 libcanberra (0.30-11.1~exp1) experimental; urgency=medium
 
   * Non-maintainer upload.
