@@ -126,7 +126,7 @@ Description: simple interface for playing event sounds (GTK+ 3 development files
 Package: libcanberra-gtk3-module
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk-3-0 (>= 3.2.2-3)
+Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: translates GTK3 widgets signals to event sounds
  A GtkModule which will automatically hook into all kinds of events
  inside a GTK+ 3.0 program and generate sound events from them.
