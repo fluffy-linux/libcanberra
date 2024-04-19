@@ -18,10 +18,7 @@ Vcs-Git: https://salsa.debian.org/gnome-team/libcanberra.git
 Homepage: https://0pointer.de/lennart/projects/libcanberra/
 Rules-Requires-Root: no
 
-Package: libcanberra0t64
-Provides: ${t64:Provides}
-Replaces: libcanberra0
-Breaks: libcanberra0 (<< ${source:Version})
+Package: libcanberra0
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}, sound-theme-freedesktop
@@ -41,7 +38,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends},
 	 ${misc:Depends},
-	 libcanberra0t64 (= ${binary:Version})
+	 libcanberra0 (= ${binary:Version})
 Description: simple interface for playing event sounds (development files)
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -54,7 +51,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends},
   ${misc:Depends},
-  libcanberra0t64 (= ${binary:Version}),
+  libcanberra0 (= ${binary:Version}),
   pulseaudio | pipewire-pulse
 Description: PulseAudio backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
@@ -67,7 +64,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends},
   ${misc:Depends},
-  libcanberra0t64 (= ${binary:Version})
+  libcanberra0 (= ${binary:Version})
 Description: GStreamer backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -92,10 +89,7 @@ Description: simple interface for playing event sounds (GTK+ shared development 
  This package contains common headers for developing
  applications using libcanberra-gtk and libcanberra-gtk3
 
-Package: libcanberra-gtk3-0t64
-Provides: ${t64:Provides}
-Replaces: libcanberra-gtk3-0
-Breaks: libcanberra-gtk3-0 (<< ${source:Version})
+Package: libcanberra-gtk3-0
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -114,7 +108,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends},
  ${misc:Depends},
- libcanberra-gtk3-0t64 (= ${binary:Version}),
+ libcanberra-gtk3-0 (= ${binary:Version}),
  libcanberra-dev (= ${binary:Version}),
  libcanberra-gtk-common-dev,
  libgtk-3-dev
