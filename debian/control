@@ -12,7 +12,7 @@ Build-Depends: debhelper-compat (= 13),
                gtk-doc-tools,
                libpulse-dev (>= 0.9.11),
                libgstreamer1.0-dev
-Standards-Version: 4.6.2
+Standards-Version: 4.7.0
 Vcs-Browser: https://salsa.debian.org/gnome-team/libcanberra
 Vcs-Git: https://salsa.debian.org/gnome-team/libcanberra.git
 Homepage: https://0pointer.de/lennart/projects/libcanberra/
