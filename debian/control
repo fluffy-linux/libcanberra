@@ -23,6 +23,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}, sound-theme-freedesktop
 Suggests: libcanberra-pulse
+Provides: libcanberra0t64 (= ${binary:Version})
 Description: simple abstract interface for playing event sounds
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -94,6 +95,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Recommends: libcanberra-gtk3-module
+Provides: libcanberra-gtk3-0t64 (= ${binary:Version})
 Description: GTK+ 3.0 helper for playing widget event sounds with libcanberra
  libcanberra-gtk provides a few functions that simplify libcanberra
  usage from GTK+ 3.0.
