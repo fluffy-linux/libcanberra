@@ -1,3 +1,19 @@
+libcanberra (0.30-13) unstable; urgency=medium
+
+  * Team upload
+  * Revert time_t related changes.
+    Those changes appear to not be necessary. time_t is not exposed in the
+    API/ABI and a-c-c did not detect any issues.
+    This reverts commit 04a6b5de59db6a0832b1d31f287bf7afa76e11c3.
+    (Closes: #1065454)
+  * Drop hard-coded dependency on libgtk-3-0 (>= 3.2.2-3) (Closes: #1068936)
+  * Add versioned Provides for libcanberra0t64 and libcanberra-gtk3-0t64.
+    This simplifies compatibility with Ubuntu 24.04.
+    Thanks to Jeremy Bicha
+  * Bump Standards-Version to 4.7.0
+
+ -- Michael Biebl <biebl@debian.org>  Thu, 25 Apr 2024 21:18:44 +0200
+
 libcanberra (0.30-12) unstable; urgency=medium
 
   * Stop using debian/control.in and dh-sequence-gnome
