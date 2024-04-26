@@ -1,3 +1,10 @@
+libcanberra (0.30-14) unstable; urgency=medium
+
+  * Team upload
+  * Add Breaks/Replaces for the dropped t64 libraries
+
+ -- Michael Biebl <biebl@debian.org>  Fri, 26 Apr 2024 07:29:52 +0200
+
 libcanberra (0.30-13) unstable; urgency=medium
 
   * Team upload
