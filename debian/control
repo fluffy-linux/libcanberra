@@ -55,7 +55,7 @@ Multi-Arch: same
 Depends: ${shlibs:Depends},
   ${misc:Depends},
   libcanberra0 (= ${binary:Version}),
-  pulseaudio | pipewire-pulse
+  pipewire-pulse | pulseaudio
 Description: PulseAudio backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
  sounds.
