@@ -1,3 +1,14 @@
+libcanberra (0.30-17) unstable; urgency=medium
+
+  * Team upload
+  * Fix arch specific tdb configure option.
+    It previously was turned off on hurd and later changed to be linux only.
+    Update the Build-Depends on libtdb-dev accordingly and actually enable
+    tdb on linux and disable it otherwise.
+  * Drop no longer existing alternative Build-Depends on libltdl7-dev
+
+ -- Michael Biebl <biebl@debian.org>  Wed, 01 May 2024 16:13:21 +0200
+
 libcanberra (0.30-16) unstable; urgency=medium
 
   * Team upload
