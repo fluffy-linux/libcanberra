@@ -79,8 +79,6 @@ Section: libdevel
 Architecture: all
 Multi-Arch: foreign
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Breaks: libcanberra-gtk-dev (<< 0.26)
-Replaces: libcanberra-gtk-dev (<< 0.26)
 Description: simple interface for playing event sounds (GTK+ shared development files)
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from GTK+.
@@ -141,8 +139,6 @@ Package: gnome-session-canberra
 Architecture: any
 Section: gnome
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: libcanberra-gtk0 (<< 0.28-5)
-Replaces: libcanberra-gtk0 (<< 0.28-5)
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
  .
