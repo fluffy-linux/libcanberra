@@ -1,3 +1,11 @@
+libcanberra (0.30-18) unstable; urgency=medium
+
+  * Fix debian/watch
+  * Remove Josselin Mouette from Uploaders. Thank you for your contributions!
+    (Closes: #930149)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 18 Apr 2025 15:44:13 -0400
+
 libcanberra (0.30-17ubuntu2) plucky; urgency=medium
 
   * Introduce a transitional libcanberra-gtk3-0t64 package to ensure users
