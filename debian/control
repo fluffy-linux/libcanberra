@@ -37,8 +37,7 @@ Package: libcanberra-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends},
-	 ${misc:Depends},
+Depends: ${misc:Depends},
 	 libcanberra0 (= ${binary:Version})
 Description: simple interface for playing event sounds (development files)
  libcanberra defines a simple abstract interface for playing event
@@ -108,8 +107,7 @@ Package: libcanberra-gtk3-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends},
- ${misc:Depends},
+Depends: ${misc:Depends},
  libcanberra-gtk3-0 (= ${binary:Version}),
  libcanberra-dev (= ${binary:Version}),
  libcanberra-gtk-common-dev,
