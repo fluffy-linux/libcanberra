@@ -1,16 +1,19 @@
 Source: libcanberra
 Section: libs
 Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
-Uploaders: Jeremy Bícha <jbicha@ubuntu.com>, Laurent Bigonville <bigon@debian.org>, Marco Trevisan (Treviño) <marco@ubuntu.com>, Sjoerd Simons <sjoerd@debian.org>
+Uploaders: Jeremy Bícha <jbicha@ubuntu.com>,
+           Laurent Bigonville <bigon@debian.org>,
+           Marco Trevisan (Treviño) <marco@ubuntu.com>,
+           Sjoerd Simons <sjoerd@debian.org>
 Build-Depends: debhelper-compat (= 13),
-               libltdl-dev,
-               libasound2-dev [linux-any],
-               libvorbis-dev,
-               libgtk-3-dev (>= 3.0.0),
-               libtdb-dev (>= 1.1) [linux-any],
                gtk-doc-tools,
+               libasound2-dev [linux-any],
+               libgstreamer1.0-dev,
+               libgtk-3-dev (>= 3.0.0),
+               libltdl-dev,
                libpulse-dev (>= 0.9.11),
-               libgstreamer1.0-dev
+               libtdb-dev (>= 1.1) [linux-any],
+               libvorbis-dev
 Standards-Version: 4.7.3
 Vcs-Browser: https://salsa.debian.org/gnome-team/libcanberra
 Vcs-Git: https://salsa.debian.org/gnome-team/libcanberra.git
@@ -19,7 +22,9 @@ Homepage: https://0pointer.de/lennart/projects/libcanberra/
 Package: libcanberra0
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}, sound-theme-freedesktop
+Depends: sound-theme-freedesktop,
+         ${misc:Depends},
+         ${shlibs:Depends}
 Suggests: libcanberra-pulse
 Provides: libcanberra0t64 (= ${binary:Version})
 Breaks: libcanberra0t64 (<< 0.30-13)
@@ -37,8 +42,8 @@ Package: libcanberra-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: ${misc:Depends},
-	 libcanberra0 (= ${binary:Version})
+Depends: libcanberra0 (= ${binary:Version}),
+         ${misc:Depends}
 Description: simple interface for playing event sounds (development files)
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -49,10 +54,10 @@ Description: simple interface for playing event sounds (development files)
 Package: libcanberra-pulse
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends},
-  ${misc:Depends},
-  libcanberra0 (= ${binary:Version}),
-  pipewire-pulse | pulseaudio
+Depends: libcanberra0 (= ${binary:Version}),
+         pipewire-pulse | pulseaudio,
+         ${misc:Depends},
+         ${shlibs:Depends}
 Description: PulseAudio backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -62,9 +67,9 @@ Description: PulseAudio backend for libcanberra
 Package: libcanberra-gstreamer
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends},
-  ${misc:Depends},
-  libcanberra0 (= ${binary:Version})
+Depends: libcanberra0 (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
 Description: GStreamer backend for libcanberra
  libcanberra defines a simple abstract interface for playing event
  sounds.
@@ -75,7 +80,8 @@ Package: libcanberra-gtk-common-dev
 Section: libdevel
 Architecture: all
 Multi-Arch: foreign
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: simple interface for playing event sounds (GTK+ shared development files)
  libcanberra-gtk provides a few functions that simplify
  libcanberra usage from GTK+.
@@ -90,7 +96,8 @@ Description: simple interface for playing event sounds (GTK+ shared development 
 Package: libcanberra-gtk3-0
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Recommends: libcanberra-gtk3-module
 Provides: libcanberra-gtk3-0t64 (= ${binary:Version})
 Breaks: libcanberra-gtk3-0t64 (<< 0.30-13)
@@ -107,11 +114,11 @@ Package: libcanberra-gtk3-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: ${misc:Depends},
- libcanberra-gtk3-0 (= ${binary:Version}),
- libcanberra-dev (= ${binary:Version}),
- libcanberra-gtk-common-dev,
- libgtk-3-dev
+Depends: libcanberra-dev (= ${binary:Version}),
+         libcanberra-gtk-common-dev,
+         libcanberra-gtk3-0 (= ${binary:Version}),
+         libgtk-3-dev,
+         ${misc:Depends}
 Description: simple interface for playing event sounds (GTK+ 3 development files)
  libcanberra-gtk3 provides a few functions that simplify
  libcanberra usage from GTK+ 3.0.
@@ -126,7 +133,8 @@ Description: simple interface for playing event sounds (GTK+ 3 development files
 Package: libcanberra-gtk3-module
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: translates GTK3 widgets signals to event sounds
  A GtkModule which will automatically hook into all kinds of events
  inside a GTK+ 3.0 program and generate sound events from them.
@@ -134,7 +142,8 @@ Description: translates GTK3 widgets signals to event sounds
 Package: gnome-session-canberra
 Architecture: any
 Section: gnome
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: GNOME session log in and log out sound events
  Produce sound events on GNOME session log in and log out.
  .
