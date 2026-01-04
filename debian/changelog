@@ -1,3 +1,11 @@
+libcanberra (0.30-19) unstable; urgency=medium
+
+  * Disable tdb feature on loong64 for bootstrapping
+  * debian/watch: Convert to Version: 5
+  * Bump Standards Version to 4.7.3
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sun, 04 Jan 2026 07:38:27 -0500
+
 libcanberra (0.30-18) unstable; urgency=medium
 
   * Fix debian/watch
