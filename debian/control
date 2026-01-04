@@ -12,7 +12,7 @@ Build-Depends: debhelper-compat (= 13),
                libgtk-3-dev (>= 3.0.0),
                libltdl-dev,
                libpulse-dev (>= 0.9.11),
-               libtdb-dev (>= 1.1) [linux-any],
+               libtdb-dev (>= 1.1) [!hurd-any !loong64],
                libvorbis-dev
 Standards-Version: 4.7.3
 Vcs-Browser: https://salsa.debian.org/gnome-team/libcanberra

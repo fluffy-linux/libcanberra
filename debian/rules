@@ -18,7 +18,9 @@ DEB_CONFIGURE_EXTRA_FLAGS =			\
 	--with-builtin=dso
 
 # Linux-specific flags:
-ifeq ($(DEB_HOST_ARCH_OS), linux)
+ifneq (,$(filter loong64,$(DEB_HOST_ARCH)))
+DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa --disable-oss --disable-tdb
+else ifeq ($(DEB_HOST_ARCH_OS), linux)
 DEB_CONFIGURE_EXTRA_FLAGS += --enable-alsa --disable-oss --enable-tdb
 else
 DEB_CONFIGURE_EXTRA_FLAGS += --disable-alsa --enable-oss --disable-tdb
