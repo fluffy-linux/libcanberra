@@ -1,12 +1,12 @@
-libcanberra (0.30-20buntu1) UNRELEASED; urgency=medium
+libcanberra (0.30-20buntu1) stonking; urgency=medium
 
-  * Merge from Debian unstable.  Remaining changes:
+  * Merge from Debian unstable (lp: #2153315). Remaining changes:
     - Disable login sound by default and hide sound from startup applications
     - debian/control, debian/gbp.conf: Update reference to ubuntu branches
   * Removed the transitional libcanberra-gtk3-0t64 package, it was only
     needed until resolute.
 
- -- Sebastien Bacher <seb128@ubuntu.com>  Mon, 02 Jun 2025 12:09:01 +0200
+ -- Sebastien Bacher <seb128@ubuntu.com>  Tue, 23 Jun 2026 23:20:46 +0200
 
 libcanberra (0.30-20) unstable; urgency=medium
 
