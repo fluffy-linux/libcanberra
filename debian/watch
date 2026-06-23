@@ -1,4 +1,2 @@
-version=4
-opts="searchmode=plain" \
-https://0pointer.de/lennart/projects/@PACKAGE@/ \
-	@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@
+Version: 5
+Source: https://0pointer.de/lennart/projects/@PACKAGE@/

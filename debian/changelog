@@ -1,12 +1,26 @@
-libcanberra (0.30-18ubuntu1) questing; urgency=medium
+libcanberra (0.30-20buntu1) UNRELEASED; urgency=medium
 
   * Merge from Debian unstable.  Remaining changes:
     - Disable login sound by default and hide sound from startup applications
-    - Introduce a transitional libcanberra-gtk3-0t64 package to ensure users
-      are upgraded to the correct libcanberra-gtk3-0 package (LP: #2099829)
     - debian/control, debian/gbp.conf: Update reference to ubuntu branches
+  * Removed the transitional libcanberra-gtk3-0t64 package, it was only
+    needed until resolute.
 
  -- Sebastien Bacher <seb128@ubuntu.com>  Mon, 02 Jun 2025 12:09:01 +0200
+
+libcanberra (0.30-20) unstable; urgency=medium
+
+  * Revert "Disable tdb feature on loong64 for bootstrapping"
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sat, 10 Jan 2026 10:20:22 -0500
+
+libcanberra (0.30-19) unstable; urgency=medium
+
+  * Disable tdb feature on loong64 for bootstrapping
+  * debian/watch: Convert to Version: 5
+  * Bump Standards Version to 4.7.3
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sun, 04 Jan 2026 07:38:27 -0500
 
 libcanberra (0.30-18) unstable; urgency=medium
 
