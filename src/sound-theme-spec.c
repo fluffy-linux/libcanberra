@@ -25,6 +25,8 @@
 #endif
 
 #include <errno.h>
+#include <glob.h>
+#include <pthread.h>
 #include <unistd.h>
 
 #include <locale.h>
@@ -317,13 +319,47 @@ fail:
         return ret;
 }
 
+/* Where sounds are when XDG_DATA_DIRS is not set. The build can give another
+ * list, in which an element can have `*` for a component. */
+#ifndef DEFAULT_SOUND_DIRS
+#define DEFAULT_SOUND_DIRS "/usr/local/share/sounds:/usr/share/sounds"
+#endif
+
+/* The data directories of those that there are, "DIR:DIR...": found once, at
+ * the first sound. */
+static char *default_data_dirs;
+
+static void find_default_data_dirs(void) {
+        static const char sounds[] = "/sounds";
+        glob_t g;
+        size_t i, n = 1;
+        char *e;
+
+        if (glob(DEFAULT_SOUND_DIRS, GLOB_PATHS|GLOB_ONLYDIR, NULL, &g) != 0)
+                return;
+
+        for (i = 0; i < g.gl_pathc; i++)
+                n += strlen(g.gl_pathv[i]);
+
+        if ((e = default_data_dirs = ca_new(char, n)))
+                for (i = 0; i < g.gl_pathc; i++)
+                        e += sprintf(e, "%s%.*s", i > 0 ? ":" : "",
+                                     (int) (strlen(g.gl_pathv[i]) - strlen(sounds)),
+                                     g.gl_pathv[i]);
+
+        globfree(&g);
+}
+
 const char *ca_get_data_dirs(void) {
+        static pthread_once_t once = PTHREAD_ONCE_INIT;
         const char *g;
 
-        if (!(g = getenv("XDG_DATA_DIRS")) || *g == 0)
-                return "/usr/local/share:/usr/share";
+        if ((g = getenv("XDG_DATA_DIRS")) && *g != 0)
+                return g;
 
-        return g;
+        pthread_once(&once, find_default_data_dirs);
+
+        return default_data_dirs ? default_data_dirs : "";
 }
 
 static int load_theme_dir(ca_theme_data *t, const char *name) {
